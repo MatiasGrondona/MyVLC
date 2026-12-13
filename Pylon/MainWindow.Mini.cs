@@ -109,12 +109,10 @@ public partial class MainWindow
 
     void FitMaximized()
     {
-        // WindowChrome lets a maximized borderless window spill past the screen edge by the resize frame.
+        // WM_GETMINMAXINFO sizes a maximized borderless window to the monitor's exact work area (excluding the taskbar),
+        // so there is no off-screen resize-frame spill to pad around.
         if (_fullscreen) return;
-        if (WindowState != WindowState.Maximized) { Root.Margin = new Thickness(0); return; }
-        var dpi = VisualTreeHelper.GetDpi(this).DpiScaleX;
-        var px = GetSystemMetrics(32 /*SM_CXFRAME*/) + GetSystemMetrics(92 /*SM_CXPADDEDBORDER*/);
-        Root.Margin = new Thickness(px / dpi);
+        Root.Margin = new Thickness(0);
     }
 
     Rect MonitorBounds(bool primary)

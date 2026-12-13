@@ -75,7 +75,7 @@
                 <!-- Idle / drop target -->
                 <Border x:Name="IdleView" CornerRadius="10" Background="{DynamicResource BgB1}">
                     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
-                        <local:Icon x:Name="IdleLogo" Glyph="logo" Tint="@FgA0" Width="96" Height="96"/>
+                        <local:Icon x:Name="IdleLogo" Glyph="logo" Tint="@FgA0" Width="96" Height="96" HorizontalAlignment="Center"/>
                         <TextBlock Text="{local:T 'Drop media here'}" FontSize="20" Foreground="{DynamicResource FgA1}" HorizontalAlignment="Center" Margin="0,24,0,6"/>
                         <TextBlock x:Name="IdleHint" Text="{local:T 'or press Ctrl + O to open a file, Ctrl + L for your library'}" FontSize="14" Foreground="{DynamicResource FgA3}" HorizontalAlignment="Center"/>
                     </StackPanel>

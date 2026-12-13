@@ -935,6 +935,7 @@ Check("isolated data profiles cannot alter the Windows shell", !ShellRegistratio
 }
 {
     Exception? failure = null; var (fast, worst, worstName) = (0, 0.0, "");
+    var (logoMinX, logoMaxX, logoMinY, logoMaxY) = (64, -1, 64, -1);
     var thread = new Thread(() =>
     {
         try
@@ -949,7 +950,8 @@ Check("isolated data profiles cannot alter the Windows shell", !ShellRegistratio
                 bmp.CopyPixels(px, 64 * 4, 0);
                 return px;
             }
-            foreach (var file in Directory.GetFiles(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "..", "Pylon", "Assets", "Icons"), "*.svg"))
+            var iconsDir = Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "..", "Pylon", "Assets", "Icons");
+            foreach (var file in Directory.GetFiles(iconsDir, "*.svg"))
             {
                 var svg = File.ReadAllText(file).Replace("currentColor", "#FFFFFF").Replace("accentColor", "#FF8000").Replace("opacity=\"0.2\"", "fill=\"#FF8000\" opacity=\"0.55\"");
                 if (Icon.Paths(svg) is not { } quick) continue;
@@ -958,11 +960,27 @@ Check("isolated data profiles cannot alter the Windows shell", !ShellRegistratio
                 var diff = a.Count(x => x > 0) < 100 ? 99 : a.Zip(b, (x, y) => Math.Abs(x - y)).Average(); // an empty picture is a failure too
                 if (diff > worst) (worst, worstName) = (diff, Path.GetFileName(file));
             }
+            var logoPx = Pixels(Icon.Vector(File.ReadAllText(Path.Combine(iconsDir, "logo.svg"))));
+            for (var y = 0; y < 64; y++)
+                for (var x = 0; x < 64; x++)
+                    if (logoPx[(y * 64 + x) * 4 + 3] > 16)
+                    {
+                        if (x < logoMinX) logoMinX = x;
+                        if (x > logoMaxX) logoMaxX = x;
+                        if (y < logoMinY) logoMinY = y;
+                        if (y > logoMaxY) logoMaxY = y;
+                    }
         }
         catch (Exception e) { failure = e; }
     });
     thread.SetApartmentState(ApartmentState.STA); thread.Start(); thread.Join();
     Check("icons: quick path reader draws like SharpVectors", failure == null && fast > 100 && worst < 1.0, failure?.Message ?? $"{fast} icons, worst {worstName} {worst:0.00}");
+    var (logoW, logoH, logoCx, logoCy) = (logoMaxX - logoMinX + 1, logoMaxY - logoMinY + 1, (logoMinX + logoMaxX) / 2.0, (logoMinY + logoMaxY) / 2.0);
+    Check("icons: logo.svg renders full-size and centered", failure == null && logoW >= 40 && logoH >= 40 && Math.Abs(logoCx - 31.5) <= 3 && Math.Abs(logoCy - 31.5) <= 3,
+        $"box=({logoMinX}..{logoMaxX},{logoMinY}..{logoMaxY}) size={logoW}x{logoH} center=({logoCx:0.0},{logoCy:0.0})");
+    Check("window: maximized bounds respect taskbar work area on primary and secondary monitors",
+        MainWindow.ComputeMaximizedBounds(0, 0, 1920, 1080, 0, 0, 1920, 1032) == (0, 0, 1920, 1032)
+        && MainWindow.ComputeMaximizedBounds(-1920, 0, 0, 1080, -1860, 48, 0, 1080) == (60, 48, 1860, 1032));
 }
 {
     Check("power policy distinguishes battery AC and unknown power status", PowerPolicy.BatteryActive(0) && !PowerPolicy.BatteryActive(1) && !PowerPolicy.BatteryActive(255));

@@ -147,8 +147,8 @@ public partial class MainWindow : Window
         SourceInitialized += (_, _) =>
         {
             Dispatcher.BeginInvoke(StartMediaSession, DispatcherPriority.ApplicationIdle);
-            if (!Background) RestoreSavedBounds();
             HwndSource.FromHwnd(new WindowInteropHelper(this).Handle).AddHook(WndProc);
+            if (!Background) RestoreSavedBounds();
         };
         ContentRendered += (_, _) => Perf.Mark("first frame");
         SetupThumbButtons();
@@ -2976,6 +2976,30 @@ public partial class MainWindow : Window
 
     IntPtr WndProc(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
     {
+        if (msg == 0x0024 /*WM_GETMINMAXINFO*/ && !_fullscreen)
+        {
+            var mon = MonitorFromWindow(hwnd, 2 /*MONITOR_DEFAULTTONEAREST*/);
+            if (mon != IntPtr.Zero)
+            {
+                var info = new MONITORINFO { cbSize = Marshal.SizeOf<MONITORINFO>() };
+                if (GetMonitorInfo(mon, ref info))
+                {
+                    var mmi = Marshal.PtrToStructure<MINMAXINFO>(lParam);
+                    var (x, y, w, h) = ComputeMaximizedBounds(
+                        info.rcMonitor.left, info.rcMonitor.top, info.rcMonitor.right, info.rcMonitor.bottom,
+                        info.rcWork.left, info.rcWork.top, info.rcWork.right, info.rcWork.bottom);
+                    mmi.ptMaxPosition.x = x;
+                    mmi.ptMaxPosition.y = y;
+                    mmi.ptMaxSize.x = w;
+                    mmi.ptMaxSize.y = h;
+                    if (mmi.ptMaxTrackSize.x < w) mmi.ptMaxTrackSize.x = w;
+                    if (mmi.ptMaxTrackSize.y < h) mmi.ptMaxTrackSize.y = h;
+                    Marshal.StructureToPtr(mmi, lParam, true);
+                    handled = true;
+                    return IntPtr.Zero;
+                }
+            }
+        }
         if (msg == 0x020E /*WM_MOUSEHWHEEL*/ && Stage.IsMouseOver)
         {
             Wheel((short)((wParam.ToInt64() >> 16) & 0xFFFF), horizontal: true);
@@ -2983,6 +3007,12 @@ public partial class MainWindow : Window
         }
         return IntPtr.Zero;
     }
+
+    /// <summary>Computes WM_GETMINMAXINFO maximized position (relative to monitor) and size matching the monitor's work area (excluding taskbar).</summary>
+    public static (int X, int Y, int Width, int Height) ComputeMaximizedBounds(
+        int monLeft, int monTop, int monRight, int monBottom,
+        int workLeft, int workTop, int workRight, int workBottom) =>
+        (workLeft - monLeft, workTop - monTop, Math.Max(0, workRight - workLeft), Math.Max(0, workBottom - workTop));
 
     // ───────────────────────── buttons ─────────────────────────
 
@@ -4013,6 +4043,7 @@ public partial class MainWindow : Window
     [StructLayout(LayoutKind.Sequential)] struct RECT { public int left, top, right, bottom; }
     [StructLayout(LayoutKind.Sequential)] struct MONITORINFO { public int cbSize; public RECT rcMonitor, rcWork; public uint dwFlags; }
     [StructLayout(LayoutKind.Sequential)] struct POINT { public int x, y; }
+    [StructLayout(LayoutKind.Sequential)] struct MINMAXINFO { public POINT ptReserved, ptMaxSize, ptMaxPosition, ptMinTrackSize, ptMaxTrackSize; }
     [DllImport("user32.dll")] static extern IntPtr MonitorFromWindow(IntPtr hwnd, uint flags);
     [DllImport("user32.dll")] static extern IntPtr MonitorFromPoint(POINT pt, uint flags);
     [DllImport("user32.dll")] static extern bool GetMonitorInfo(IntPtr hMonitor, ref MONITORINFO info);

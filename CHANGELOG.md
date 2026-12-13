@@ -3,6 +3,16 @@
 Each version's section becomes its GitHub release notes (`.github/workflows/release.yml`), and Pylon shows it in
 "What's new" after updating — the part between `<!-- ru -->` and `<!-- en -->` in Russian, the rest in English.
 
+## Unreleased
+
+<!-- ru -->
+- Исправлено: развёрнутое окно больше не заходит под панель задач Windows (`WM_GETMINMAXINFO` по рабочей области монитора).
+- Исправлено: иконка логотипа в заголовке и на пустом экране отображается в полном размере и по центру (`logo.svg`).
+
+<!-- en -->
+- Fixed maximized window overlapping the Windows taskbar (constrain maximized bounds to the monitor's work area via `WM_GETMINMAXINFO`).
+- Fixed tiny/off-center My VLC logo icon in the title bar and idle screen (`logo.svg` viewport now matches its `100x100` `viewBox`).
+
 ## 2.3.13
 
 <!-- ru -->
