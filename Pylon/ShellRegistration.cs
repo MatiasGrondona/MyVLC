@@ -13,7 +13,7 @@ namespace Pylon;
 public static partial class ShellRegistration
 {
     const string Classes = @"Software\Classes";
-    const string Capabilities = @"Software\Pylon\Capabilities";
+    const string Capabilities = @"Software\MyVLC\Capabilities";
     public static bool CanWriteShell => !StartupOptions.SafeMode && Environment.GetEnvironmentVariable("PYLON_DATA") == null
         && Environment.GetEnvironmentVariable("PYLON_VELOPACK_TEST") == null;
 
@@ -23,7 +23,7 @@ public static partial class ShellRegistration
         get
         {
             var dir = AppContext.BaseDirectory.TrimEnd('\\');
-            var stub = Path.Combine(Path.GetDirectoryName(dir) ?? dir, "Pylon.exe");
+            var stub = Path.Combine(Path.GetDirectoryName(dir) ?? dir, "MyVLC.exe");
             return Path.GetFileName(dir).Equals("current", StringComparison.OrdinalIgnoreCase) && File.Exists(stub) ? stub : Environment.ProcessPath!;
         }
     }
@@ -41,7 +41,7 @@ public static partial class ShellRegistration
         foreach (var (ext, id, video) in Formats())
         {
             using var k = hkcu.CreateSubKey($@"{Classes}\{id}");
-            k.SetValue("", $"{ext.TrimStart('.').ToUpperInvariant()} {(video ? (ru ? "видео" : "video") : (ru ? "аудио" : "audio"))} (Pylon)");
+            k.SetValue("", $"{ext.TrimStart('.').ToUpperInvariant()} {(video ? (ru ? "видео" : "video") : (ru ? "аудио" : "audio"))} (My VLC)");
             var icon = Path.Combine(icons, ext.TrimStart('.') + ".ico");
             using (var di = k.CreateSubKey("DefaultIcon")) di.SetValue("", File.Exists(icon) ? icon : Path.Combine(icons, video ? "file-video.ico" : "file-audio.ico"));
             // over a thumbnail (video frame, album art) Explorer draws this badge instead of the whole file icon
@@ -51,38 +51,38 @@ public static partial class ShellRegistration
             cmd.SetValue("", open);
         }
 
-        using (var app = hkcu.CreateSubKey($@"{Classes}\Applications\Pylon.exe"))
+        using (var app = hkcu.CreateSubKey($@"{Classes}\Applications\MyVLC.exe"))
         {
-            app.SetValue("FriendlyAppName", "Pylon");
+            app.SetValue("FriendlyAppName", "My VLC");
             using (var cmd = app.CreateSubKey(@"shell\open\command")) cmd.SetValue("", open);
             using var types = app.CreateSubKey("SupportedTypes");
             foreach (var ext in Extensions()) types.SetValue(ext.Ext, "");
         }
         using (var caps = hkcu.CreateSubKey(Capabilities))
         {
-            caps.SetValue("ApplicationName", "Pylon");
+            caps.SetValue("ApplicationName", "My VLC");
             caps.SetValue("ApplicationDescription", ru ? "Медиаплеер на движке libVLC." : "A media player built on libVLC.");
             caps.SetValue("ApplicationIcon", $"{exe},0");
             using var fa = caps.CreateSubKey("FileAssociations");
             foreach (var (ext, id) in Extensions()) fa.SetValue(ext, id);
         }
-        using (var reg = hkcu.CreateSubKey(@"Software\RegisteredApplications")) reg.SetValue("Pylon", Capabilities);
+        using (var reg = hkcu.CreateSubKey(@"Software\RegisteredApplications")) reg.SetValue("My VLC", Capabilities);
         foreach (var (ext, id) in Extensions())
         {
             using var k = hkcu.CreateSubKey($@"{Classes}\{ext}\OpenWithProgids");
             k.SetValue(id, Array.Empty<byte>(), RegistryValueKind.None);
         }
-        using (var folder = hkcu.CreateSubKey($@"{Classes}\Directory\shell\Pylon.Play"))
+        using (var folder = hkcu.CreateSubKey($@"{Classes}\Directory\shell\MyVLC.Play"))
         {
-            folder.SetValue("", ru ? "Воспроизвести в Pylon" : "Play with Pylon");
+            folder.SetValue("", ru ? "Воспроизвести в My VLC" : "Play with My VLC");
             folder.SetValue("Icon", $"{exe},0");
             using var cmd = folder.CreateSubKey("command");
             cmd.SetValue("", open);
         }
-        // pylon://join/?url=… from a Watch Together room's page ("Open in Pylon")
+        // pylon://join/?url=… from a Watch Together room's page ("Open in My VLC")
         using (var proto = hkcu.CreateSubKey($@"{Classes}\pylon"))
         {
-            proto.SetValue("", "URL:Pylon");
+            proto.SetValue("", "URL:My VLC");
             proto.SetValue("URL Protocol", "");
             using var cmd = proto.CreateSubKey(@"shell\open\command");
             cmd.SetValue("", open);
@@ -134,20 +134,20 @@ public static partial class ShellRegistration
     {
         if (!CanWriteShell || !Updater.IsInstalled) return;
         using var run = Registry.CurrentUser.CreateSubKey(RunKey);
-        if (on) run.SetValue("Pylon", $"\"{Exe}\" --background");
-        else run.DeleteValue("Pylon", throwOnMissingValue: false);
+        if (on) run.SetValue("My VLC", $"\"{Exe}\" --background");
+        else { run.DeleteValue("My VLC", throwOnMissingValue: false); run.DeleteValue("Pylon", throwOnMissingValue: false); }
     }
 
     public static void Unregister()
     {
         if (!CanWriteShell) return;
         using var hkcu = Registry.CurrentUser;
-        using (var run = hkcu.OpenSubKey(RunKey, writable: true)) run?.DeleteValue("Pylon", throwOnMissingValue: false);
-        foreach (var key in new[] { $@"{Classes}\Pylon.Video", $@"{Classes}\Pylon.Audio", $@"{Classes}\Applications\Pylon.exe", $@"{Classes}\Directory\shell\Pylon.Play", $@"{Classes}\Pylon.MusicMenu", $@"{Classes}\pylon", @"Software\Pylon" }
+        using (var run = hkcu.OpenSubKey(RunKey, writable: true)) { run?.DeleteValue("My VLC", throwOnMissingValue: false); run?.DeleteValue("Pylon", throwOnMissingValue: false); }
+        foreach (var key in new[] { $@"{Classes}\Pylon.Video", $@"{Classes}\Pylon.Audio", $@"{Classes}\Applications\Pylon.exe", $@"{Classes}\Applications\MyVLC.exe", $@"{Classes}\Directory\shell\Pylon.Play", $@"{Classes}\Directory\shell\MyVLC.Play", $@"{Classes}\Pylon.MusicMenu", $@"{Classes}\pylon", @"Software\Pylon", @"Software\MyVLC" }
                      .Concat(Formats().Select(f => $@"{Classes}\{f.Id}"))
                      .Concat(MainWindow.AudioExt.Select(e => $@"{Classes}\SystemFileAssociations\{e}\shell\Pylon.AddToMusic")))
             hkcu.DeleteSubKeyTree(key, throwOnMissingSubKey: false);
-        using (var reg = hkcu.OpenSubKey(@"Software\RegisteredApplications", writable: true)) reg?.DeleteValue("Pylon", throwOnMissingValue: false);
+        using (var reg = hkcu.OpenSubKey(@"Software\RegisteredApplications", writable: true)) { reg?.DeleteValue("My VLC", throwOnMissingValue: false); reg?.DeleteValue("Pylon", throwOnMissingValue: false); }
         foreach (var (ext, id) in Extensions())
         {
             // the defaults the big button set: an extension left pointing at a deleted ProgID would open with nothing
@@ -212,7 +212,7 @@ public static partial class ShellRegistration
     }
 
     static IEnumerable<(string Ext, string Id, bool Video)> Formats() =>
-        MainWindow.VideoExt.Select(e => (e, "Pylon" + e, true)).Concat(MainWindow.AudioExt.Select(e => (e, "Pylon" + e, false)));
+        MainWindow.VideoExt.Select(e => (e, "MyVLC" + e, true)).Concat(MainWindow.AudioExt.Select(e => (e, "MyVLC" + e, false)));
 
     static IEnumerable<(string Ext, string Id)> Extensions() => Formats().Select(f => (f.Ext, f.Id));
 
@@ -225,7 +225,8 @@ public static partial class ShellRegistration
         return (all.Count(e => IsOurs(ProgIdOf(e.Ext))), all.Count);
     }
 
-    static bool IsOurs(string? progId) => progId?.StartsWith("Pylon.", StringComparison.OrdinalIgnoreCase) == true;
+    static bool IsOurs(string? progId) => progId?.StartsWith("MyVLC.", StringComparison.OrdinalIgnoreCase) == true
+        || progId?.StartsWith("Pylon.", StringComparison.OrdinalIgnoreCase) == true;
 
     public static bool OpensInPylon(string extension) => IsOurs(ProgIdOf(extension));
     public static string? ApplicationForExtension(string extension)

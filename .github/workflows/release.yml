@@ -67,14 +67,14 @@ jobs:
           $version = $env:RELEASE_TAG -replace '^v', ''
           # Velopack: setup, portable zip, full + delta packages and the update feed (releases.win.json)
           vpk upload github -o dist\releases --repoUrl "https://github.com/$env:GITHUB_REPOSITORY" --token $env:GH_TOKEN `
-            --publish --tag $env:RELEASE_TAG --releaseName "Pylon $version"
+            --publish --tag $env:RELEASE_TAG --releaseName "My VLC $version"
           if ($LASTEXITCODE -ne 0) { throw 'Velopack upload failed' }
           # bridge for 1.0-1.2 (their updater looks for *-setup-win-x64.exe) and the changelog as the release notes
-          $bridge = "dist\releases\Pylon-$version-setup-win-x64.exe"
+          $bridge = "dist\releases\MyVLC-$version-setup-win-x64.exe"
           if (Test-Path $bridge) { gh release upload $env:RELEASE_TAG $bridge --clobber }
           # the release page starts with which file to take (many download from here); the app's own "what's new" stays plain
-          $setup = "https://github.com/$env:GITHUB_REPOSITORY/releases/download/$env:RELEASE_TAG/Pylon-win-Setup.exe"
-          $hint = "**Скачайте [Pylon-win-Setup.exe]($setup) и запустите — это всё.** Остальные файлы ниже нужны для обновлений, их скачивать не надо.`n`n" +
-                  "**Download [Pylon-win-Setup.exe]($setup) and open it — that's all.** The other files below are for updates; you don't need them.`n`n---`n`n"
+          $setup = "https://github.com/$env:GITHUB_REPOSITORY/releases/download/$env:RELEASE_TAG/MyVLC-win-Setup.exe"
+          $hint = "**Скачайте [MyVLC-win-Setup.exe]($setup) и запустите — это всё.** Остальные файлы ниже нужны для обновлений, их скачивать не надо.`n`n" +
+                  "**Download [MyVLC-win-Setup.exe]($setup) and open it — that's all.** The other files below are for updates; you don't need them.`n`n---`n`n"
           Set-Content dist\release-page.md ($hint + (Get-Content dist\notes.md -Raw)) -Encoding utf8
           gh release edit $env:RELEASE_TAG --notes-file dist\release-page.md

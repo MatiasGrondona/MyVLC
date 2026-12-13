@@ -30,7 +30,7 @@ public partial class DialogWindow
         DockPanel.SetDock(qr, Dock.Left);
         row.Children.Add(qr);
         row.Children.Add(info);
-        var dlg = new DialogWindow(owner, "Phone remote", Stack(Section(L.T("Phone remote"), L.T("Control Pylon from your phone")), row)) { Width = 720 };
+        var dlg = new DialogWindow(owner, "Phone remote", Stack(Section(L.T("Phone remote"), L.T("Control My VLC from your phone")), row)) { Width = 720 };
         dlg.CancelBtn.Content = L.T("Keep it on");
         dlg.SaveBtn.Content = L.T("Turn off");
         return dlg.Run(() => true);

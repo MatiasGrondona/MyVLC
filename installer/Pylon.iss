@@ -1,22 +1,22 @@
-; Pylon installer (Inno Setup 6). Built by build.ps1:  ISCC installer\Pylon.iss /DAppVersion=1.0.0
+; My VLC installer (Inno Setup 6). Built by build.ps1:  ISCC installer\Pylon.iss /DAppVersion=1.0.0
 ; Per-user install by default (no admin needed); file associations go to HKCU (or HKLM for an all-users install).
 
 #ifndef AppVersion
   #define AppVersion "1.0.0"
 #endif
-#define SourceDir "..\dist\Pylon"
-#define AppExe "Pylon.exe"
+#define SourceDir "..\dist\MyVLC"
+#define AppExe "MyVLC.exe"
 
 [Setup]
 AppId={{6C7E2B0A-3F4D-4C1B-9E2A-7A51D0C3B9F4}
-AppName=Pylon
+AppName=My VLC
 AppVersion={#AppVersion}
-AppVerName=Pylon {#AppVersion}
-AppPublisher=Pylon contributors
+AppVerName=My VLC {#AppVersion}
+AppPublisher=My VLC contributors
 AppComments=A media player built on libVLC, with a redesigned VLC interface.
 LicenseFile=..\LICENSE
-DefaultDirName={autopf}\Pylon
-DefaultGroupName=Pylon
+DefaultDirName={autopf}\My VLC
+DefaultGroupName=My VLC
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
 PrivilegesRequiredOverridesAllowed=dialog
@@ -24,8 +24,8 @@ ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 ChangesAssociations=yes
 OutputDir=..\dist
-OutputBaseFilename=Pylon-{#AppVersion}-setup-win-x64
-SetupIconFile=..\Pylon\Assets\pylon.ico
+OutputBaseFilename=MyVLC-{#AppVersion}-setup-win-x64
+SetupIconFile=..\Pylon\Assets\myvlc.ico
 UninstallDisplayIcon={app}\{#AppExe}
 Compression=lzma2/max
 SolidCompression=yes
@@ -36,18 +36,18 @@ Name: "en"; MessagesFile: "compiler:Default.isl"
 Name: "ru"; MessagesFile: "compiler:Languages\Russian.isl"
 
 [CustomMessages]
-en.AssocTask=Associate audio and video files with Pylon
-ru.AssocTask=Связать аудио- и видеофайлы с Pylon
-en.FolderTask=Add "Play with Pylon" to folder context menus
-ru.FolderTask=Добавить «Воспроизвести в Pylon» в меню папок
-en.PlayFolder=Play with Pylon
-ru.PlayFolder=Воспроизвести в Pylon
-en.VideoFile=Video file (Pylon)
-ru.VideoFile=Видеофайл (Pylon)
-en.AudioFile=Audio file (Pylon)
-ru.AudioFile=Аудиофайл (Pylon)
-en.OpenDefaults=Make Pylon the default player (opens Windows settings)
-ru.OpenDefaults=Сделать Pylon плеером по умолчанию (откроются настройки Windows)
+en.AssocTask=Associate audio and video files with My VLC
+ru.AssocTask=Связать аудио- и видеофайлы с My VLC
+en.FolderTask=Add "Play with My VLC" to folder context menus
+ru.FolderTask=Добавить «Воспроизвести в My VLC» в меню папок
+en.PlayFolder=Play with My VLC
+ru.PlayFolder=Воспроизвести в My VLC
+en.VideoFile=Video file (My VLC)
+ru.VideoFile=Видеофайл (My VLC)
+en.AudioFile=Audio file (My VLC)
+ru.AudioFile=Аудиофайл (My VLC)
+en.OpenDefaults=Make My VLC the default player (opens Windows settings)
+ru.OpenDefaults=Сделать My VLC плеером по умолчанию (откроются настройки Windows)
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
@@ -58,8 +58,8 @@ Name: "folder"; Description: "{cm:FolderTask}"
 Source: "{#SourceDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{group}\Pylon"; Filename: "{app}\{#AppExe}"
-Name: "{autodesktop}\Pylon"; Filename: "{app}\{#AppExe}"; Tasks: desktopicon
+Name: "{group}\My VLC"; Filename: "{app}\{#AppExe}"
+Name: "{autodesktop}\My VLC"; Filename: "{app}\{#AppExe}"; Tasks: desktopicon
 
 [Registry]
 ; ProgIDs
@@ -71,12 +71,12 @@ Root: HKA; Subkey: "Software\Classes\Pylon.Audio\DefaultIcon"; ValueType: string
 Root: HKA; Subkey: "Software\Classes\Pylon.Audio\shell\open\command"; ValueType: string; ValueData: """{app}\{#AppExe}"" ""%1"""; Tasks: assoc
 
 ; "Open with" entry + Default Apps registration
-Root: HKA; Subkey: "Software\Classes\Applications\{#AppExe}"; ValueType: string; ValueName: "FriendlyAppName"; ValueData: "Pylon"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Classes\Applications\{#AppExe}"; ValueType: string; ValueName: "FriendlyAppName"; ValueData: "My VLC"; Flags: uninsdeletekey
 Root: HKA; Subkey: "Software\Classes\Applications\{#AppExe}\shell\open\command"; ValueType: string; ValueData: """{app}\{#AppExe}"" ""%1"""
-Root: HKA; Subkey: "Software\Pylon\Capabilities"; ValueType: string; ValueName: "ApplicationName"; ValueData: "Pylon"; Flags: uninsdeletekey
-Root: HKA; Subkey: "Software\Pylon\Capabilities"; ValueType: string; ValueName: "ApplicationDescription"; ValueData: "A media player built on libVLC."
-Root: HKA; Subkey: "Software\Pylon\Capabilities"; ValueType: string; ValueName: "ApplicationIcon"; ValueData: "{app}\{#AppExe},0"
-Root: HKA; Subkey: "Software\RegisteredApplications"; ValueType: string; ValueName: "Pylon"; ValueData: "Software\Pylon\Capabilities"; Flags: uninsdeletevalue
+Root: HKA; Subkey: "Software\MyVLC\Capabilities"; ValueType: string; ValueName: "ApplicationName"; ValueData: "My VLC"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\MyVLC\Capabilities"; ValueType: string; ValueName: "ApplicationDescription"; ValueData: "A media player built on libVLC."
+Root: HKA; Subkey: "Software\MyVLC\Capabilities"; ValueType: string; ValueName: "ApplicationIcon"; ValueData: "{app}\{#AppExe},0"
+Root: HKA; Subkey: "Software\RegisteredApplications"; ValueType: string; ValueName: "My VLC"; ValueData: "Software\MyVLC\Capabilities"; Flags: uninsdeletevalue
 
 ; Folder context menu
 Root: HKA; Subkey: "Software\Classes\Directory\shell\Pylon.Play"; ValueType: string; ValueData: "{cm:PlayFolder}"; Flags: uninsdeletekey; Tasks: folder
@@ -183,7 +183,7 @@ Root: HKA; Subkey: "Software\Pylon\Capabilities\FileAssociations"; ValueType: st
 Root: HKA; Subkey: "Software\Classes\Applications\{#AppExe}\SupportedTypes"; ValueType: string; ValueName: ".wv"; ValueData: ""
 
 [Run]
-Filename: "{app}\{#AppExe}"; Description: "{cm:LaunchProgram,Pylon}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\{#AppExe}"; Description: "{cm:LaunchProgram,My VLC}"; Flags: nowait postinstall skipifsilent
 ; in-app updates run the setup with /SILENT: start the new version afterwards
 Filename: "{app}\{#AppExe}"; Flags: nowait; Check: WizardSilent
-Filename: "ms-settings:defaultapps?registeredAppUser=Pylon"; Description: "{cm:OpenDefaults}"; Flags: shellexec postinstall skipifsilent unchecked nowait; Tasks: assoc
+Filename: "ms-settings:defaultapps?registeredAppUser=My%20VLC"; Description: "{cm:OpenDefaults}"; Flags: shellexec postinstall skipifsilent unchecked nowait; Tasks: assoc

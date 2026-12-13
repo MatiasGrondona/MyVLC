@@ -245,7 +245,7 @@ public partial class DialogWindow
     {
         if (await Task.Run(() => Ffmpeg.Available)) return true;
         if (!OfferTool(dlg, "ffmpeg", "Convert with ffmpeg",
-                "Converting needs ffmpeg, a free open-source tool. Pylon can download it now (about 200 MB from github.com/BtbN/FFmpeg-Builds).")) return false;
+                "Converting needs ffmpeg, a free open-source tool. My VLC can download it now (about 200 MB from github.com/BtbN/FFmpeg-Builds).")) return false;
         dlg.SaveBtn.IsEnabled = false;
         var download = BackgroundJobs.Start("ffmpeg", async (job, cancel) =>
         {

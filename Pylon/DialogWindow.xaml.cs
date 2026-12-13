@@ -264,13 +264,13 @@ public partial class DialogWindow : Window
         DockPanel.SetDock(badge, Dock.Left);
         heading.Children.Add(badge);
         heading.Children.Add(Stack(
-            new TextBlock { Text = L.F("Pylon {0} is available", r.Version.ToString(3)), FontSize = 23, FontWeight = FontWeights.SemiBold, Foreground = R("FgA0"), TextWrapping = TextWrapping.Wrap },
+            new TextBlock { Text = L.F("My VLC {0} is available", r.Version.ToString(3)), FontSize = 23, FontWeight = FontWeights.SemiBold, Foreground = R("FgA0"), TextWrapping = TextWrapping.Wrap },
             new TextBlock { Text = L.F("You have version {0}.", Updater.Current.ToString(3)), FontSize = 13, Foreground = R("FgA3"), Margin = new Thickness(0, 6, 0, 0), TextWrapping = TextWrapping.Wrap }));
         var body = Stack(
             heading,
             new Border { Background = R("BgB2"), CornerRadius = new CornerRadius(10), Padding = new Thickness(18, 16, 18, 16), Child = Stack(
                 new TextBlock { Text = L.T("What's new"), FontSize = 14, FontWeight = FontWeights.SemiBold, Foreground = R("FgA0"), Margin = new Thickness(0, 0, 0, 10) }, notes) },
-            new TextBlock { Text = L.T(download != null ? "Pylon will restart after the update. Your settings will be kept." : "The release page will open in your browser."), FontSize = 12, Foreground = R("FgA3"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 14, 0, 8) });
+            new TextBlock { Text = L.T(download != null ? "My VLC will restart after the update. Your settings will be kept." : "The release page will open in your browser."), FontSize = 12, Foreground = R("FgA3"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 14, 0, 8) });
         var dlg = new DialogWindow(owner, "Update available", body) { Width = 660 };
         dlg.CancelBtn.Content = L.T("Later");
         dlg.SaveBtn.Content = L.T(download != null ? "Update and restart" : installed && r.SetupUrl != null ? "Update now" : "Download");
@@ -324,7 +324,7 @@ public partial class DialogWindow : Window
                 if (p.Stage == Updater.Stage.Installing)
                 {
                     fill.ScaleX = 1;
-                    status.Text = L.T("Installing, Pylon will restart…");
+                    status.Text = L.T("Installing, My VLC will restart…");
                     detail.Text = "";
                     return;
                 }
@@ -370,7 +370,7 @@ public partial class DialogWindow : Window
 
     /// <summary>The first web page played: may Pylon fetch yt-dlp?</summary>
     public static bool OfferYtDlp(Window owner) => OfferTool(owner, "yt-dlp", "Play videos from websites",
-        "YouTube, Twitch, VK, Rutube, SoundCloud and about 1,800 other sites play through yt-dlp, a free open-source tool. Pylon can download it now (about 18 MB from github.com/yt-dlp) and keep it up to date.");
+        "YouTube, Twitch, VK, Rutube, SoundCloud and about 1,800 other sites play through yt-dlp, a free open-source tool. My VLC can download it now (about 18 MB from github.com/yt-dlp) and keep it up to date.");
 
     /// <summary>Pick one of several lines (a button each); -1 when cancelled.</summary>
     public static int Choose(Window owner, string title, string heading, IReadOnlyList<string> options, string text = "")
@@ -470,19 +470,19 @@ public partial class DialogWindow : Window
     {
         var logo = new Icon { Glyph = "logo", Tint = "@FgA0", Width = 72, Height = 72, Margin = new Thickness(0, 0, 24, 0), VerticalAlignment = VerticalAlignment.Top };
         var text = Stack(
-            new TextBlock { Text = "Pylon", FontSize = 22, Foreground = R("FgA0") },
+            new TextBlock { Text = "My VLC", FontSize = 22, Foreground = R("FgA0") },
             new TextBlock { Text = L.T("A VLC redesign built on libVLC"), FontSize = 14, Foreground = R("Accent"), Margin = new Thickness(0, 4, 0, 14) },
             new TextBlock { Text = $"{L.T("Player")} {typeof(DialogWindow).Assembly.GetName().Version?.ToString(3)}  ·  libVLC {libVlcVersion.Split(' ')[0]}", FontSize = 14, Foreground = R("FgA2") },
             new TextBlock
             {
-                Text = L.T("Free software under the GPL-3.0. Playback by libVLC from VideoLAN (LGPL-2.1); VLC is a trademark of VideoLAN and Pylon is not affiliated with it. Interface based on Juxtopposed's \"VLC Redesign\" (Figma Community) — thank you! Icons: Phosphor (MIT). Radio directory: radio-browser.info."),
+                Text = L.T("Free software under the GPL-3.0. Playback by libVLC from VideoLAN (LGPL-2.1); VLC is a trademark of VideoLAN and My VLC is not affiliated with it. Interface based on Juxtopposed's \"VLC Redesign\" (Figma Community) — thank you! Icons: Phosphor (MIT). Radio directory: radio-browser.info."),
                 FontSize = 13, Foreground = R("FgA3"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 12, 0, 0), LineHeight = 21,
             });
         var row = new DockPanel { Margin = new Thickness(0, 0, 0, 10) };
         DockPanel.SetDock(logo, Dock.Left);
         row.Children.Add(logo);
         row.Children.Add(text);
-        var dlg = new DialogWindow(owner, "About Pylon", row) { Width = 620 };
+        var dlg = new DialogWindow(owner, "About My VLC", row) { Width = 620 };
         dlg.CancelBtn.Visibility = Visibility.Collapsed;
         dlg.SaveBtn.Content = L.T("Close");
         dlg.Run(() => true);

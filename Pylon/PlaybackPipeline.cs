@@ -28,7 +28,7 @@ public partial class MainWindow
         var video = _mp.Media?.Tracks.FirstOrDefault(t => t.TrackType == TrackType.Video);
         var codec = video is { Codec: > 0 } v ? $"{FourCC(v.Codec)} · {v.Data.Video.Width}×{v.Data.Video.Height}" : L.T("No video track");
         var decoder = _mp.OnOwnEngine ? _mp.OwnHardwareDecoding ? "D3D11VA" : L.T("Software decoding") : L.T(_pipeline.Decoder);
-        return $"{L.T("Engine")}: {(_mp.OnOwnEngine ? "Pylon" : "libVLC")}\n{codec}\n"
+        return $"{L.T("Engine")}: {(_mp.OnOwnEngine ? "My VLC" : "libVLC")}\n{codec}\n"
             + $"{L.T("Decoder")}: {decoder}\n{L.T("Video output")}: {(_mp.OnOwnEngine ? "Direct3D 11" : L.T(_pipeline.Renderer))}\n"
             + $"{L.T("Audio output")}: {AudioChain.Output} · {Settings.Str("audio.device")}\n"
             + $"{L.T("HDR preference")}: {Settings.Str("video.hdr")}\n"

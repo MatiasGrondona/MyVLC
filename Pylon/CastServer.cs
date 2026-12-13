@@ -19,7 +19,7 @@ public sealed class CastServer : IDisposable
     public string Host { get; }
     public int PagePort { get; }
     public int StreamPort { get; }
-    public string Title { get; set; } = "Pylon";
+    public string Title { get; set; } = "My VLC";
 
     public string StreamUrl => $"http://{Host}:{StreamPort}/stream.ts";
     public string PageUrl => $"http://{Host}:{PagePort}/";
@@ -89,14 +89,14 @@ public sealed class CastServer : IDisposable
         var ru = L.Ru;
         return $$"""
             <!doctype html><html lang="{{(ru ? "ru" : "en")}}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-            <title>Pylon — {{title}}</title>
+            <title>My VLC — {{title}}</title>
             <style>
               body{margin:0;min-height:100vh;display:grid;place-items:center;background:#111;color:#ddd;font:16px/1.5 system-ui,sans-serif}
               main{max-width:420px;padding:24px}h1{font-size:20px;color:#fff;margin:0 0 4px}p{color:#999}
               a.btn{display:block;text-align:center;background:#d37918;color:#111;font-weight:600;padding:14px;border-radius:12px;text-decoration:none;margin:20px 0 12px}
               code{display:block;background:#1d1d1d;padding:12px;border-radius:10px;word-break:break-all;color:#eee;user-select:all}
             </style></head><body><main>
-            <h1>{{title}}</h1><p>{{(ru ? "Трансляция из Pylon" : "Streaming from Pylon")}}</p>
+            <h1>{{title}}</h1><p>{{(ru ? "Трансляция из My VLC" : "Streaming from My VLC")}}</p>
             <a class="btn" href="vlc://{{url}}">{{(ru ? "Открыть в VLC" : "Open in VLC")}}</a>
             <p>{{(ru ? "Или вставьте этот адрес в VLC, Kodi или плеер телевизора («Сетевой поток»):" : "Or paste this address into VLC, Kodi or your TV's player (\"Network stream\"):")}}</p>
             <code>{{url}}</code>

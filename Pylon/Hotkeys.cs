@@ -83,7 +83,7 @@ public static class Hotkeys
         new("opendisc", "Media", "Open disc", "Ctrl+D", w => w.OpenDisc()),
         new("settings", "App", "Settings", "Ctrl+P", w => w.OpenSettings()),
         new("effects", "App", "Effects and filters", "Ctrl+E", w => w.ToggleEffects()),
-        new("about", "App", "About Pylon", "Shift+F1", w => w.ShowAbout()),
+        new("about", "App", "About My VLC", "Shift+F1", w => w.ShowAbout()),
         new("quit", "App", "Quit", "Ctrl+Q", w => w.Quit()),
     ];
 

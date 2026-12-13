@@ -127,7 +127,7 @@ public partial class MainWindow
         if (!Ffmpeg.Available)
         {
             if (!DialogWindow.OfferTool(this, "ffmpeg", "Second subtitle from the video",
-                    "Taking a subtitle out of the video needs ffmpeg, a free open-source tool. Pylon can download it now (about 200 MB from github.com/BtbN/FFmpeg-Builds).")) return;
+                    "Taking a subtitle out of the video needs ffmpeg, a free open-source tool. My VLC can download it now (about 200 MB from github.com/BtbN/FFmpeg-Builds).")) return;
             Osd(L.T("Downloading FFmpeg…"), 60);
             var ffMeter = new Meter();
             if (!await Ffmpeg.InstallAsync(new Progress<double>(p => OsdProgress(L.F("ffmpeg {0}%", (int)(p * 100)), p, ffMeter, 60)))) { Osd(L.T("Couldn't download ffmpeg"), 3); return; }

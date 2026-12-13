@@ -45,7 +45,7 @@ public partial class MainWindow
             [L.T("Invite friends: they follow you"), L.T("Join a friend")]);
         if (pick == 0) HostParty();
         if (pick != 1) return;
-        if (DialogWindow.AskName(this, "Watch together", "Your friend's address", "The link from their Pylon (⋯ → Watch Together → Invite friends), or from their room's page.", "https://…/r/…/  ·  http://192.168.1.10:51234/…/") is not { } url) return;
+        if (DialogWindow.AskName(this, "Watch together", "Your friend's address", "The link from their My VLC (⋯ → Watch Together → Invite friends), or from their room's page.", "https://…/r/…/  ·  http://192.168.1.10:51234/…/") is not { } url) return;
         JoinParty(url);
     }
 
@@ -344,7 +344,7 @@ public partial class MainWindow
         }
         return new
         {
-            title = _index >= 0 ? _title : "Pylon", artist = _index >= 0 ? _artist : null, playing = _mp.IsPlaying,
+            title = _index >= 0 ? _title : "My VLC", artist = _index >= 0 ? _artist : null, playing = _mp.IsPlaying,
             file = _index >= 0 && CurrentPath is { } cp ? (cp.Contains("://") ? cp : Path.GetFileName(cp)) : null,
             time = Math.Max(0, _mp.Time), length = Math.Max(0, _mp.Length), volume = (int)Math.Round(Volume.Value * 100),
             stream = _cast?.StreamUrl, // Watch Together: friends without the file play this

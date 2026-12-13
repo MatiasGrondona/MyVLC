@@ -76,7 +76,7 @@ public sealed class RemoteServer : IDisposable
         return $$"""
             <!doctype html><html lang="{{(ru ? "ru" : "en")}}"><head><meta charset="utf-8">
             <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><meta name="theme-color" content="#111">
-            <title>Pylon</title>
+            <title>My VLC</title>
             <style>
               *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
               body{margin:0;min-height:100vh;display:flex;flex-direction:column;justify-content:center;background:#111;color:#eee;font:16px/1.4 system-ui,sans-serif;padding:24px}
@@ -91,7 +91,7 @@ public sealed class RemoteServer : IDisposable
               input[type=range]{width:100%;accent-color:#d37918}
               .vol{display:flex;gap:12px;align-items:center;color:#999}
             </style></head><body>
-            <h1 id="title">Pylon</h1><div id="artist"></div>
+            <h1 id="title">My VLC</h1><div id="artist"></div>
             <div id="bar"><div id="fill"></div></div><div class="t"><span id="time">0:00</span><span id="len">0:00</span></div>
             <div class="row">
               <button onclick="go('prev')" aria-label="previous">⏮</button><button onclick="go('back')" aria-label="-15s">↺</button>
@@ -102,7 +102,7 @@ public sealed class RemoteServer : IDisposable
             <script>
               const $=id=>document.getElementById(id), f=ms=>{const s=Math.max(0,Math.floor(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
               let dragging=false; $('vol').onpointerdown=()=>dragging=true; $('vol').onpointerup=()=>dragging=false;
-              function show(s){ $('title').textContent=s.title||'Pylon'; $('artist').textContent=s.artist||'';
+              function show(s){ $('title').textContent=s.title||'My VLC'; $('artist').textContent=s.artist||'';
                 $('toggle').textContent=s.playing?'⏸':'▶'; $('time').textContent=f(s.time); $('len').textContent=f(s.length);
                 $('fill').style.width=(s.length?100*s.time/s.length:0)+'%'; if(!dragging) $('vol').value=s.volume; }
               async function go(c,v){ try{ show(await (await fetch('api/'+c+(v!==undefined?'?v='+v:''))).json()); }catch(e){} }

@@ -940,11 +940,11 @@ public sealed class LyricsOnlyWindow : Window
     {
         if (_menu is { IsOpen: true }) _menu.IsOpen = false;
         var line = at == null ? _lyrics.LineAtMouse : null;
-        var sources =new List<(string Name, string Value)> { (L.T("Auto"), "auto"), ("Pylon", "pylon") };
+        var sources = new List<(string Name, string Value)> { (L.T("Auto"), "auto"), ("My VLC", "pylon") };
         try
         {
             _manager ??= await GlobalSystemMediaTransportControlsSessionManager.RequestAsync();
-            foreach (var s in _manager.GetSessions().Where(s => !s.SourceAppUserModelId.Contains("Pylon", StringComparison.OrdinalIgnoreCase)))
+            foreach (var s in _manager.GetSessions().Where(s => !s.SourceAppUserModelId.Contains("Pylon", StringComparison.OrdinalIgnoreCase) && !s.SourceAppUserModelId.Contains("MyVLC", StringComparison.OrdinalIgnoreCase)))
                 sources.Add((RemoteView.AppName(s.SourceAppUserModelId), s.SourceAppUserModelId));
         }
         catch (Exception e) when (e is System.Runtime.InteropServices.COMException or InvalidOperationException or UnauthorizedAccessException) { }
@@ -1261,19 +1261,19 @@ public sealed class LyricsOnlyWindow : Window
             _own = own;
             _session = session;
             Hook(_poll.IsEnabled ? session : null);
-            _source.Content = (src == "auto" ? L.T("Auto") + " · " : "") + (own ? "Pylon" : session != null ? RemoteView.AppName(session.SourceAppUserModelId) : src == "pylon" ? "Pylon" : "—");
+            _source.Content = (src == "auto" ? L.T("Auto") + " · " : "") + (own ? "My VLC" : session != null ? RemoteView.AppName(session.SourceAppUserModelId) : src == "pylon" ? "My VLC" : "—");
             if (own)
             {
                 CancelLyrics();
                 _key = _main.CurrentPath;
                 _for = "pylon:" + _key;
-                if (_key == null) { ShowTrack("", null, null); ShowLyrics(L.T("Nothing is playing. Start a song in Pylon or another app.")); return; }
+                if (_key == null) { ShowTrack("", null, null); ShowLyrics(L.T("Nothing is playing. Start a song in My VLC or another app.")); return; }
                 var (title, artist) = _main.LyricsTrack;
                 ShowTrack(title, artist, _main.ArtImage.Source);
                 ShowOwn();
                 return;
             }
-            if (session == null) { CancelLyrics(); _for = _key = null; _dur = 0; ShowTrack("", null, null); ShowLyrics(L.T("Nothing is playing. Start a song in Pylon or another app.")); return; }
+            if (session == null) { CancelLyrics(); _for = _key = null; _dur = 0; ShowTrack("", null, null); ShowLyrics(L.T("Nothing is playing. Start a song in My VLC or another app.")); return; }
             var est = Now;
             var wasPlaying = _playing;
             var (p, nowPlaying, rate) = RemoteView.Position(session, est, ref _updated);
@@ -1285,7 +1285,7 @@ public sealed class LyricsOnlyWindow : Window
             var info = session.GetPlaybackInfo();
             _ctl = (info.IsShuffleActive == true, info.AutoRepeatMode, info.Controls.IsShuffleEnabled, info.Controls.IsRepeatEnabled);
             var props = await session.TryGetMediaPropertiesAsync();
-            if (string.IsNullOrWhiteSpace(props.Title)) { _for = _key = null; ShowTrack("", null, null); ShowLyrics(L.T("Nothing is playing. Start a song in Pylon or another app.")); return; }
+            if (string.IsNullOrWhiteSpace(props.Title)) { _for = _key = null; ShowTrack("", null, null); ShowLyrics(L.T("Nothing is playing. Start a song in My VLC or another app.")); return; }
             var key = $"{props.Artist}|{props.Title}";
             if (key == _for) return;
             (_for, _key) = (key, "remote://" + key);

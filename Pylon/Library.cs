@@ -292,7 +292,7 @@ public static class Library
     public static string TitleOf(string path)
     {
         if (Data.Meta.GetValueOrDefault(path) is { Title: { Length: > 0 } t } m) return m.Artist is { Length: > 0 } a ? $"{t} - {a}" : t;
-        if (HistoryOf(path) is { Title: { Length: > 0 } ht } h && ht != "Pylon") // "Pylon": entries saved by 1.0.0 with the title bar text
+        if (HistoryOf(path) is { Title: { Length: > 0 } ht } h && ht != "Pylon" && ht != "My VLC") // entries saved with the title bar text
             return h.Artist is { Length: > 0 } ha ? $"{ht} - {ha}" : ht;
         return Titles.GetValueOrDefault(path) ?? DisplayName(path);
     }

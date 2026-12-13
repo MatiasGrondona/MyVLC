@@ -121,10 +121,10 @@ public class OnboardingWindow : Window
             Children =
             {
                 new Icon { Glyph = "logo", Tint = "@FgA0", Width = 96, Height = 96, HorizontalAlignment = HorizontalAlignment.Left },
-                new TextBlock { Text = L.T("Welcome to Pylon!"), FontSize = 34, FontWeight = FontWeights.SemiBold, Foreground = R("FgA0"), Margin = new Thickness(0, 28, 0, 14) },
+                new TextBlock { Text = L.T("Welcome to My VLC!"), FontSize = 34, FontWeight = FontWeights.SemiBold, Foreground = R("FgA0"), Margin = new Thickness(0, 28, 0, 14) },
                 new TextBlock
                 {
-                    Text = L.T("Pylon is a free and open source media player built on the VLC engine. It plays most multimedia files as well as DVDs, Audio CDs, VCDs, and various streaming protocols."),
+                    Text = L.T("My VLC is a free and open source media player built on the VLC engine. It plays most multimedia files as well as DVDs, Audio CDs, VCDs, and various streaming protocols."),
                     FontSize = 16, Foreground = R("FgA2"), TextWrapping = TextWrapping.Wrap, MaxWidth = 640, HorizontalAlignment = HorizontalAlignment.Left, LineHeight = 26,
                 },
                 new TextBlock { Text = L.T("Choose a Media Folder to get started with"), FontSize = 16, Foreground = R("FgA0"), Margin = new Thickness(0, 48, 0, 12) },
@@ -138,7 +138,7 @@ public class OnboardingWindow : Window
     /// <summary>The same window as Settings → file types: Windows lets only the user pick the default app.</summary>
     Button DefaultPlayer()
     {
-        var b = new Button { Content = L.T("Make Pylon the default player"), Style = St("SecondaryButton"), Background = R("BgRaised"), Height = 40, Margin = new Thickness(0, 20, 0, 0), HorizontalAlignment = HorizontalAlignment.Left };
+        var b = new Button { Content = L.T("Make My VLC the default player"), Style = St("SecondaryButton"), Background = R("BgRaised"), Height = 40, Margin = new Thickness(0, 20, 0, 0), HorizontalAlignment = HorizontalAlignment.Left };
         b.Click += (_, _) => { Settings.Set("app.assocasked", true); DialogWindow.FileTypes(this); };
         return b;
     }

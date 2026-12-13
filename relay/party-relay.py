@@ -175,7 +175,7 @@ dialog .r{display:flex;gap:8px;justify-content:flex-end}
   <div class="now"><div class="t" id="title">__TITLE__</div><div class="s" id="sub"></div></div>
   <div class="acts">
     <a class="btn acc" href="__JOIN__"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg><span data-i="open">Open in Pylon</span></a>
-    <a class="btn" href="https://github.com/MatiasGrondona/MyVLC/releases/latest/download/Pylon-win-Setup.exe"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i="get">Get Pylon</span></a>
+    <a class="btn" href="https://github.com/MatiasGrondona/MyVLC/releases/latest/download/MyVLC-win-Setup.exe"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i="get">Get My VLC</span></a>
     <button class="btn" id="nameBtn"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span id="nameTxt"></span></button>
   </div>
 </div>

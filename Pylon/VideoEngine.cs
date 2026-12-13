@@ -1131,7 +1131,7 @@ public static class EngineTest
             Content = host,
             Width = 960,
             Height = 540,
-            Title = "Pylon engine test",
+            Title = "My VLC engine test",
             Background = System.Windows.Media.Brushes.Black,
             ShowActivated = false,
             Topmost = true,

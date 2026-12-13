@@ -53,7 +53,7 @@ public partial class App : Application
                         { MessageBox.Show(restore.Message, L.T("Profile recovery"), MessageBoxButton.OK, MessageBoxImage.Error); }
                     }
                 }
-                var message = L.T("Pylon could not read this profile. The original files have not been changed.") + "\n\n"
+                var message = L.T("My VLC could not read this profile. The original files have not been changed.") + "\n\n"
                     + Library.Dir + "\n\n" + error.Message + "\n\n" + L.T("Choose another profile folder to continue, or cancel to exit.");
                 if (MessageBox.Show(message, L.T("Profile error"), MessageBoxButton.OKCancel, MessageBoxImage.Error) != MessageBoxResult.OK)
                 { Shutdown(); return; }
@@ -63,7 +63,7 @@ public partial class App : Application
                 Library.Dir = folder.FolderName;
                 Environment.SetEnvironmentVariable("PYLON_DATA", Library.Dir);
                 if (SingleInstance.IsRunning())
-                { MessageBox.Show(L.T("Pylon is already running with the selected profile."), "Pylon"); Shutdown(); return; }
+                { MessageBox.Show(L.T("My VLC is already running with the selected profile."), "My VLC"); Shutdown(); return; }
             }
         }
         InterfaceRendering.Apply();
@@ -113,7 +113,7 @@ public static class ErrorLog
             System.IO.Directory.CreateDirectory(Library.Dir);
             var file = new System.IO.FileInfo(FilePath);
             if (file.Exists && file.Length > 1 << 20) file.Delete();
-            System.IO.File.AppendAllText(FilePath, $"{DateTime.Now:yyyy-MM-dd HH:mm:ss} [{where}] Pylon {Updater.Current.ToString(3)}{Environment.NewLine}{text}{Environment.NewLine}{Environment.NewLine}");
+            System.IO.File.AppendAllText(FilePath, $"{DateTime.Now:yyyy-MM-dd HH:mm:ss} [{where}] My VLC {Updater.Current.ToString(3)}{Environment.NewLine}{text}{Environment.NewLine}{Environment.NewLine}");
         }
         catch (Exception io) when (io is System.IO.IOException or UnauthorizedAccessException) { }
     }
@@ -128,7 +128,7 @@ public static class ErrorLog
         }
         Note(where, e.ToString());
         if (where != "fatal")
-            Application.Current?.Dispatcher.BeginInvoke(() => Show?.Invoke(L.F("Something went wrong ({0}). Pylon kept going; details are in errors.log.", e.GetType().Name)));
+            Application.Current?.Dispatcher.BeginInvoke(() => Show?.Invoke(L.F("Something went wrong ({0}). My VLC kept going; details are in errors.log.", e.GetType().Name)));
     }
 }
 

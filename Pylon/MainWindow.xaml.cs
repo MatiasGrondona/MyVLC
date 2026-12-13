@@ -105,7 +105,7 @@ public partial class MainWindow : Window
         Settings.OpenHotkeys = w => DialogWindow.EditHotkeys(w);
         Settings.ClearHistory = w =>
         {
-            if (MessageBox.Show(w, L.T("Clear the list of recently played items?"), "Pylon", MessageBoxButton.OKCancel) != MessageBoxResult.OK) return;
+            if (MessageBox.Show(w, L.T("Clear the list of recently played items?"), "My VLC", MessageBoxButton.OKCancel) != MessageBoxResult.OK) return;
             Library.Data.History.Clear();
             Library.Touch();
         };
@@ -419,7 +419,7 @@ public partial class MainWindow : Window
             return;
         }
         if (_tray != null) return;
-        _tray = new TrayIcon(_index >= 0 ? MiniTitle.Text : "Pylon");
+        _tray = new TrayIcon(_index >= 0 ? MiniTitle.Text : "My VLC");
         _tray.Click += ShowFromTray;
         _tray.RightClick += () =>
         {
@@ -432,8 +432,8 @@ public partial class MainWindow : Window
                 Item("Next item", "skip-forward", null, Next),
                 new Separator(),
                 Item("Lyrics only", "microphone-stage-duotone", null, OpenLyricsWindow),
-                Item("Show Pylon", "app-window", null, ShowFromTray),
-                Item("Quit Pylon", "sign-out", null, Quit),
+                Item("Show My VLC", "app-window", null, ShowFromTray),
+                Item("Quit My VLC", "sign-out", null, Quit),
             }) cm.Items.Add(item);
             cm.IsOpen = true;
         };
@@ -1010,7 +1010,7 @@ public partial class MainWindow : Window
         var what = tried == null ? null : tried.IndexOf(':') is var colon and > 0 ? $"{tried[..colon]}, {Path.GetFileName(tried[(colon + 1)..].TrimEnd('\\'))}" : tried;
         var pick = tried == null
             ? DialogWindow.Choose(this, "Sign in to YouTube", "YouTube wants you signed in",
-                options, "For age-restricted videos and \"confirm you're not a bot\": Pylon can use the sign-in of a browser where you're logged in to YouTube. The cookies stay on this computer and go only to YouTube. Firefox works best; close Chrome or Edge before using them.")
+                options, "For age-restricted videos and \"confirm you're not a bot\": My VLC can use the sign-in of a browser where you're logged in to YouTube. The cookies stay on this computer and go only to YouTube. Firefox works best; close Chrome or Edge before using them.")
             : DialogWindow.Choose(this, "Sign in to YouTube", L.F("The sign-in from {0} didn't work", what),
                 options, "YouTube didn't accept it: it's out of date, or that profile isn't signed in. Open YouTube in the browser you use every day, check that you're signed in, and choose that browser and profile here (or a fresh cookies.txt).");
         if (pick < 0 || pick == options.Count - 1) return false;
@@ -1071,9 +1071,9 @@ public partial class MainWindow : Window
         _tags = string.Join("\n", Enum.GetValues<MetadataType>().Select(t => media.Meta(t)).Where(v => !string.IsNullOrEmpty(v)));
         if (_cast != null) _cast.Title = title;
         SessionTrack(_isAudio, title, _artist, _track.Album, media.Meta(MetadataType.ArtworkURL));
-        TitleText.Text = Settings.Bool("ui.titlefile") ? title : "Pylon";
+        TitleText.Text = Settings.Bool("ui.titlefile") ? title : "My VLC";
         MiniTitle.Text = string.IsNullOrWhiteSpace(artist) ? title : $"{title} - {artist}";
-        Title = $"{title} - Pylon";
+        Title = $"{title} - My VLC";
         MusicCaption.Text = MiniTitle.Text;
         if (_tray != null) _tray.Tip = MiniTitle.Text;
         SetArtwork(media.Meta(MetadataType.ArtworkURL));
@@ -1289,8 +1289,8 @@ public partial class MainWindow : Window
     async Task InstallEngineLibs()
     {
         {
-            if (!SnapMode && !EngineAgreed && !DialogWindow.OfferTool(this, "FFmpeg", "Pylon's own video engine",
-                    "The engine needs FFmpeg's libraries, free and open-source. Pylon can download them now (about 80 MB from github.com/BtbN/FFmpeg-Builds); they're only used for this engine."))
+            if (!SnapMode && !EngineAgreed && !DialogWindow.OfferTool(this, "FFmpeg", "My VLC's own video engine",
+                    "The engine needs FFmpeg's libraries, free and open-source. My VLC can download them now (about 80 MB from github.com/BtbN/FFmpeg-Builds); they're only used for this engine."))
             {
                 Settings.Set("playback.ownengine", "false");
                 return;
@@ -1343,7 +1343,7 @@ public partial class MainWindow : Window
         else if (_afterOwnEngine) ApplyVolume(); // the engine left the session's volume at 100 %
         _afterOwnEngine = _mp.OnOwnEngine;
         ErrorLog.Note("audio level", FormattableString.Invariant($"engine={(_mp.OnOwnEngine ? "Pylon" : "libVLC")}; requested={VolumePercent}%; output={AudioChain.Output}; libVLC volume={_mp.Volume}; track gain={_trackGain:0.###}; muted={_mp.Mute}"));
-        if (ShowEngine && !_isAudio) Osd(_mp.OnOwnEngine ? "Движок: Pylon" : "Движок: libVLC", 4);
+        if (ShowEngine && !_isAudio) Osd(_mp.OnOwnEngine ? "Движок: My VLC" : "Движок: libVLC", 4);
         NoticePartialPlayback(_errorAttempt, _mp, CurrentPath);
     }
 
@@ -1383,6 +1383,7 @@ public partial class MainWindow : Window
         switch (Settings.Str("playback.finish"))
         {
             case "Clear the queue": ClearQueue(); break;
+            case "Close My VLC":
             case "Close Pylon": Close(); break;
             default: _mp.Stop(); ShowIdle(); break;
         }
@@ -1416,7 +1417,7 @@ public partial class MainWindow : Window
         var messages = _playbackDiagnostics.Snapshot();
         var failure = await Task.Run(() => PlaybackDiagnostics.Inspect(failedPath, messages));
         if (!IsLoaded || Dispatcher.HasShutdownStarted || attempt != _errorAttempt || CurrentPath != failedPath || _mp != player) return;
-        failure = failure with { Details = $"Engine: {(_mp.OnOwnEngine ? "Pylon" : "libVLC")}\nTracks: {(tracks.Length > 0 ? tracks : "not identified")}\n" + failure.Details };
+        failure = failure with { Details = $"Engine: {(_mp.OnOwnEngine ? "My VLC" : "libVLC")}\nTracks: {(tracks.Length > 0 ? tracks : "not identified")}\n" + failure.Details };
         _lastPlaybackFailure = failure;
         _lastFailedName = name;
         ErrorLog.Note("playback error", L.T(failure.Reason) + "\n" + failure.Details);
@@ -1501,8 +1502,8 @@ public partial class MainWindow : Window
         _artist = song.Artist;
         _track = (song.Title, song.Artist, song.Album, _track.Duration);
         MiniTitle.Text = MusicCaption.Text = $"{song.Title} - {song.Artist}";
-        TitleText.Text = Settings.Bool("ui.titlefile") ? song.Title : "Pylon";
-        Title = $"{song.Title} - Pylon";
+        TitleText.Text = Settings.Bool("ui.titlefile") ? song.Title : "My VLC";
+        Title = $"{song.Title} - My VLC";
         if (meta.Art != null) SetArtwork(meta.Art);
         SessionTrack(true, song.Title, song.Artist, song.Album, meta.Art);
         Library.Remember(src, song.Title, song.Artist, _mp.Time, _mp.Length, true);
@@ -1557,8 +1558,8 @@ public partial class MainWindow : Window
     {
         EndRecording();
         _index = -1;
-        TitleText.Text = MiniTitle.Text = "Pylon";
-        Title = "Pylon";
+        TitleText.Text = MiniTitle.Text = "My VLC";
+        Title = "My VLC";
         FolderBtn.Visibility = Visibility.Collapsed;
         ResumeBanner.Visibility = Visibility.Collapsed;
         TimeText.Text = DurationText.Text = "--:--:--";
@@ -1982,8 +1983,8 @@ public partial class MainWindow : Window
         Settings.Save();
         var lang = Settings.Str("general.language");
         var ru = lang == "Русский" || (lang == "System" && System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ru");
-        var text = ru ? "Перезапустить Pylon, чтобы сменить язык?" : "Restart Pylon to change the language?";
-        if (MessageBox.Show(_settings is { IsLoaded: true } ? _settings : this, text, "Pylon", MessageBoxButton.YesNo) == MessageBoxResult.Yes) Restart();
+        var text = ru ? "Перезапустить My VLC, чтобы сменить язык?" : "Restart My VLC to change the language?";
+        if (MessageBox.Show(_settings is { IsLoaded: true } ? _settings : this, text, "My VLC", MessageBoxButton.YesNo) == MessageBoxResult.Yes) Restart();
     }
 
     public void Restart()
@@ -2068,13 +2069,13 @@ public partial class MainWindow : Window
             }
             catch (Exception e) when (e is System.Net.Http.HttpRequestException or TaskCanceledException or System.Text.Json.JsonException or KeyNotFoundException)
             {
-                if (manual) MessageBox.Show(owner, L.T("Couldn't check for updates. Check your internet connection."), "Pylon");
+                if (manual) MessageBox.Show(owner, L.T("Couldn't check for updates. Check your internet connection."), "My VLC");
                 return;
             }
             catch (Exception) when (!manual) { return; }
             if (r == null)
             {
-                if (manual) MessageBox.Show(owner, L.F("You're up to date (version {0}).", Updater.Current.ToString(3)), "Pylon");
+                if (manual) MessageBox.Show(owner, L.F("You're up to date (version {0}).", Updater.Current.ToString(3)), "My VLC");
                 return;
             }
             var installed = Updater.IsInstalled;
@@ -2110,7 +2111,7 @@ public partial class MainWindow : Window
         // moved over from the Inno installer (the bridge installs silently, so "first run" isn't flagged): drop the old copy
         if (Updater.IsVelopackInstall && ShellRegistration.HasInnoInstall) _ = Task.Run(ShellRegistration.RemoveInnoInstall);
         // the "Update available" window already showed what's new: after updating, a short note is enough
-        if (Version.TryParse(last, out var previous) && previous < current) Osd(L.F("Pylon updated to {0}", current.ToString(3)), 4);
+        if (Version.TryParse(last, out var previous) && previous < current) Osd(L.F("My VLC updated to {0}", current.ToString(3)), 4);
     }
 
     public void ShowAbout() => DialogWindow.About(this, Vlc.Version);
@@ -2148,7 +2149,7 @@ public partial class MainWindow : Window
             case "ui.sceneopacity": Scene.Opacity = SceneView.Brightness; break;
             case "ui.decorations" or "library.enabled" or "ui.cover" or "ui.spectrum" or "ui.spectrumstyle" or "ui.videobg" or "ui.musicbg" or "remote.auto" or "ui.livebg" or "ui.lyrics" or "ui.fscontrols" or "ui.fsopacity": ApplyLayout(); break;
             case "playback.ownengine": EnsureOwnEngine(); break;
-            case "ui.titlefile": if (_index >= 0) TitleText.Text = Settings.Bool(key) ? _title : "Pylon"; break;
+            case "ui.titlefile": if (_index >= 0) TitleText.Text = Settings.Bool(key) ? _title : "My VLC"; break;
             case "playback.speed": SetRate((float)Settings.Num(key)); break;
             case "playback.shuffle": BuildShuffle(); UpdateControlButtons(); break;
             case "playback.repeat" or "controls.skipbtn": UpdateControlButtons(); break;
@@ -3233,7 +3234,7 @@ public partial class MainWindow : Window
         items.Add(Item("Background tasks…", null, null, () => DialogWindow.BackgroundTasks(this)));
         items.Add(Item("Default player & file types…", null, null, () => DialogWindow.FileTypes(this)));
         items.Add(new Separator());
-        items.Add(Item("About Pylon", null, KeyOf("about"), ShowAbout));
+        items.Add(Item("About My VLC", null, KeyOf("about"), ShowAbout));
         return [.. items];
     }
 
@@ -3503,7 +3504,7 @@ public partial class MainWindow : Window
     {
         if (_setupNoted) return;
         _setupNoted = true;
-        var engine = _mp.OnOwnEngine ? "Pylon" : "libVLC";
+        var engine = _mp.OnOwnEngine ? "My VLC" : "libVLC";
         var track = _mp.OnOwnEngine ? null : _mp.Media?.Tracks.FirstOrDefault(t => t.TrackType == TrackType.Video);
         var video = track is { } v ? $"{FourCC(v.Codec)} {v.Data.Video.Width}x{v.Data.Video.Height} sar {v.Data.Video.SarNum}:{v.Data.Video.SarDen}" : "?";
         var wpf = $"tier {RenderCapability.Tier >> 16}, mode {RenderOptions.ProcessRenderMode}, dpi {VisualTreeHelper.GetDpi(this).PixelsPerDip:0.##}";
@@ -3708,7 +3709,7 @@ public partial class MainWindow : Window
             Sub("Open media", "folder-open", [Item("Open file(s)", null, KeyOf("open"), OpenFiles), Item("Open folder", null, KeyOf("openfolder"), OpenFolder), Item("Open network stream", null, KeyOf("openstream"), OpenStream)]),
             Item("Control another player", "spotify-logo-duotone", null, () => { if (RemoteShown) CloseOtherPlayer(); else OpenOtherPlayer(); }, check: RemoteShown),
             new Separator(),
-            Item("Quit Pylon", "sign-out", KeyOf("quit"), Quit),
+            Item("Quit My VLC", "sign-out", KeyOf("quit"), Quit),
         };
         if (song)
         {

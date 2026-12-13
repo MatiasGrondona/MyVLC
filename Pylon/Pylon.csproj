@@ -9,12 +9,13 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-    <AssemblyName>Pylon</AssemblyName>
+    <AssemblyName>MyVLC</AssemblyName>
     <RootNamespace>Pylon</RootNamespace>
-    <ApplicationIcon>Assets\pylon.ico</ApplicationIcon>
+    <ApplicationIcon>Assets\myvlc.ico</ApplicationIcon>
 
-    <Version>2.3.12</Version>
-    <Product>Pylon</Product>
+    <Version>2.3.13</Version>
+    <AssemblyTitle>My VLC</AssemblyTitle>
+    <Product>My VLC</Product>
     <Description>A media player built on libVLC, with a redesigned VLC interface.</Description>
     <Copyright>GPL-3.0-or-later</Copyright>
 
@@ -41,7 +42,7 @@
   <ItemGroup>
     <Resource Include="Assets\Viz\*.jpg" />
     <Resource Include="Assets\Icons\*.svg" />
-    <Resource Include="Assets\pylon.ico" />
+    <Resource Include="Assets\myvlc.ico" />
     <Resource Include="Viz\Shaders\*.cso" />
     <!-- license texts travel with every build (LGPL notice for libVLC) -->
     <None Include="..\LICENSE;..\THIRD-PARTY-NOTICES.md" CopyToOutputDirectory="PreserveNewest" Link="%(Filename)%(Extension)" />

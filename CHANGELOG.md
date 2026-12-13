@@ -3,7 +3,12 @@
 Each version's section becomes its GitHub release notes (`.github/workflows/release.yml`), and Pylon shows it in
 "What's new" after updating — the part between `<!-- ru -->` and `<!-- en -->` in Russian, the rest in English.
 
-## Unreleased
+## 2.3.13
+
+<!-- ru -->
+- Ребрендинг личного форка в **My VLC** с новой иконкой и графикой.
+- Безопасность: проверка `http`/`https` для ссылок в текстах песен и потоков Watch Together, подтверждение перехода по `pylon://`, пустой релей-сервер по умолчанию, проверка SHA-256 загружаемых инструментов, шифрование токенов и паролей через Windows DPAPI, безопасные пути субтитров.
+- Обновления и отчёты направлены на `MatiasGrondona/MyVLC`; автопроверка обновлений при запуске отключена по умолчанию.
 
 <!-- en -->
 - Branding & Icon: rebranded the application, UI copy (EN/RU), shell registration, installers, build scripts, and docs to **My VLC**, with a new Soft Chromatic Geometry VLC cone icon (`docs/brand/myvlc-icon.svg`, `Pylon/Assets/Icons/logo.svg`, `Pylon/Assets/myvlc.ico`, and regenerated brand PNGs).

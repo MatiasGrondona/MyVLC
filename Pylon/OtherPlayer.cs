@@ -76,7 +76,7 @@ public static class SpotifyApi
                 var q = Parse(path);
                 var code = q.GetValueOrDefault("state") == state ? q.GetValueOrDefault("code") : null;
                 var ok = code != null && await TokenAsync([("grant_type", "authorization_code"), ("code", code), ("redirect_uri", Redirect), ("client_id", ClientId), ("code_verifier", verifier)], false);
-                await Reply(stream, L.T(ok ? "Pylon is connected to Spotify. You can close this tab." : "Spotify sign-in didn't finish. Try again from Pylon."), cts.Token);
+                await Reply(stream, L.T(ok ? "My VLC is connected to Spotify. You can close this tab." : "Spotify sign-in didn't finish. Try again from My VLC."), cts.Token);
                 return ok;
             }
         }
@@ -86,7 +86,7 @@ public static class SpotifyApi
 
     static async Task Reply(Stream stream, string text, CancellationToken ct)
     {
-        var body = Encoding.UTF8.GetBytes($"<!doctype html><meta charset=utf-8><title>Pylon</title><body style=\"font:17px system-ui;background:#111;color:#eee;padding:48px\">{WebUtility.HtmlEncode(text)}");
+        var body = Encoding.UTF8.GetBytes($"<!doctype html><meta charset=utf-8><title>My VLC</title><body style=\"font:17px system-ui;background:#111;color:#eee;padding:48px\">{WebUtility.HtmlEncode(text)}");
         await stream.WriteAsync(Encoding.ASCII.GetBytes($"HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: {body.Length}\r\nConnection: close\r\n\r\n"), ct);
         await stream.WriteAsync(body, ct);
     }
@@ -672,7 +672,7 @@ public sealed class RemoteView : Grid
         {
             foreach (var s in _manager?.GetSessions() ?? [])
             {
-                if (s.SourceAppUserModelId.Contains("Pylon", StringComparison.OrdinalIgnoreCase)) continue;
+                if (s.SourceAppUserModelId.Contains("Pylon", StringComparison.OrdinalIgnoreCase) || s.SourceAppUserModelId.Contains("MyVLC", StringComparison.OrdinalIgnoreCase)) continue;
                 var guess = ProcessOf(s.SourceAppUserModelId);
                 var app = audio.Keys.FirstOrDefault(a => Same(a, guess)) ?? guess;
                 if (!media.Any(m => m.App.Equals(app, StringComparison.OrdinalIgnoreCase))) media.Add((app, s));
@@ -977,14 +977,14 @@ public sealed class RemoteView : Grid
     {
         var pick = Pick(_manager!, _session is { } cur && _for != null ? cur.SourceAppUserModelId : null);
 #if DEBUG
-        if (DebugAnySession) pick ??= _manager!.GetSessions().FirstOrDefault(s => !s.SourceAppUserModelId.Contains("Pylon", StringComparison.OrdinalIgnoreCase));
+        if (DebugAnySession) pick ??= _manager!.GetSessions().FirstOrDefault(s => !s.SourceAppUserModelId.Contains("Pylon", StringComparison.OrdinalIgnoreCase) && !s.SourceAppUserModelId.Contains("MyVLC", StringComparison.OrdinalIgnoreCase));
 #endif
         return pick;
     }
 
     internal static GlobalSystemMediaTransportControlsSession? Pick(GlobalSystemMediaTransportControlsSessionManager manager, string? shown)
     {
-        var all = manager.GetSessions().Where(s => !s.SourceAppUserModelId.Contains("Pylon", StringComparison.OrdinalIgnoreCase)).ToList();
+        var all = manager.GetSessions().Where(s => !s.SourceAppUserModelId.Contains("Pylon", StringComparison.OrdinalIgnoreCase) && !s.SourceAppUserModelId.Contains("MyVLC", StringComparison.OrdinalIgnoreCase)).ToList();
         static bool Playing(GlobalSystemMediaTransportControlsSession s) =>
             s.GetPlaybackInfo().PlaybackStatus == GlobalSystemMediaTransportControlsSessionPlaybackStatus.Playing;
         return all.FirstOrDefault(s => s.SourceAppUserModelId.Contains("Spotify", StringComparison.OrdinalIgnoreCase) && Playing(s))
@@ -1158,7 +1158,7 @@ public sealed class RemoteView : Grid
     async Task LoadQueue()
     {
         var spotify = _session?.SourceAppUserModelId.Contains("Spotify", StringComparison.OrdinalIgnoreCase) == true;
-        if (!spotify) { QueueNote(L.T("Windows doesn't tell what comes next. Pylon can show the queue for Spotify.")); return; }
+        if (!spotify) { QueueNote(L.T("Windows doesn't tell what comes next. My VLC can show the queue for Spotify.")); return; }
         if (!SpotifyApi.SignedIn)
         {
             QueueNote(L.T("Sign in to Spotify to see what comes next."), signIn: true);
@@ -1207,7 +1207,7 @@ public sealed class RemoteView : Grid
             var ok = await SpotifyApi.SignInAsync();
             b.IsEnabled = true;
             if (ok) await LoadQueue();
-            else QueueNote(SpotifyApi.LastError ?? L.T("Spotify sign-in didn't finish. Try again from Pylon."), signIn: true);
+            else QueueNote(SpotifyApi.LastError ?? L.T("Spotify sign-in didn't finish. Try again from My VLC."), signIn: true);
         };
         _queue.Children.Insert(1, b);
     }

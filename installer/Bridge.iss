@@ -12,17 +12,17 @@
   #define InstallArgs "--silent"
 #endif
 #ifndef LaunchExe
-  #define LaunchExe "{localappdata}\Pylon\Pylon.exe"
+  #define LaunchExe "{localappdata}\MyVLC\MyVLC.exe"
 #endif
 #ifndef VelopackSetup
-  #define VelopackSetup "..\dist\releases\Pylon-win-Setup.exe"
+  #define VelopackSetup "..\dist\releases\MyVLC-win-Setup.exe"
 #endif
 
 [Setup]
 AppId={{3E5A1C2D-7B48-4F0E-9A61-2C8D4B7E91F3}
-AppName=Pylon
+AppName=My VLC
 AppVersion={#AppVersion}
-AppPublisher=Pylon contributors
+AppPublisher=My VLC contributors
 Uninstallable=no
 CreateAppDir=no
 PrivilegesRequired=lowest
@@ -30,8 +30,8 @@ DisableWelcomePage=yes
 DisableReadyPage=yes
 DisableFinishedPage=yes
 OutputDir=..\dist\releases
-OutputBaseFilename=Pylon-{#AppVersion}-setup-win-x64
-SetupIconFile=..\Pylon\Assets\pylon.ico
+OutputBaseFilename=MyVLC-{#AppVersion}-setup-win-x64
+SetupIconFile=..\Pylon\Assets\myvlc.ico
 ; the Velopack setup inside is already compressed
 Compression=none
 WizardStyle=modern
@@ -41,13 +41,13 @@ Name: "en"; MessagesFile: "compiler:Default.isl"
 Name: "ru"; MessagesFile: "compiler:Languages\Russian.isl"
 
 [CustomMessages]
-en.Installing=Installing Pylon…
-ru.Installing=Устанавливаю Pylon…
+en.Installing=Installing My VLC…
+ru.Installing=Устанавливаю My VLC…
 
 [Files]
-Source: "{#VelopackSetup}"; DestDir: "{tmp}"; DestName: "PylonSetup.exe"; Flags: deleteafterinstall
+Source: "{#VelopackSetup}"; DestDir: "{tmp}"; DestName: "MyVLCSetup.exe"; Flags: deleteafterinstall
 
 [Run]
-Filename: "{tmp}\PylonSetup.exe"; Parameters: "{#InstallArgs}"; StatusMsg: "{cm:Installing}"; Flags: waituntilterminated
+Filename: "{tmp}\MyVLCSetup.exe"; Parameters: "{#InstallArgs}"; StatusMsg: "{cm:Installing}"; Flags: waituntilterminated
 ; if Velopack already started it, the second launch just hands over to the running copy
 Filename: "{#LaunchExe}"; Flags: nowait

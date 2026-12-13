@@ -55,7 +55,7 @@ public static class InterfaceRendering
     {
         NoteStartup();
         var dpi = VisualTreeHelper.GetDpi(owner);
-        var header = $"Pylon {Updater.Current.ToString(3)}; {RuntimeInformation.FrameworkDescription}\n"
+        var header = $"My VLC {Updater.Current.ToString(3)}; {RuntimeInformation.FrameworkDescription}\n"
             + $"OS {Environment.OSVersion.VersionString}; 64-bit {Environment.Is64BitProcess}\n"
             + $"WPF tier {RenderCapability.Tier >> 16}; mode {RenderOptions.ProcessRenderMode}; DPI {dpi.PixelsPerDip:0.##}\n"
             + $"Compatibility setting {Settings.Bool("perf.softwareui")}; forced by environment {Environment.GetEnvironmentVariable("PYLON_SOFTWARE_RENDERING") == "1"}\n"

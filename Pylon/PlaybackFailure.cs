@@ -29,7 +29,7 @@ public sealed class PlaybackDiagnostics
     public static PlaybackFailure Inspect(string path, IEnumerable<string> messages)
     {
         var lines = messages.ToArray();
-        var detail = new StringBuilder($"Pylon {Updater.Current.ToString(3)}\nMedia: {Redact(path)}\n");
+        var detail = new StringBuilder($"My VLC {Updater.Current.ToString(3)}\nMedia: {Redact(path)}\n");
         string? reason = null;
         if (!path.Contains("://"))
         {

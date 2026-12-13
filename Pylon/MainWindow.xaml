@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:Pylon"
         xmlns:vlc="clr-namespace:LibVLCSharp.WPF;assembly=LibVLCSharp.WPF"
-        Title="Pylon" Width="1280" Height="760" MinWidth="820" MinHeight="460"
+        Title="My VLC" Width="1280" Height="760" MinWidth="820" MinHeight="460"
         WindowStartupLocation="CenterScreen" WindowStyle="None" AllowDrop="True"
         Background="{DynamicResource BgA3}" FontFamily="{StaticResource Inter}" Foreground="{DynamicResource FgA2}"
         UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
@@ -44,7 +44,7 @@
                 </Button>
             </StackPanel>
 
-            <TextBlock x:Name="TitleText" Text="Pylon" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center"
+            <TextBlock x:Name="TitleText" Text="My VLC" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center"
                        TextTrimming="CharacterEllipsis" MaxWidth="600"/>
 
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,6,0" VerticalAlignment="Center">
@@ -286,7 +286,7 @@
             <StackPanel>
                 <DockPanel Margin="0,0,0,8">
                     <TextBlock x:Name="MiniTime" DockPanel.Dock="Right" FontSize="12" Foreground="{DynamicResource FgA3}" Margin="10,0,0,0" VerticalAlignment="Center"/>
-                    <TextBlock x:Name="MiniTitle" Text="Pylon" FontSize="13" Foreground="{DynamicResource FgA1}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="MiniTitle" Text="My VLC" FontSize="13" Foreground="{DynamicResource FgA1}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
                 </DockPanel>
                 <local:SeekBar x:Name="MiniSeek" Height="20"/>
                 <Grid Margin="0,10,0,0">

@@ -17,13 +17,13 @@ public static class Program
     {
         try { StartupOptions.Initialize(args); }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
-        { System.Windows.MessageBox.Show(e.Message, "Pylon portable profile"); return; }
+        { System.Windows.MessageBox.Show(e.Message, "My VLC portable profile"); return; }
         args = StartupOptions.Arguments;
         if (args is ["--export-strings", var template]) { L.ExportTemplate(template); return; } // a starting point for a new language
         if (args is ["--add-to-music", var folder, .. var files]) // Explorer's "Add to music": a copy per selected file, no window
         {
             try { Library.CopyToMusic(files, folder.EndsWith(':') ? folder + "\\" : folder); }
-            catch (Exception e) when (e is IOException or UnauthorizedAccessException) { System.Windows.MessageBox.Show(e.Message, "Pylon"); }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException) { System.Windows.MessageBox.Show(e.Message, "My VLC"); }
             return;
         }
         if (args is ["--engine", var engineFile, .. var engineRest]) // the own video engine alone, until it joins the player
@@ -34,7 +34,7 @@ public static class Program
         Perf.Mark("main");
         if (StartupOptions.SafeMode && SingleInstance.IsRunning())
         {
-            System.Windows.MessageBox.Show("Close the running Pylon before starting in safe mode.", "Pylon");
+            System.Windows.MessageBox.Show("Close the running My VLC before starting in safe mode.", "My VLC");
             return;
         }
         // a Pylon is already running (in the background, usually): hand it the files before Velopack and WPF even load

@@ -28,7 +28,7 @@ public partial class DialogWindow
                 if (FileIcon(ext) is { } icon) row.Children.Add(new Image { Source = icon, Width = 24, Height = 24, Margin = new Thickness(0, 0, 10, 0) });
                 row.Children.Add(new TextBlock { Text = ext.ToUpperInvariant(), Width = 80, FontSize = 13, Foreground = R("FgA1"), VerticalAlignment = VerticalAlignment.Center });
                 var ours = ShellRegistration.OpensInPylon(ext);
-                row.Children.Add(new TextBlock { Text = ours ? "Pylon" : ShellRegistration.ApplicationForExtension(ext) ?? L.T("No default app"), FontSize = 13,
+                row.Children.Add(new TextBlock { Text = ours ? "My VLC" : ShellRegistration.ApplicationForExtension(ext) ?? L.T("No default app"), FontSize = 13,
                     Foreground = R(ours ? "Accent" : "FgA2"), VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis });
                 tiles.Children.Add(row);
             }
@@ -37,8 +37,8 @@ public partial class DialogWindow
         RefreshTypes();
         var icaros = new Button { Content = L.T("Install Icaros"), Style = (Style)Application.Current.FindResource("SecondaryButton"), HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 4, 0, 0) };
         var body = Stack(
-            Section(L.T("Open your media with Pylon"),
-                L.T("See which app opens each format. Open Windows settings to choose Pylon; existing defaults stay unchanged until you confirm them there.")),
+            Section(L.T("Open your media with My VLC"),
+                L.T("See which app opens each format. Open Windows settings to choose My VLC; existing defaults stay unchanged until you confirm them there.")),
             search, Spacer(10),
             new ScrollViewer { Content = tiles, MaxHeight = 250, VerticalScrollBarVisibility = ScrollBarVisibility.Auto },
             Spacer(8),
@@ -48,13 +48,13 @@ public partial class DialogWindow
         var dlg = new DialogWindow(owner, "File types", body) { Width = 680 };
         icaros.Click += async (_, _) => { icaros.IsEnabled = false; await ShellRegistration.InstallIcarosAsync(dlg); icaros.IsEnabled = true; };
         dlg.CancelBtn.Content = L.T("Not now");
-        dlg.SaveBtn.Content = L.T("Make Pylon the default…");
+        dlg.SaveBtn.Content = L.T("Make My VLC the default…");
         dlg.Activated += (_, _) => RefreshTypes();
         dlg._work = () =>
         {
             var (ours, total, opened) = ShellRegistration.MakeDefault();
             RefreshTypes();
-            if (!opened && ours < total) MessageBox.Show(dlg, L.T("Couldn't open Windows default apps. Open Settings → Apps → Default apps and select Pylon."), "Pylon");
+            if (!opened && ours < total) MessageBox.Show(dlg, L.T("Couldn't open Windows default apps. Open Settings → Apps → Default apps and select My VLC."), "My VLC");
             return Task.CompletedTask;
         };
         dlg.Run(() => Updater.IsInstalled && Environment.GetEnvironmentVariable("PYLON_DATA") == null);
@@ -69,17 +69,17 @@ public partial class DialogWindow
     {
         var status = new TextBlock { FontSize = 13, Foreground = R("FgA2"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 4, 0, 0) };
         var note = new TextBlock { FontSize = 12, Foreground = R("FgA3"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 6, 0, 0), Visibility = Visibility.Collapsed };
-        var make = new Button { Content = L.T("Make Pylon the default"), Style = (Style)Application.Current.FindResource("PrimaryButton"), Height = 36, Padding = new Thickness(18, 0, 18, 0),
-            ToolTip = L.T("Opens Pylon's page in Windows default apps. Confirm the formats you want to change there.") };
+        var make = new Button { Content = L.T("Make My VLC the default"), Style = (Style)Application.Current.FindResource("PrimaryButton"), Height = 36, Padding = new Thickness(18, 0, 18, 0),
+            ToolTip = L.T("Opens My VLC's page in Windows default apps. Confirm the formats you want to change there.") };
         var types = new Button { Content = L.T("File types…"), Style = (Style)Application.Current.FindResource("SecondaryButton"), Height = 36, Margin = new Thickness(8, 0, 0, 0), Background = R("BgRaised") };
         var installed = Updater.IsInstalled && Environment.GetEnvironmentVariable("PYLON_DATA") == null;
         void Refresh()
         {
             var (ours, total) = ShellRegistration.DefaultStatus();
-            status.Text = !installed ? L.T("Available in the installed Pylon (not the portable or a developer build).")
-                : ours >= total ? L.F("Pylon opens all {0} formats.", total)
-                : ours == 0 ? L.F("Pylon isn't the default for any of its {0} formats yet.", total)
-                : L.F("Pylon opens {0} of {1} formats.", ours, total);
+            status.Text = !installed ? L.T("Available in the installed My VLC (not the portable or a developer build).")
+                : ours >= total ? L.F("My VLC opens all {0} formats.", total)
+                : ours == 0 ? L.F("My VLC isn't the default for any of its {0} formats yet.", total)
+                : L.F("My VLC opens {0} of {1} formats.", ours, total);
             make.IsEnabled = installed && ours < total;
         }
         make.Click += (_, _) =>
@@ -87,9 +87,9 @@ public partial class DialogWindow
             var (ours, total, opened) = ShellRegistration.MakeDefault();
             Refresh();
             note.Visibility = Visibility.Visible;
-            note.Text = opened ? L.T("Choose Pylon for the formats you want in Windows settings. The count updates when you return.")
-                : ours == total ? L.F("Done: all {0} formats open in Pylon.", total)
-                : L.T("Couldn't open Windows default apps. Open Settings → Apps → Default apps and select Pylon.");
+            note.Text = opened ? L.T("Choose My VLC for the formats you want in Windows settings. The count updates when you return.")
+                : ours == total ? L.F("Done: all {0} formats open in My VLC.", total)
+                : L.T("Couldn't open Windows default apps. Open Settings → Apps → Default apps and select My VLC.");
         };
         types.Click += (_, _) => FileTypes(Window.GetWindow(types));
         var text = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Children =
@@ -129,7 +129,7 @@ public static partial class ShellRegistration
     /// <summary>Pylon's page in Settings → Apps → Default apps (Windows 11 / recent Windows 10).</summary>
     public static bool OpenDefaultApps()
     {
-        try { Process.Start(new ProcessStartInfo("ms-settings:defaultapps?registeredAppUser=Pylon") { UseShellExecute = true }); return true; }
+        try { Process.Start(new ProcessStartInfo("ms-settings:defaultapps?registeredAppUser=My%20VLC") { UseShellExecute = true }); return true; }
         catch (Exception e) when (e is System.ComponentModel.Win32Exception or InvalidOperationException)
         { ErrorLog.Note("default apps", e.GetType().Name); return false; }
     }
@@ -141,7 +141,7 @@ public static partial class ShellRegistration
     public static async Task InstallIcarosAsync(Window owner)
     {
         if (!DialogWindow.OfferTool(owner, "Icaros", "Previews for every format",
-                "Icaros is a free shell extension (by Xanashi) that lets Explorer show frames from FLV, RMVB, VOB and many other formats. Pylon can download its installer now (about 13 MB from github.com/Xanashi/Icaros) and start it.")) return;
+                "Icaros is a free shell extension (by Xanashi) that lets Explorer show frames from FLV, RMVB, VOB and many other formats. My VLC can download its installer now (about 13 MB from github.com/Xanashi/Icaros) and start it.")) return;
         try
         {
             using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(3), DefaultRequestHeaders = { { "User-Agent", "Pylon" } } };

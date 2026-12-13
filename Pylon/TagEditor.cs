@@ -18,7 +18,7 @@ public partial class DialogWindow
         try { file = TagLib.File.Create(path); }
         catch (Exception e) when (e is TagLib.UnsupportedFormatException or TagLib.CorruptFileException or IOException or UnauthorizedAccessException)
         {
-            MessageBox.Show(owner, L.F("Pylon can't edit the tags of this file ({0}).", e.Message), L.T("Edit tags"));
+            MessageBox.Show(owner, L.F("My VLC can't edit the tags of this file ({0}).", e.Message), L.T("Edit tags"));
             return false;
         }
         using (file)
@@ -140,7 +140,7 @@ public partial class DialogWindow
         {
             var mb = Whisper.MissingMb(Read());
             size.Text = mb == 0 ? L.T("Everything is downloaded already.")
-                : L.F("Pylon downloads about {0} MB once (whisper.cpp and the speech model from GitHub and Hugging Face).", mb);
+                : L.F("My VLC downloads about {0} MB once (whisper.cpp and the speech model from GitHub and Hugging Face).", mb);
         }
         lang.SelectionChanged += (_, _) => Update();
         quality.SelectionChanged += (_, _) => Update();
@@ -156,7 +156,7 @@ public partial class DialogWindow
             return d;
         }
         var body = Stack(
-            Section("Subtitles from speech", "Pylon listens to the dialogue and writes subtitles beside the video. It runs in the background; a film takes from a few minutes on a graphics card to about its own length on the processor."),
+            Section("Subtitles from speech", "My VLC listens to the dialogue and writes subtitles beside the video. It runs in the background; a film takes from a few minutes on a graphics card to about its own length on the processor."),
             new TextBlock { Text = L.T("Spoken language"), FontSize = 14, Foreground = R("FgA2"), Margin = new Thickness(0, 0, 0, 6) }, lang,
             new TextBlock { Text = L.T("Quality"), FontSize = 14, Foreground = R("FgA2"), Margin = new Thickness(0, 0, 0, 6) }, quality,
             Labeled(Whisper.HasNvidia ? "Use the NVIDIA graphics card" : "Use the graphics card (NVIDIA only)", gpu),

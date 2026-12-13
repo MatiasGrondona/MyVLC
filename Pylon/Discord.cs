@@ -33,13 +33,13 @@ public sealed class Discord : IDisposable
             {
                 type = audio ? 2 : 3, // listening / watching
                 details = Trim(title),
-                state = Trim(artist ?? (audio ? "Pylon" : "Pylon")),
+                state = Trim(artist ?? (audio ? "My VLC" : "My VLC")),
                 timestamps = playing && lengthMs > 0
                     ? new { start = DateTimeOffset.UtcNow.AddMilliseconds(-positionMs).ToUnixTimeMilliseconds(), end = DateTimeOffset.UtcNow.AddMilliseconds(lengthMs - positionMs).ToUnixTimeMilliseconds() }
                     : null,
                 assets = cover is { Length: <= 256 }
-                    ? new { large_image = cover, large_text = Trim(album ?? title), small_image = playing ? "play" : "pause", small_text = "Pylon" }
-                    : new { large_image = "pylon", large_text = "Pylon", small_image = playing ? "play" : "pause", small_text = (string?)null },
+                    ? new { large_image = cover, large_text = Trim(album ?? title), small_image = playing ? "play" : "pause", small_text = "My VLC" }
+                    : new { large_image = "pylon", large_text = "My VLC", small_image = playing ? "play" : "pause", small_text = (string?)null },
                 buttons = join == null ? null : new[] { new { label = Trim(L.T("Watch together")), url = join } },
             };
             await SendAsync(1, new { cmd = "SET_ACTIVITY", nonce = Guid.NewGuid().ToString(), args = new { pid = Environment.ProcessId, activity } });

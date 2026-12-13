@@ -1,0 +1,81 @@
+<svg width="1024" height="1024" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Base platform clip -->
+    <clipPath id="vlc-base-clip">
+      <path d="M 26.0 62.0 L 74.0 62.0 C 77.8 62.0 79.9 63.7 81.2 67.0 L 86.4 81.0 C 87.8 84.8 85.4 88.0 81.0 88.0 L 19.0 88.0 C 14.6 88.0 12.2 84.8 13.6 81.0 L 18.8 67.0 C 20.1 63.7 22.2 62.0 26.0 62.0 Z" />
+    </clipPath>
+
+    <!-- Cone body clip -->
+    <clipPath id="vlc-cone-clip">
+      <path d="M 44.8 15.2 C 45.9 12.1 47.3 11.8 50.0 11.8 C 52.7 11.8 54.1 12.1 55.2 15.2 L 75.5 72.5 C 77.0 76.8 65.8 80.5 50.0 80.5 C 34.2 80.5 23.0 76.8 24.5 72.5 Z" />
+    </clipPath>
+
+    <!-- Base gradients: rich VLC orange with clipped Soft Chromatic Geometry amber & coral blooms -->
+    <linearGradient id="vlc-base-fill" x1="15" y1="62" x2="85" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF8100" />
+      <stop offset="55%" stop-color="#F76300" />
+      <stop offset="100%" stop-color="#E54D00" />
+    </linearGradient>
+    <radialGradient id="vlc-base-amber-bloom" cx="76" cy="87" r="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFD41A" stop-opacity="0.95" />
+      <stop offset="52%" stop-color="#FFBF01" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#FFBF01" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="vlc-base-coral-bloom" cx="20" cy="85" r="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FC413D" stop-opacity="0.42" />
+      <stop offset="60%" stop-color="#FC413D" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#FC413D" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Cone body gradients: dominant vibrant VLC orange with luminous amber & subtle coral blooms -->
+    <linearGradient id="vlc-cone-fill" x1="28" y1="14" x2="72" y2="79" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF8E00" />
+      <stop offset="50%" stop-color="#FF6B00" />
+      <stop offset="100%" stop-color="#EB4F00" />
+    </linearGradient>
+    <radialGradient id="vlc-cone-amber-bloom" cx="34" cy="24" r="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFD31A" stop-opacity="0.92" />
+      <stop offset="50%" stop-color="#FFBF01" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#FFBF01" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="vlc-cone-coral-bloom" cx="73" cy="75" r="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF4530" stop-opacity="0.62" />
+      <stop offset="55%" stop-color="#FC413D" stop-opacity="0.20" />
+      <stop offset="100%" stop-color="#FC413D" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Reflective white stripes: luminous white center with soft cool-ice edges for crisp contrast on light and dark backgrounds -->
+    <linearGradient id="vlc-stripe-top" x1="36" y1="32" x2="64" y2="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EBF1FA" />
+      <stop offset="28%" stop-color="#FFFFFF" />
+      <stop offset="65%" stop-color="#F7FAFF" />
+      <stop offset="100%" stop-color="#D4E1F4" />
+    </linearGradient>
+    <linearGradient id="vlc-stripe-bottom" x1="26" y1="58" x2="74" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EBF1FA" />
+      <stop offset="28%" stop-color="#FFFFFF" />
+      <stop offset="65%" stop-color="#F7FAFF" />
+      <stop offset="100%" stop-color="#D4E1F4" />
+    </linearGradient>
+  </defs>
+
+  <!-- Layer 1: Rounded trapezoidal base platform -->
+  <g clip-path="url(#vlc-base-clip)">
+    <rect x="0" y="0" width="100" height="100" fill="url(#vlc-base-fill)" />
+    <rect x="0" y="0" width="100" height="100" fill="url(#vlc-base-amber-bloom)" />
+    <rect x="0" y="0" width="100" height="100" fill="url(#vlc-base-coral-bloom)" />
+    <!-- Subtle offset backing contact crescent tucked cleanly beneath the cone -->
+    <path d="M 24.4 74.2 C 24.8 79.8 35.8 83.2 50.0 83.2 C 64.2 83.2 75.2 79.8 75.6 74.2 C 70.0 77.2 60.5 78.8 50.0 78.8 C 39.5 78.8 30.0 77.2 24.4 74.2 Z" fill="#C93800" fill-opacity="0.28" />
+  </g>
+
+  <!-- Layer 2: Bold rounded cone body + clipped white reflective stripes -->
+  <g clip-path="url(#vlc-cone-clip)">
+    <rect x="0" y="0" width="100" height="100" fill="url(#vlc-cone-fill)" />
+    <rect x="0" y="0" width="100" height="100" fill="url(#vlc-cone-amber-bloom)" />
+    <rect x="0" y="0" width="100" height="100" fill="url(#vlc-cone-coral-bloom)" />
+    <!-- Upper curved reflective stripe -->
+    <path d="M 33.0 23.8 Q 50.0 32.8 67.0 23.8 L 71.0 36.8 Q 50.0 46.2 29.0 36.8 Z" fill="url(#vlc-stripe-top)" />
+    <!-- Lower curved reflective stripe -->
+    <path d="M 24.0 48.2 Q 50.0 61.5 76.0 48.2 L 80.0 62.6 Q 50.0 76.5 20.0 62.6 Z" fill="url(#vlc-stripe-bottom)" />
+  </g>
+</svg>
