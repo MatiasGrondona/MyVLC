@@ -26,8 +26,6 @@ That's the only file you need: the other files on the release page are for updat
   <a href="LICENSE"><img src="https://img.shields.io/github/license/MatiasGrondona/MyVLC" alt="License: GPL-3.0"></a>
 </p>
 
-<p align="center"><a href="README.ru.md">Читать на русском</a></p>
-
 ![Music playback with the library sidebar](docs/screenshots/music.png)
 
 My VLC brings **[Juxtopposed](https://www.youtube.com/@juxtopposed)'s open "VLC Redesign"** to life as a real player. Under the hood it's libVLC 3, so it plays what VLC plays: almost every audio and video format, discs, network streams.
