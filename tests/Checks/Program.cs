@@ -1059,6 +1059,7 @@ Check("relay: playlists, local and plain http addresses stay as they are", new[]
         "https://other.example/stream.ts", "https://u:p@party.example.com/stream.ts", "https://party.example.com/watch?v=123",
     }.All(s => Security.ValidatePartyStreamUrl(s, "https://party.example.com/r/abc123/") == null));
     Check("security: default watch-together relay is empty", Settings.Find("party.relay")?.Default == "");
+    Check("security: updater targets fork repo and auto-update is off by default", Updater.Repo == "MatiasGrondona/MyVLC" && Settings.Find("general.updates")?.Default == "false");
 
     var subDir = Path.Combine(Library.Dir, "subs-check");
     Directory.CreateDirectory(subDir);

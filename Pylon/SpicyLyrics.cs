@@ -14,7 +14,7 @@ namespace Pylon;
 /// </summary>
 public static class SpicyLyrics
 {
-    static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(12), DefaultRequestHeaders = { { "User-Agent", "Pylon (https://github.com/MeowKusTrue/Pylon)" } } };
+    static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(12), DefaultRequestHeaders = { { "User-Agent", $"Pylon (https://github.com/{Updater.Repo})" } } };
     static readonly Regex SpotifyLink = new(@"(?:open\.spotify\.com/(?:intl-[a-z]+/)?track/|spotify:track:)([A-Za-z0-9]{22})", RegexOptions.Compiled);
     static string? _token;
     static DateTime _tokenUntil;

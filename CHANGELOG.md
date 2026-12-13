@@ -6,11 +6,13 @@ Each version's section becomes its GitHub release notes (`.github/workflows/rele
 ## Unreleased
 
 <!-- en -->
+- Branding & Icon: rebranded the application, UI copy (EN/RU), shell registration, installers, build scripts, and docs to **My VLC**, with a new Soft Chromatic Geometry VLC cone icon (`docs/brand/myvlc-icon.svg`, `Pylon/Assets/Icons/logo.svg`, `Pylon/Assets/myvlc.ico`, and regenerated brand PNGs).
 - Security: validate lyrics attribution links before opening via Windows Shell (`SpicyLyrics`, `LyricsView`).
 - Security: require user confirmation for `pylon://` Watch Together joins, validate advertised party stream URLs (same-host `http`/`https` direct streams only), stop exposing `Environment.UserName` by default, and clear the default third-party Watch Together relay URL.
 - Security: verify SHA-256 digests on downloaded external tools (`ffmpeg`, `yt-dlp`, `whisper.cpp`, `fpcalc`, `Icaros`) and guard archive extraction against path traversal (Zip Slip).
 - Security: encrypt stored tokens and passwords (`spotify-token.txt`, `lastfm.session`, `net.proxypass`, `lyrics.spicykey`, `lyrics.spotifysecret`) on disk with per-user Windows DPAPI.
 - Security: sanitize OpenSubtitles download paths and extensions, and harden legacy updater temp file and URL checks.
+- Fork defaults: point `Updater`, `BugReport`, `build.ps1`, User-Agent links, and relay download URL to `MatiasGrondona/MyVLC`, and disable automatic startup update checks by default.
 
 ## 2.3.12
 

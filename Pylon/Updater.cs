@@ -13,7 +13,7 @@ namespace Pylon;
 /// </summary>
 public static class Updater
 {
-    public const string Repo = "MeowKusTrue/Pylon";
+    public const string Repo = "MatiasGrondona/MyVLC";
     const string AppId = "{6C7E2B0A-3F4D-4C1B-9E2A-7A51D0C3B9F4}_is1"; // installer/Pylon.iss AppId
 
     static readonly HttpClient Http = new()
@@ -80,7 +80,7 @@ public static class Updater
             .Select(a => (Name: a.GetProperty("name").GetString() ?? "", Url: a.GetProperty("browser_download_url").GetString() ?? ""))
             .FirstOrDefault(a => a.Name.EndsWith("-setup-win-x64.exe", StringComparison.OrdinalIgnoreCase));
         return new Release(version, tag, root.TryGetProperty("body", out var b) ? b.GetString() ?? "" : "",
-            setup.Url is { Length: > 0 } u && u.StartsWith("https://github.com/") ? u : null,
+            setup.Url is { Length: > 0 } u && u.StartsWith($"https://github.com/{Repo}/", StringComparison.OrdinalIgnoreCase) ? u : null,
             root.GetProperty("html_url").GetString() ?? $"https://github.com/{Repo}/releases");
     }
 

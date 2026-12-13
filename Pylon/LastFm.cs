@@ -19,7 +19,7 @@ public static class LastFm
     public static bool SignedIn => Settings.Str("lastfm.session").Length > 0;
 
     const string Api = "https://ws.audioscrobbler.com/2.0/";
-    static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(15), DefaultRequestHeaders = { { "User-Agent", "Pylon (https://github.com/MeowKusTrue/Pylon)" } } };
+    static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(15), DefaultRequestHeaders = { { "User-Agent", $"Pylon (https://github.com/{Updater.Repo})" } } };
 
     /// <summary>Opens Last.fm in the browser to allow Pylon, then waits (up to 3 minutes) for the user to do it.</summary>
     public static async Task<bool> ConnectAsync()

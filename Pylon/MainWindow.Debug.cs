@@ -904,7 +904,7 @@ public partial class MainWindow
                     switch (cmd, arg)
                     {
                         case (_, "interface-diagnostics"): DialogWindow.InterfaceDiagnostics(this); break;
-                        case (_, "report-preview"): DialogWindow.ReportPreview(this, BugReport.Sanitize("Pylon report\nEngine: libVLC\nFile C:\\Users\\private\\song.mp3\nhttps://example.com/play?token=hidden\n")); break;
+                        case (_, "report-preview"): DialogWindow.ReportPreview(this, BugReport.Sanitize("My VLC report\nEngine: libVLC\nFile C:\\Users\\private\\song.mp3\nhttps://example.com/play?token=hidden\n")); break;
                         case (_, "background-tasks"): DialogWindow.BackgroundTasks(this); break;
                         case (_, "audio-output"): DialogWindow.RecoverAudioOutput(this, ["Speakers", "Headphones"]); break;
                         case (_, "playback-error"):
@@ -923,7 +923,7 @@ public partial class MainWindow
                             var next = new Version(Updater.Current.Major, Updater.Current.Minor, Updater.Current.Build + 1);
                             DialogWindow.UpdateAvailable(this, new Updater.Release(next, $"v{next}",
                                 L.Ru ? "## Исправления\n* Более надёжный поиск текстов и распознавание музыки\n* Новые пресеты конвертации\n* Режим совместимости интерфейса"
-                                    : "## Fixes\n* More reliable lyrics search and music recognition\n* New conversion presets\n* Interface compatibility mode", "velopack", "https://github.com/MeowKusTrue/Pylon/releases"), true,
+                                    : "## Fixes\n* More reliable lyrics search and music recognition\n* New conversion presets\n* Interface compatibility mode", "velopack", $"https://github.com/{Updater.Repo}/releases"), true,
                                 (_, cancel) => Task.Delay(60_000, cancel));
                             break;
                         case (_, "update-dl" or "update-asm"): // the download stages, faked: sizes and speed, then assembling

@@ -29,7 +29,7 @@ public static class BugReport
                 catch (Exception e) when (e is IOException or UnauthorizedAccessException) { text += "\nLog unavailable: " + e.GetType().Name; }
         text = Sanitize(text);
         if (!DialogWindow.ReportPreview(owner, text)) return;
-        var pick = new SaveFileDialog { FileName = $"Pylon-report-{DateTime.Now:yyyyMMdd-HHmmss}.zip", Filter = "ZIP|*.zip", DefaultExt = ".zip" };
+        var pick = new SaveFileDialog { FileName = $"MyVLC-report-{DateTime.Now:yyyyMMdd-HHmmss}.zip", Filter = "ZIP|*.zip", DefaultExt = ".zip" };
         if (pick.ShowDialog(owner) != true) return;
         var zip = pick.FileName;
         try
@@ -46,7 +46,7 @@ public static class BugReport
         var summary = string.Join("\n", text.Split('\n').TakeWhile(l => l.Length > 0)); // the first block: versions and system
         var body = $"**What happened?**\n\n\n**What did you expect?**\n\n\n**Steps to reproduce**\n1. \n\n---\n{summary}\n\n" +
                    $"_Attach {Path.GetFileName(zip)} here._";
-        var url = "https://github.com/MeowKusTrue/Pylon/issues/new?title=" + Uri.EscapeDataString("Problem: ") + "&body=" + Uri.EscapeDataString(body);
+        var url = $"https://github.com/{Updater.Repo}/issues/new?title=" + Uri.EscapeDataString("Problem: ") + "&body=" + Uri.EscapeDataString(body);
         Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
     }
 
@@ -57,12 +57,12 @@ public static class BugReport
     static string Build(string? playing, MediaPlayer mp, string vlcVersion)
     {
         var sb = new StringBuilder();
-        sb.AppendLine($"Pylon {Updater.Current.ToString(3)} ({(Updater.IsVelopackInstall ? "installed" : "portable/dev")}), libVLC {vlcVersion}");
+        sb.AppendLine($"My VLC {Updater.Current.ToString(3)} ({(Updater.IsVelopackInstall ? "installed" : "portable/dev")}), libVLC {vlcVersion}");
         using (var nt = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Microsoft\Windows NT\CurrentVersion"))
             sb.AppendLine($"Windows {nt?.GetValue("DisplayVersion")} build {Environment.OSVersion.Version.Build}.{nt?.GetValue("UBR")}, {Environment.ProcessorCount} threads, {Math.Round(GC.GetGCMemoryInfo().TotalAvailableMemoryBytes / 1073741824.0)} GB RAM");
         sb.AppendLine("GPU: " + string.Join(", ", Gpus()));
         sb.AppendLine($"Language {L.Code}, theme {Settings.Str("general.theme")}, output {AudioChain.Output}");
-        sb.AppendLine($"Engine {(mp is Player p && p.OnOwnEngine ? "Pylon" : "libVLC")}, native volume {mp.Volume}, mute {mp.Mute}");
+        sb.AppendLine($"Engine {(mp is Player p && p.OnOwnEngine ? "My VLC" : "libVLC")}, native volume {mp.Volume}, mute {mp.Mute}");
         sb.AppendLine();
         if (playing != null)
         {

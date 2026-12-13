@@ -26,7 +26,7 @@ public static class Recognize
     static string Fpcalc => Environment.GetEnvironmentVariable("PYLON_FPCALC")
         ?? Path.Combine(StartupOptions.ToolsDirectory, "fpcalc.exe");
 
-    static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(20), DefaultRequestHeaders = { { "User-Agent", "Pylon (https://github.com/MeowKusTrue/Pylon)" } } };
+    static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(20), DefaultRequestHeaders = { { "User-Agent", $"Pylon (https://github.com/{Updater.Repo})" } } };
     static readonly string CoverDir = Path.Combine(Library.Dir, "covers");
 
     /// <summary>The song, or null when it isn't known (or fpcalc / the network isn't there).</summary>

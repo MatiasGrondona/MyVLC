@@ -398,7 +398,7 @@ public static class Settings
                 new StackPanel { Orientation = Orientation.Horizontal, Children = { check } },
                 status,
                 Line(L.T("How to get a key"), "FgA1", 16),
-                Line(L.T("1. Write to hi@spicylyrics.org that you need a key for the Pylon player. Keys are by invitation only.")),
+                Line(L.T("1. Write to hi@spicylyrics.org that you need a key for the My VLC player. Keys are by invitation only.")),
                 Line(L.T("2. After the invitation, open developers.spicylyrics.org and create an application.")),
                 Line(L.T("3. Wait for the review and copy the key. A secret key (sl_sk_…) is shown only once.")),
                 Line(L.T("4. Paste it into the field above and press “Check the key”.")),
@@ -475,19 +475,19 @@ public static class Settings
         [
             Sec("", new Opt { Kind = OptKind.Custom, Label = "Default player", Build = DialogWindow.DefaultsCard }),
             Sec("Language",
-                C("general.language", "Interface language", "System", L.Choices, "Pylon restarts to switch the language."),
-                Act("Help translate Pylon", "Open", _ => System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("https://hosted.weblate.org/engage/pylon/") { UseShellExecute = true }),
-                    "Pylon is translated by its users on Weblate, in the browser. Your language missing or wrong? Fix it there.")),
+                C("general.language", "Interface language", "System", L.Choices, "My VLC restarts to switch the language."),
+                Act("Help translate My VLC", "Open", _ => System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("https://hosted.weblate.org/engage/pylon/") { UseShellExecute = true }),
+                    "My VLC is translated by its users on Weblate, in the browser. Your language missing or wrong? Fix it there.")),
             Sec("Updates",
-                T("general.updates", "Check for updates automatically", true, "Checks GitHub releases at startup."),
+                T("general.updates", "Check for updates automatically", false, "Checks GitHub releases at startup (off by default)."),
                 Act("Check for updates", "Check now", w => CheckUpdates?.Invoke(w))),
             Sec("Startup and tray",
                 T("ui.compact", "Start in compact mode", false, "Open in the miniplayer."),
-                T("ui.tray", "Show a system tray icon", false, "Minimizing hides Pylon to the tray; click the icon to bring it back."),
+                T("ui.tray", "Show a system tray icon", false, "Minimizing hides My VLC to the tray; click the icon to bring it back."),
                 T("ui.traymin", "Start minimized to the tray", false).When("ui.tray", "true"),
-                T("general.background", "Keep Pylon ready in the background", true,
-                    "Closing the window hides it, and Pylon starts with Windows without a window: files open at once. Quit Pylon from the tray icon."),
-                T("ui.front", "Bring Pylon to the front when playback starts", false)),
+                T("general.background", "Keep My VLC ready in the background", true,
+                    "Closing the window hides it, and My VLC starts with Windows without a window: files open at once. Quit My VLC from the tray icon."),
+                T("ui.front", "Bring My VLC to the front when playback starts", false)),
             Sec("Messages",
                 T("osd.enable", "Show feedback for shortcuts", true),
                 S("osd.time", "Show feedback for", 1.2, 0.5, 5, 0.1, " s"),
@@ -508,7 +508,7 @@ public static class Settings
                 Act("Open configurations folder", "Open", _ => System.Diagnostics.Process.Start("explorer.exe", $"\"{Library.Dir}\"")),
                 Act("Reset all settings", "Reset", w =>
                 {
-                    if (MessageBox.Show(w, L.T("Reset every setting to its default?"), "Pylon", MessageBoxButton.OKCancel) == MessageBoxResult.OK) ResetAll();
+                    if (MessageBox.Show(w, L.T("Reset every setting to its default?"), "My VLC", MessageBoxButton.OKCancel) == MessageBoxResult.OK) ResetAll();
                 })),
         ]),
 
@@ -569,26 +569,26 @@ public static class Settings
         [
             Sec("Your own keys (optional)",
                 new Opt { Kind = OptKind.Password, Key = "lyrics.spicykey", Label = "Spicy Lyrics API key",
-                          Info = "Optional. Your own key (sl_pk_… or sl_sk_…) is used instead of Pylon's. Stored only on this computer." },
+                          Info = "Optional. Your own key (sl_pk_… or sl_sk_…) is used instead of My VLC's. Stored only on this computer." },
                 SpicyKeyHelp()),
         ]),
 
         new("Online", "users-three-duotone", "Spotify, Friends & Services", "App",
         [
             Sec("Other players",
-                T("remote.auto", "Show other players when Pylon is idle", true, "While Pylon plays nothing: the song another app plays (Spotify, Yandex Music, a browser), its cover and lyrics, with its controls."),
+                T("remote.auto", "Show other players when My VLC is idle", true, "While My VLC plays nothing: the song another app plays (Spotify, Yandex Music, a browser), its cover and lyrics, with its controls."),
                 Act("Remote for other players", "Open", w => OpenRemote?.Invoke(w), "Also in ⋯ → Control Another Player."),
-                T("other.mixer", "Control app volume via Windows mixer", false, "Windows remembers app volume; Pylon restores it on exit.")),
+                T("other.mixer", "Control app volume via Windows mixer", false, "Windows remembers app volume; My VLC restores it on exit.")),
             Sec("Spotify",
-                Account("Spotify account", "For whole playlists with their covers, and the queue in the remote. Sign in on Spotify's website; Pylon never sees your password.",
+                Account("Spotify account", "For whole playlists with their covers, and the queue in the remote. Sign in on Spotify's website; My VLC never sees your password.",
                     () => SpotifyApi.SignedIn, async w =>
                     {
                         if (await SpotifyApi.SignInAsync()) return true;
-                        MessageBox.Show(w, SpotifyApi.LastError ?? L.T("Spotify sign-in didn't finish. Try again from Pylon."), "Spotify");
+                        MessageBox.Show(w, SpotifyApi.LastError ?? L.T("Spotify sign-in didn't finish. Try again from My VLC."), "Spotify");
                         return false;
                     }, SpotifyApi.SignOut),
                 new Opt { Kind = OptKind.Text, Key = "lyrics.spotifyid", Label = "Your own Spotify app (optional)", ButtonText = "Client ID",
-                          Info = "Pylon has its own Spotify app. Only if you want yours: its Client ID from developer.spotify.com, with http://127.0.0.1:47851/callback as a redirect URI (another port below if that one is taken)." },
+                          Info = "My VLC has its own Spotify app. Only if you want yours: its Client ID from developer.spotify.com, with http://127.0.0.1:47851/callback as a redirect URI (another port below if that one is taken)." },
                 Pw("lyrics.spotifysecret", "Spotify client secret", engine: false),
                 N("spotify.port", "Spotify sign-in port", 47851, 1024, 65535)),
             Sec("Watch together",
@@ -600,10 +600,10 @@ public static class Settings
                                  : T("privacy.discord", "Show what's playing in Discord", false).Off(),
                 LastFm.Possible ? T("lastfm.scrobble", "Scrobble to Last.fm", false, "Songs you listen to (half of them, or 4 minutes) go to your Last.fm profile.")
                                 : T("lastfm.scrobble", "Scrobble to Last.fm", false).Off(),
-                LastFm.Possible ? Account("Last.fm account", "Sign in through the Last.fm website; Pylon never sees your password.",
+                LastFm.Possible ? Account("Last.fm account", "Sign in through the Last.fm website; My VLC never sees your password.",
                     () => LastFm.SignedIn, async w =>
                     {
-                        MessageBox.Show(w, L.T("Last.fm opens in your browser: allow Pylon there, then come back."), "Last.fm");
+                        MessageBox.Show(w, L.T("Last.fm opens in your browser: allow My VLC there, then come back."), "Last.fm");
                         if (await LastFm.ConnectAsync()) return true;
                         MessageBox.Show(w, L.T("Last.fm didn't confirm. Try again."), "Last.fm");
                         return false;
@@ -663,14 +663,14 @@ public static class Settings
                 C("playback.repeat", "Repeat", "Off", ["Off", "One", "All"]),
                 T("playback.shuffle", "Shuffle", false),
                 T("playback.stopeach", "Stop after each item", false),
-                T("playback.ownengine", "Pylon's own video engine (experimental)", false, "Local videos open several times faster. Anything it can't do yet (network, music, effects, chapters, ASS subtitles, 360°) still plays through libVLC."),
+                T("playback.ownengine", "My VLC's own video engine (experimental)", false, "Local videos open several times faster. Anything it can't do yet (network, music, effects, chapters, ASS subtitles, 360°) still plays through libVLC."),
                 new Opt { Kind = OptKind.Number, Key = "playback.crossfade", Label = "Crossfade between songs", Default = "0", Min = 0, Max = 12, Unit = " s", Step = 1,
                           Info = "Music only: the next song fades in while this one fades out. 0 turns it off." },
                 T("playback.smartfade", "Smart crossfade", true, "Starts the crossfade where the song goes quiet instead of at the very end of the file, and starts the next song past its silence."),
                 T("playback.albumfade", "Crossfade within an album", false, "Off: songs of one album follow each other without a crossfade, as live and mixed albums are meant to be heard."),
                 T("playback.gapless", "No gaps between songs", true, "Without a crossfade, the next song starts right as this one ends (with the waveOut audio output)."),
                 T("playback.softpause", "Soft pause", true, "Music fades out and in for a moment on pause, resume and skip instead of stopping mid-sound."),
-                C("playback.finish", "When playback finishes", "Stop", ["Stop", "Clear the queue", "Close Pylon"]),
+                C("playback.finish", "When playback finishes", "Stop", ["Stop", "Clear the queue", "Close My VLC"]),
                 T("playback.nextepisode", "Play the next episode", true, "After a video, the next file in its folder plays, in Explorer's order."),
                 T("playback.autoskip", "Skip intros automatically", false, "Intros are chapters named Intro / Opening, or marked with Playback → Intro Ends Here.")),
             Sec("Seeking",
@@ -744,7 +744,7 @@ public static class Settings
                 T("audio.normalize", "Normalize loudness", false, "Evens out loud and quiet files.", engine: true),
                 N("audio.normlevel", "Target level", 2, 0, 10, "", engine: true, step: 0.1),
                 T("audio.night", "Night mode", false, "Compresses loud peaks so you can keep the volume low.", engine: true),
-                C("audio.replaygain", "Replay gain", "Off", ["Off", "Track", "Album", "Measured"], "Plays every track at the same loudness: Track and Album use the ReplayGain tags in the files, Measured has Pylon measure each song itself (no tags needed).", engine: true),
+                C("audio.replaygain", "Replay gain", "Off", ["Off", "Track", "Album", "Measured"], "Plays every track at the same loudness: Track and Album use the ReplayGain tags in the files, Measured has My VLC measure each song itself (no tags needed).", engine: true),
                 N("audio.preamp", "Replay gain preamp", 0, -20, 20, " dB", engine: true, step: 0.5),
                 N("audio.rgdefault", "Gain for files without tags", -7, -20, 10, " dB", engine: true, step: 0.5)),
             Sec("Effects",
@@ -808,12 +808,12 @@ public static class Settings
         new("Library", "folder", "Playlists, Folders & Files", "Media",
         [
             Sec("Opening files",
-                T("library.single", "Only allow one Pylon window", true),
+                T("library.single", "Only allow one My VLC window", true),
                 T("library.singlefm", "Apply to files opened from the file manager", true),
                 T("library.enqueue", "Add to the playlist instead of replacing it", false),
                 C("library.subfolders", "When opening a folder", "Include subfolders", ["Include subfolders", "Only this folder"]),
                 Act("Default player and file icons", "Open", w => DialogWindow.FileTypes(w),
-                    "The formats Pylon opens, with their icons; make Pylon the default player in Windows."),
+                    "The formats My VLC opens, with their icons; make My VLC the default player in Windows."),
                 Act("Previews in Explorer for every format", "Install", w => _ = ShellRegistration.InstallIcarosAsync(w),
                     "Frames for FLV, RMVB, VOB and other formats Windows can't show, through the free Icaros extension.")),
             Sec("Metadata & artwork",
@@ -838,7 +838,7 @@ public static class Settings
                 Act("Check the proxy", "Check", async w => MessageBox.Show(w, await YtDlp.TestProxyAsync(), L.T("Proxy")),
                     "Opens YouTube through it and has yt-dlp read a video's title; says what worked and how long it took."),
                 C("net.cookies", "Sign in to websites with cookies from", "Off", ["Off", "Firefox", "Edge", "Chrome", "Brave", "Opera", "Vivaldi", "cookies.txt"],
-                  "For YouTube and other sites played through yt-dlp: gets past \"confirm you're not a bot\" and age checks. Pylon asks the first time a site wants it. Firefox works best; Chrome, Edge and the like have to be closed, and newer versions keep their cookies locked."),
+                  "For YouTube and other sites played through yt-dlp: gets past \"confirm you're not a bot\" and age checks. My VLC asks the first time a site wants it. Firefox works best; Chrome, Edge and the like have to be closed, and newer versions keep their cookies locked."),
                 FileOpt("net.cookiefile", "cookies.txt file", "")),
             Sec("Security",
                 T("net.systemtrust", "Verify certificates against the system trust store", true, engine: true),
@@ -856,7 +856,7 @@ public static class Settings
                 Act("Interface diagnostics", "Open", w => DialogWindow.InterfaceDiagnostics(w)),
                 T("perf.softwareui", "Interface compatibility mode", false, "Use if lyrics, buttons or backgrounds show black rectangles or incorrect colors. Draws the interface without GPU acceleration; video decoding is unchanged."),
                 T("perf.drop", "Drop frames when the system can't keep up", true, engine: true),
-                T("perf.realtime", "Give Pylon real-time priority", false, "Raises the process priority."),
+                T("perf.realtime", "Give My VLC real-time priority", false, "Raises the process priority."),
                 C("perf.priority", "Process priority", "Normal", ["Below normal", "Normal", "Above normal", "High"]).When("perf.realtime", "false"),
                 Act("Rescan plugins", "Rescan", w => RescanPlugins?.Invoke(w))),
         ],

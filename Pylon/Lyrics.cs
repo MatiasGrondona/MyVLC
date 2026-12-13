@@ -25,7 +25,7 @@ public record LyricsDoc(LyricLine[] Lines, bool Synced, string Source, IReadOnly
 public static class Lyrics
 {
     static readonly string CacheDir = Path.Combine(Library.Dir, "lyrics");
-    static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(8), DefaultRequestHeaders = { { "User-Agent", "Pylon (https://github.com/MeowKusTrue/Pylon)" } } };
+    static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(8), DefaultRequestHeaders = { { "User-Agent", $"Pylon (https://github.com/{Updater.Repo})" } } };
     static readonly SemaphoreSlim Requests = new(2);
     static readonly System.Collections.Concurrent.ConcurrentDictionary<string, string> LastKey = new();
     public static event Action<string, LyricsDoc>? Shared;
