@@ -1037,6 +1037,69 @@ Environment.SetEnvironmentVariable("HTTPS_PROXY", "http://127.0.0.1:9");
 Check("relay: a public https stream goes through the proxy", StreamRelay.Open("https://radio.example.com/live.aac") is var relayed && relayed.StartsWith("http://127.0.0.1:") && relayed.EndsWith("/live.aac"));
 Check("relay: playlists, local and plain http addresses stay as they are", new[] { "https://a.example.com/x.m3u8", "https://192.168.1.2/a.mp3", "https://nas.local/a.mp3", "http://a.example.com/s" }.All(x => StreamRelay.Open(x) == x));
 
+// ── security hardening regressions
+{
+    Check("security: URL validator allows only http/https", Security.IsSafeHttpUrl("https://example.com/a") && Security.IsSafeHttpUrl("http://127.0.0.1:8080/")
+        && !Security.IsSafeHttpUrl("file:///C:/Windows/win.ini") && !Security.IsSafeHttpUrl("smb://evil/share/a")
+        && !Security.IsSafeHttpUrl("ms-msdt:/id") && !Security.IsSafeHttpUrl(@"\\evil\share\run.exe") && !Security.IsSafeHttpUrl("not a url"));
+    var spicyEvil = SpicyLyrics.Parse("""
+        {"Body":{"Type":"Static","source":"spicy_lyrics","Lines":[{"Text":"Hello"}],
+         "UploadAttribution":{"Uploader":{"username":"mallory","url":"file:///C:/Windows/System32/calc.exe"},
+                              "Maker":{"username":"alice","url":"https://spicylyrics.org/u/alice"}}}}
+        """)!;
+    Check("security: SpicyLyrics strips non-http attribution URLs", spicyEvil.Credits != null
+        && spicyEvil.Credits.Any(c => c.Text.Contains("mallory") && c.Url == null)
+        && spicyEvil.Credits.Any(c => c.Text.Contains("alice") && c.Url == "https://spicylyrics.org/u/alice"));
+
+    Check("security: party stream allows same-host relative and LAN MPEG-TS", Security.ValidatePartyStreamUrl("stream.ts", "https://party.example.com/r/abc123/") == "https://party.example.com/r/abc123/stream.ts"
+        && Security.ValidatePartyStreamUrl("http://192.168.1.10:55555/stream.ts", "http://192.168.1.10:51234/deadbeefcafe/") == "http://192.168.1.10:55555/stream.ts");
+    Check("security: party stream rejects smb, file, cross-host, credentials, and web pages", new[]
+    {
+        "smb://evil.example/share/a.ts", "file:///C:/Windows/win.ini", @"\\evil\share\a.ts", "//evil.example/stream.ts",
+        "https://other.example/stream.ts", "https://u:p@party.example.com/stream.ts", "https://party.example.com/watch?v=123",
+    }.All(s => Security.ValidatePartyStreamUrl(s, "https://party.example.com/r/abc123/") == null));
+    Check("security: default watch-together relay is empty", Settings.Find("party.relay")?.Default == "");
+
+    var subDir = Path.Combine(Library.Dir, "subs-check");
+    Directory.CreateDirectory(subDir);
+    var fakeVideo = Path.Combine(subDir, "movie.mkv");
+    var subPath = Security.SafeSubtitlePath(fakeVideo, "../../en", "evil.exe");
+    Check("security: subtitle path stays in video dir with safe extension", Path.GetDirectoryName(subPath) == Path.GetFullPath(subDir)
+        && subPath.EndsWith(".en.srt", StringComparison.OrdinalIgnoreCase));
+
+    var hashFile = Path.Combine(Library.Dir, "hash-check.bin");
+    File.WriteAllText(hashFile, "pylon-security-test");
+    var expectedHash = await Security.Sha256HexAsync(hashFile);
+    Check("security: SHA-256 verification matches and rejects tampering", await Security.VerifySha256Async(hashFile, "sha256:" + expectedHash)
+        && await Security.VerifySha256ManifestAsync(hashFile, $"{expectedHash}  tool.exe\n", "tool.exe")
+        && !await Security.VerifySha256ManifestAsync(hashFile, $"{expectedHash}  other.exe\n", "tool.exe")
+        && !await Security.VerifySha256Async(hashFile, new string('0', 64))
+        && Security.ParseGitHubDigest("sha256:nothex") == null);
+
+    var zipSlip = Path.Combine(Library.Dir, "slip.zip");
+    using (var z = System.IO.Compression.ZipFile.Open(zipSlip, System.IO.Compression.ZipArchiveMode.Create))
+    {
+        var e = z.CreateEntry("../escaped.txt");
+        using var w = new StreamWriter(e.Open());
+        w.Write("nope");
+    }
+    var slipBlocked = false;
+    try { Security.ExtractZipSafely(zipSlip, Path.Combine(Library.Dir, "extract-target")); }
+    catch (InvalidDataException) { slipBlocked = true; }
+    Check("security: safe zip extraction blocks path traversal", slipBlocked && !File.Exists(Path.Combine(Library.Dir, "escaped.txt")));
+
+    var secret = "s3cr3t-token-value";
+    var protectedVal = Security.ProtectSecret(secret);
+    Check("security: DPAPI protects and restores secrets", Security.IsProtectedSecret(protectedVal) && !protectedVal.Contains(secret) && Security.UnprotectSecret(protectedVal) == secret);
+    Settings.Set("lastfm.session", secret);
+    Settings.Save();
+    var rawSettings = File.ReadAllText(Path.Combine(Library.Dir, "settings.json"));
+    Settings.Load();
+    Check("security: secret settings are encrypted on disk and restored on load", !rawSettings.Contains(secret) && rawSettings.Contains("dpapi:") && Settings.Str("lastfm.session") == secret);
+    Settings.Set("lastfm.session", "");
+    Settings.Save();
+}
+
 Console.WriteLine(failed == 0 ? "all checks passed" : $"{failed} check(s) failed");
 return failed == 0 ? 0 : 1;
 

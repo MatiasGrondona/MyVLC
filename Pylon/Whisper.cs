@@ -94,18 +94,33 @@ public static class Whisper
         using var doc = JsonDocument.Parse(await Http.GetStringAsync("https://api.github.com/repos/ggml-org/whisper.cpp/releases?per_page=10", cancel));
         // CUDA 12: its zip carries cuBLAS (the 11.8 one doesn't); the driver it needs (551+) comes with any card from the RTX 20s on
         var pattern = gpu ? new Regex(@"cu(da|blas)-12[^/]*x64\.zip$") : new Regex(@"^whisper-bin-x64\.zip$");
-        var url = doc.RootElement.EnumerateArray()
+        var asset = doc.RootElement.EnumerateArray()
             .SelectMany(r => r.GetProperty("assets").EnumerateArray())
-            .Select(a => (Name: a.GetProperty("name").GetString() ?? "", Url: a.GetProperty("browser_download_url").GetString() ?? ""))
-            .FirstOrDefault(a => pattern.IsMatch(a.Name) && a.Url.StartsWith("https://github.com/ggml-org/whisper.cpp/")).Url;
-        if (url == null) return null;
-        var zip = Path.Combine(Dir, Path.GetFileName(url));
-        if (!await Download(url, zip, L.T("Downloading whisper.cpp…"), progress, cancel)) return null;
+            .Select(a => (
+                Name: a.GetProperty("name").GetString() ?? "",
+                Url: a.GetProperty("browser_download_url").GetString() ?? "",
+                Digest: a.TryGetProperty("digest", out var d) && d.ValueKind == JsonValueKind.String ? d.GetString() : null))
+            .FirstOrDefault(a => pattern.IsMatch(a.Name) && a.Url.StartsWith("https://github.com/ggml-org/whisper.cpp/"));
+        var expectedSha = Security.ParseGitHubDigest(asset.Digest);
+        if (string.IsNullOrEmpty(asset.Url) || expectedSha == null) return null;
+        var zip = Path.Combine(Dir, Path.GetFileName(asset.Url));
         var target = BuildDir(gpu);
-        if (Directory.Exists(target)) Directory.Delete(target, true);
-        ZipFile.ExtractToDirectory(zip, target);
-        File.Delete(zip);
-        return FindExe(target);
+        var fresh = target + ".new";
+        try
+        {
+            if (!await Download(asset.Url, zip, L.T("Downloading whisper.cpp…"), progress, cancel)) return null;
+            if (!await Security.VerifySha256Async(zip, expectedSha, cancel)) { Error = L.T("Checksum verification failed for whisper.cpp."); return null; }
+            if (Directory.Exists(fresh)) Directory.Delete(fresh, true);
+            Security.ExtractZipSafely(zip, fresh);
+            if (Directory.Exists(target)) Directory.Delete(target, true);
+            Directory.Move(fresh, target);
+            return FindExe(target);
+        }
+        finally
+        {
+            try { if (File.Exists(zip)) File.Delete(zip); } catch (IOException) { }
+            try { if (Directory.Exists(fresh)) Directory.Delete(fresh, true); } catch (IOException) { }
+        }
     }
 
     static async Task<bool> Download(string url, string path, string stage, IProgress<(string, double)> progress, CancellationToken cancel)

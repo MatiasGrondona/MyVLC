@@ -275,6 +275,13 @@ public static class YtDlp
                     if (total > 0) progress?.Report((double)done / total);
                 }
             }
+            using var sumCancel = new CancellationTokenSource(TimeSpan.FromSeconds(20));
+            var sums = await http.GetStringAsync("https://github.com/yt-dlp/yt-dlp/releases/latest/download/SHA2-256SUMS", sumCancel.Token);
+            if (!await Security.VerifySha256ManifestAsync(tmp, sums, "yt-dlp.exe", sumCancel.Token))
+            {
+                try { File.Delete(tmp); } catch (IOException) { }
+                return false;
+            }
             File.Move(tmp, Exe, overwrite: true);
             return true;
         }

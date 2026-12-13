@@ -68,17 +68,22 @@ public static class Ffmpeg
         if (Available) return true;
         if (!string.IsNullOrEmpty(Environment.GetEnvironmentVariable("PYLON_FFMPEG"))) return false;
         var zip = DownloadExe + ".zip";
+        var fresh = DownloadExe + ".new";
         try
         {
             Directory.CreateDirectory(Path.GetDirectoryName(DownloadExe)!);
             using var http = NewHttp();
-            await DownloadAsync(http, Builds + "ffmpeg-master-latest-win64-gpl.zip", zip, progress, cancel);
+            const string archiveName = "ffmpeg-master-latest-win64-gpl.zip";
+            await DownloadAsync(http, Builds + archiveName, zip, progress, cancel);
+            var sums = await http.GetStringAsync(Builds + "checksums.sha256", cancel);
+            if (!await Security.VerifySha256ManifestAsync(zip, sums, archiveName, cancel)) return false;
             using (var archive = ZipFile.OpenRead(zip))
             {
                 var entry = archive.Entries.First(e => e.FullName.EndsWith("/bin/ffmpeg.exe", StringComparison.OrdinalIgnoreCase));
-                entry.ExtractToFile(DownloadExe, overwrite: true);
+                entry.ExtractToFile(fresh, overwrite: true);
             }
             cancel.ThrowIfCancellationRequested();
+            File.Move(fresh, DownloadExe, overwrite: true);
             return Available;
         }
         catch (Exception e) when (e is HttpRequestException or IOException or UnauthorizedAccessException or OperationCanceledException or InvalidDataException or InvalidOperationException)
@@ -86,7 +91,11 @@ public static class Ffmpeg
             cancel.ThrowIfCancellationRequested();
             return false;
         }
-        finally { try { File.Delete(zip); } catch (IOException) { } }
+        finally
+        {
+            try { File.Delete(zip); } catch (IOException) { }
+            try { File.Delete(fresh); } catch (IOException) { }
+        }
     }
 
     const string Builds = "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/";
@@ -133,8 +142,7 @@ public static class Ffmpeg
             using var http = NewHttp();
             await DownloadAsync(http, Builds + EngineLibs, zip, progress, cancel);
             var sums = await http.GetStringAsync(Builds + "checksums.sha256", cancel);
-            await using (var file = File.OpenRead(zip))
-                if (!sums.Contains($"{Convert.ToHexStringLower(await SHA256.HashDataAsync(file, cancel))}  {EngineLibs}", StringComparison.Ordinal)) return false;
+            if (!await Security.VerifySha256ManifestAsync(zip, sums, EngineLibs, cancel)) return false;
             if (Directory.Exists(fresh)) Directory.Delete(fresh, recursive: true);
             Directory.CreateDirectory(fresh);
             using (var archive = ZipFile.OpenRead(zip))

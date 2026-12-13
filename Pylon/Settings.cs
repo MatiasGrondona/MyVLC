@@ -60,10 +60,18 @@ public static class Settings
         catch (DirectoryNotFoundException) { _values = new(); }
     }
 
+    static readonly HashSet<string> SecretKeys = new(StringComparer.Ordinal)
+    {
+        "lastfm.session", "net.proxypass", "lyrics.spicykey", "lyrics.spotifysecret",
+    };
+
     internal static Dictionary<string, string> ParseProfile(string text)
     {
         var values = JsonSerializer.Deserialize<Dictionary<string, string>>(text) ?? throw new JsonException("Invalid settings document.");
         if (values.Values.Any(v => v == null)) throw new JsonException("Invalid settings value.");
+        foreach (var key in SecretKeys)
+            if (values.TryGetValue(key, out var raw) && raw.Length > 0)
+                values[key] = Security.UnprotectSecret(raw);
         return values;
     }
 
@@ -93,7 +101,13 @@ public static class Settings
         }
     }
 
-    static string Serialize() => JsonSerializer.Serialize(_values, new JsonSerializerOptions { WriteIndented = true });
+    static string Serialize()
+    {
+        var onDisk = new Dictionary<string, string>(_values.Count, StringComparer.Ordinal);
+        foreach (var (k, v) in _values)
+            onDisk[k] = SecretKeys.Contains(k) && v.Length > 0 ? Security.ProtectSecret(v) : v;
+        return JsonSerializer.Serialize(onDisk, new JsonSerializerOptions { WriteIndented = true });
+    }
 
     public static void Save()
     {
@@ -578,9 +592,9 @@ public static class Settings
                 Pw("lyrics.spotifysecret", "Spotify client secret", engine: false),
                 N("spotify.port", "Spotify sign-in port", 47851, 1024, 65535)),
             Sec("Watch together",
-                Txt("party.name", "Your name in watch together", "", Environment.UserName),
-                new Opt { Kind = OptKind.Text, Key = "party.relay", Label = "Watch together server", Default = "https://party-pylon.hubcore.org", ButtonText = "https://party.example.com",
-                          Info = "For Watch Together with friends anywhere. Pylon's own server by default; your own relay (relay/party-relay.py from Pylon's repository) works too. Empty: friends join over the same network or a shared VPN." }),
+                Txt("party.name", "Your name in watch together", "", "Guest"),
+                new Opt { Kind = OptKind.Text, Key = "party.relay", Label = "Watch together server", Default = "", ButtonText = "https://party.example.com",
+                          Info = "Optional relay server (relay/party-relay.py) for Watch Together with friends anywhere. Empty by default: friends join over the same network or a shared VPN." }),
             Sec("Discord & Last.fm",
                 Discord.Possible ? T("privacy.discord", "Show what's playing in Discord", false, "Your Discord profile shows the track or video, like Spotify does. Only while Discord is running on this computer.")
                                  : T("privacy.discord", "Show what's playing in Discord", false).Off(),

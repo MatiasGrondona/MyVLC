@@ -136,22 +136,31 @@ public static class Recognize
         return ((int)Math.Round(duration), doc.RootElement.GetProperty("fingerprint").GetString());
     }
 
-    /// <summary>fpcalc from Chromaprint's GitHub releases, fetched once.</summary>
+    const string FpcalcZipSha256 = "36b478e16aa69f757f376645db0d436073a42c0097b6bb2677109e7835b59bbc";
+
+    /// <summary>fpcalc from Chromaprint's GitHub releases, fetched once and verified against its pinned SHA-256.</summary>
     static async Task<bool> EnsureFpcalcAsync()
     {
         if (File.Exists(Fpcalc)) return true;
         var executable = Path.GetFullPath(Fpcalc);
         var zip = executable + "." + Guid.NewGuid().ToString("N") + ".zip";
+        var fresh = executable + "." + Guid.NewGuid().ToString("N") + ".exe";
         try
         {
             Directory.CreateDirectory(Path.GetDirectoryName(executable)!);
             await File.WriteAllBytesAsync(zip, await Http.GetByteArrayAsync("https://github.com/acoustid/chromaprint/releases/download/v1.5.1/chromaprint-fpcalc-1.5.1-windows-x86_64.zip"));
+            if (!await Security.VerifySha256Async(zip, FpcalcZipSha256)) return false;
             using (var archive = ZipFile.OpenRead(zip))
-                archive.Entries.First(e => e.Name.Equals("fpcalc.exe", StringComparison.OrdinalIgnoreCase)).ExtractToFile(Fpcalc, overwrite: true);
+                archive.Entries.First(e => e.Name.Equals("fpcalc.exe", StringComparison.OrdinalIgnoreCase)).ExtractToFile(fresh, overwrite: true);
+            File.Move(fresh, executable, overwrite: true);
             return true;
         }
         catch (Exception e) when (e is HttpRequestException or TaskCanceledException or IOException or InvalidDataException or InvalidOperationException or UnauthorizedAccessException)
         { NoteFailure("recognition tool setup", e); return false; }
-        finally { try { File.Delete(zip); } catch (Exception e) when (e is IOException or UnauthorizedAccessException) { } }
+        finally
+        {
+            try { File.Delete(zip); } catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
+            try { File.Delete(fresh); } catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
+        }
     }
 }

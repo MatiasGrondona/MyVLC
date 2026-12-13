@@ -56,8 +56,8 @@ public static class OnlineSubtitles
         res.EnsureSuccessStatusCode();
         using var doc = JsonDocument.Parse(await res.Content.ReadAsStringAsync());
         var link = doc.RootElement.GetProperty("link").GetString()!;
-        var ext = Path.GetExtension(doc.RootElement.TryGetProperty("file_name", out var fn) ? fn.GetString() ?? ".srt" : ".srt");
-        var path = Path.ChangeExtension(video, $"{r.Language}{(ext.Length > 0 ? ext : ".srt")}");
+        if (!Security.IsSafeHttpUrl(link)) throw new IOException("Invalid subtitle download URL.");
+        var path = Security.SafeSubtitlePath(video, r.Language, doc.RootElement.TryGetProperty("file_name", out var fn) ? fn.GetString() : null);
         await File.WriteAllBytesAsync(path, await Http.GetByteArrayAsync(link));
         return path;
     }

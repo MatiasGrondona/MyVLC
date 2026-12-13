@@ -679,8 +679,12 @@ public partial class MainWindow : Window
         {
             list.Remove(link);
             if (Uri.TryCreate(link, UriKind.Absolute, out var u) && System.Web.HttpUtility.ParseQueryString(u.Query)["url"] is { Length: > 0 } room
-                && Uri.TryCreate(room, UriKind.Absolute, out var r) && r.Scheme is "http" or "https")
-                JoinParty(room);
+                && Security.IsSafeHttpUrl(room) && Uri.TryCreate(room.Trim(), UriKind.Absolute, out var r))
+            {
+                if (MessageBox.Show(this, L.F("Join the watch party at {0}?", r.GetLeftPart(UriPartial.Authority)),
+                        L.T("Watch together"), MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
+                    JoinParty(r.AbsoluteUri);
+            }
             if (list.Count == 0) return;
         }
         // libVLC on Windows rejects "C:/x/y" — normalize every local path; big folders are walked off the UI thread

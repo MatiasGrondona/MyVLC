@@ -346,7 +346,10 @@ public static class SpicyLyrics
         if (Str(body, "source") == "spicy_lyrics" && body.TryGetProperty("UploadAttribution", out var up))
             foreach (var (role, label) in new[] { ("Uploader", "uploaded by"), ("Maker", "synced by") })
                 if (up.TryGetProperty(role, out var who) && Str(who, "username") is { Length: > 0 } name)
-                    credits.Add((L.F(label + " {0}", name), Str(who, "url")));
+                {
+                    var link = Str(who, "url");
+                    credits.Add((L.F(label + " {0}", name), Security.IsSafeHttpUrl(link) ? link : null));
+                }
         return new LyricsDoc([.. lines.OrderBy(l => l.Start)], type != "Static", "Spicy Lyrics", credits);
     }
 

@@ -146,11 +146,19 @@ public static partial class ShellRegistration
         {
             using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(3), DefaultRequestHeaders = { { "User-Agent", "Pylon" } } };
             using var doc = JsonDocument.Parse(await http.GetStringAsync("https://api.github.com/repos/Xanashi/Icaros/releases/latest"));
-            var url = doc.RootElement.GetProperty("assets").EnumerateArray()
-                .Select(a => a.GetProperty("browser_download_url").GetString()!)
-                .First(u => u.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) && u.StartsWith("https://github.com/Xanashi/Icaros/"));
-            var setup = Path.Combine(Path.GetTempPath(), Path.GetFileName(url));
-            await File.WriteAllBytesAsync(setup, await http.GetByteArrayAsync(url));
+            var asset = doc.RootElement.GetProperty("assets").EnumerateArray()
+                .Select(a => (
+                    Url: a.GetProperty("browser_download_url").GetString() ?? "",
+                    Digest: a.TryGetProperty("digest", out var d) && d.ValueKind == JsonValueKind.String ? d.GetString() : null))
+                .First(a => a.Url.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) && a.Url.StartsWith("https://github.com/Xanashi/Icaros/"));
+            var expectedSha = Security.ParseGitHubDigest(asset.Digest) ?? throw new InvalidOperationException("Missing Icaros release checksum.");
+            var setup = Path.Combine(Path.GetTempPath(), $"pylon-icaros-{Guid.NewGuid():N}.exe");
+            await File.WriteAllBytesAsync(setup, await http.GetByteArrayAsync(asset.Url));
+            if (!await Security.VerifySha256Async(setup, expectedSha))
+            {
+                try { File.Delete(setup); } catch (IOException) { }
+                throw new InvalidOperationException("Icaros checksum verification failed.");
+            }
             Process.Start(new ProcessStartInfo(setup) { UseShellExecute = true });
         }
         catch (Exception e) when (e is HttpRequestException or TaskCanceledException or IOException or JsonException or InvalidOperationException or KeyNotFoundException or System.ComponentModel.Win32Exception)

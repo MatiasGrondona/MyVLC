@@ -36,8 +36,8 @@ public partial class MainWindow
     int _seenNote = -1;                 // guest: the last one shown
     bool _waiting;                      // guest: "X paused — waiting" is on screen
 
-    /// <summary>The name the others see.</summary>
-    static string PartyName => Settings.Str("party.name").Trim() is { Length: > 0 } n ? n : Environment.UserName;
+    /// <summary>The name the others see (never exposes the Windows username by default).</summary>
+    static string PartyName => Settings.Str("party.name").Trim() is { Length: > 0 } n ? n : L.T("Guest");
 
     void WatchTogether()
     {
@@ -267,9 +267,8 @@ public partial class MainWindow
             if (!string.Equals(file, mine, StringComparison.OrdinalIgnoreCase))
             {
                 // not the same file here: the host's stream, when it sends one (a live copy: it follows the host by itself)
-                if (host.TryGetProperty("stream", out var st) && st.GetString() is { Length: > 0 } s)
+                if (host.TryGetProperty("stream", out var st) && Security.ValidatePartyStreamUrl(st.GetString(), _party) is { } stream)
                 {
-                    var stream = s.Contains("://") ? s : _party + s;
                     // the host's next track starts its timestamps over in the same stream, and the copy here stood still on
                     // the last picture ("the connection dropped"): a new file there opens the stream afresh; so does a
                     // picture that hasn't moved for 4 s while the host plays

@@ -166,7 +166,8 @@ public static class Updater
             velo.WaitExitThenApplyUpdates(_pending, silent: true, restart: true);
             return;
         }
-        var file = Path.Combine(Path.GetTempPath(), $"Pylon-{r.Version}-setup.exe");
+        if (!Security.IsSafeHttpsUrl(r.SetupUrl)) throw new InvalidOperationException("Invalid update download URL.");
+        var file = Path.Combine(Path.GetTempPath(), $"Pylon-{r.Version}-{Guid.NewGuid():N}-setup.exe");
         using (var resp = await Http.GetAsync(r.SetupUrl, HttpCompletionOption.ResponseHeadersRead, cancel))
         {
             resp.EnsureSuccessStatusCode();
@@ -187,5 +188,9 @@ public static class Updater
         Process.Start(new ProcessStartInfo(file, "/SILENT /SUPPRESSMSGBOXES /NORESTART /CLOSEAPPLICATIONS") { UseShellExecute = true });
     }
 
-    public static void OpenPage(Release r) => Process.Start(new ProcessStartInfo(r.PageUrl) { UseShellExecute = true });
+    public static void OpenPage(Release r)
+    {
+        if (Security.IsSafeHttpUrl(r.PageUrl))
+            Process.Start(new ProcessStartInfo(r.PageUrl) { UseShellExecute = true });
+    }
 }

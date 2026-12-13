@@ -516,11 +516,19 @@ public class LyricsView : Grid
         {
             if (k > 0) credit.Inlines.Add(new System.Windows.Documents.Run("  ·  "));
             var (text, url) = parts[k];
-            if (url == null) { credit.Inlines.Add(new System.Windows.Documents.Run(text)); continue; }
+            if (!Security.IsSafeHttpUrl(url)) { credit.Inlines.Add(new System.Windows.Documents.Run(text)); continue; }
             // the provider asks for its name and the uploader / maker to be shown and linked wherever the lyrics are
-            var link = new System.Windows.Documents.Hyperlink(new System.Windows.Documents.Run(text)) { NavigateUri = new Uri(url), Cursor = Cursors.Hand };
+            var link = new System.Windows.Documents.Hyperlink(new System.Windows.Documents.Run(text)) { NavigateUri = new Uri(url!), Cursor = Cursors.Hand };
             link.SetResourceReference(System.Windows.Documents.TextElement.ForegroundProperty, "FgA2");
-            link.RequestNavigate += (_, e) => { Process.Start(new ProcessStartInfo(e.Uri.AbsoluteUri) { UseShellExecute = true }); e.Handled = true; };
+            link.RequestNavigate += (_, e) =>
+            {
+                if (Security.IsSafeHttpUrl(e.Uri?.AbsoluteUri))
+                {
+                    try { Process.Start(new ProcessStartInfo(e.Uri!.AbsoluteUri) { UseShellExecute = true }); }
+                    catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or InvalidOperationException) { }
+                }
+                e.Handled = true;
+            };
             credit.Inlines.Add(link);
         }
         _stack.Children.Add(credit);

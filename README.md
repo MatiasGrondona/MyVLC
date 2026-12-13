@@ -2,7 +2,12 @@
   <img src="docs/brand/pylon-tile.svg" width="96" alt="Pylon logo">
 </p>
 
-<h1 align="center">Pylon</h1>
+<h1 align="center">MyVLC (Pylon Fork)</h1>
+
+> [!NOTE]
+> **Personal-use fork:** This repository is a personal fork of **[Pylon](https://github.com/MeowKusTrue/Pylon)** by [@MeowKusTrue](https://github.com/MeowKusTrue) with minor security and privacy adjustments (strict URL validation on lyrics links and Watch Together streams, confirmation on `pylon://` joins, empty default relay, SHA-256 checks on downloaded tools, DPAPI encryption for stored tokens/passwords, and subtitle path sanitization).
+>
+> All original credit for the player belongs to **[MeowKusTrue/Pylon](https://github.com/MeowKusTrue/Pylon)** (GPL-3.0), **[VideoLAN / libVLC](https://www.videolan.org)**, and **[Juxtopposed](https://www.youtube.com/@juxtopposed)**. For official builds, updates, and upstream support, use the original repository.
 
 <p align="center">A modern, open-source media player for Windows built on the VLC engine (libVLC), with a redesigned VLC interface,
 synced lyrics, an equalizer and effects, a converter and streaming to TV.</p>
@@ -122,6 +127,7 @@ Each language is one JSON file in [`Pylon/lang`](Pylon/lang) ([how it works](Pyl
 
 ## Credits
 
+- **[Pylon](https://github.com/MeowKusTrue/Pylon)** by [@MeowKusTrue](https://github.com/MeowKusTrue) — the original upstream project this personal fork is based on.
 - [VLC / libVLC](https://www.videolan.org) and [LibVLCSharp](https://code.videolan.org/videolan/LibVLCSharp) by VideoLAN and contributors.
 - The interface follows the **VLC Redesign** Figma file by Juxtopposed (see below).
 - [Phosphor Icons](https://phosphoricons.com), [SharpVectors](https://github.com/ElinamLLC/SharpVectors), and [radio-browser.info](https://www.radio-browser.info).
@@ -141,6 +147,8 @@ The way lyrics live and breathe in Pylon comes from **[Spicy Lyrics](https://spi
 If you enjoy the lyrics here, go give [their project](https://github.com/Spikerko/spicy-lyrics) a star. Pylon is an independent project and is not affiliated with Spicy Lyrics.
 
 ## Code signing policy
+
+*(Applies to official upstream builds from [MeowKusTrue/Pylon](https://github.com/MeowKusTrue/Pylon); builds from this personal fork are unsigned.)*
 
 Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
 

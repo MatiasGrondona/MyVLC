@@ -3,6 +3,15 @@
 Each version's section becomes its GitHub release notes (`.github/workflows/release.yml`), and Pylon shows it in
 "What's new" after updating — the part between `<!-- ru -->` and `<!-- en -->` in Russian, the rest in English.
 
+## Unreleased
+
+<!-- en -->
+- Security: validate lyrics attribution links before opening via Windows Shell (`SpicyLyrics`, `LyricsView`).
+- Security: require user confirmation for `pylon://` Watch Together joins, validate advertised party stream URLs (same-host `http`/`https` direct streams only), stop exposing `Environment.UserName` by default, and clear the default third-party Watch Together relay URL.
+- Security: verify SHA-256 digests on downloaded external tools (`ffmpeg`, `yt-dlp`, `whisper.cpp`, `fpcalc`, `Icaros`) and guard archive extraction against path traversal (Zip Slip).
+- Security: encrypt stored tokens and passwords (`spotify-token.txt`, `lastfm.session`, `net.proxypass`, `lyrics.spicykey`, `lyrics.spotifysecret`) on disk with per-user Windows DPAPI.
+- Security: sanitize OpenSubtitles download paths and extensions, and harden legacy updater temp file and URL checks.
+
 ## 2.3.12
 
 <!-- ru -->

@@ -114,7 +114,7 @@ public static class SpotifyApi
             if (doc.RootElement.TryGetProperty("refresh_token", out var r) && r.GetString() is { } refresh)
             {
                 Directory.CreateDirectory(Library.Dir);
-                File.WriteAllText(TokenFile, refresh);
+                File.WriteAllText(TokenFile, Security.ProtectSecret(refresh));
             }
             return true;
         }
@@ -126,8 +126,9 @@ public static class SpotifyApi
         if (_access != null && DateTime.UtcNow < _expires) return _access;
         if (!SignedIn || ClientId.Length == 0) return null;
         string refresh;
-        try { refresh = File.ReadAllText(TokenFile).Trim(); }
+        try { refresh = Security.UnprotectSecret(File.ReadAllText(TokenFile).Trim()); }
         catch (IOException) { return null; }
+        if (refresh.Length == 0) return null;
         return await TokenAsync([("grant_type", "refresh_token"), ("refresh_token", refresh), ("client_id", ClientId)], true) ? _access : null;
     }
 
