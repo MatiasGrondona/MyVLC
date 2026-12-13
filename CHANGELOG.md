@@ -3,7 +3,7 @@
 Each version's section becomes its GitHub release notes (`.github/workflows/release.yml`), and Pylon shows it in
 "What's new" after updating — the part between `<!-- ru -->` and `<!-- en -->` in Russian, the rest in English.
 
-## Unreleased
+## 2.3.14
 
 <!-- ru -->
 - Исправлено: развёрнутое окно больше не заходит под панель задач Windows (`WM_GETMINMAXINFO` по рабочей области монитора).

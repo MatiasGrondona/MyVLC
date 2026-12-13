@@ -13,7 +13,7 @@
     <RootNamespace>Pylon</RootNamespace>
     <ApplicationIcon>Assets\myvlc.ico</ApplicationIcon>
 
-    <Version>2.3.13</Version>
+    <Version>2.3.14</Version>
     <AssemblyTitle>My VLC</AssemblyTitle>
     <Product>My VLC</Product>
     <Description>A media player built on libVLC, with a redesigned VLC interface.</Description>
