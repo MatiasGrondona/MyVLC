@@ -443,6 +443,7 @@ public partial class MainWindow : Window
 
     void ShowFromTray()
     {
+        EnsureOnScreen(); // never reveal the window somewhere the user can't see it
         Show();
         ShowInTaskbar = true;
         if (WindowState == WindowState.Minimized) WindowState = WindowState.Normal;
@@ -2015,7 +2016,7 @@ public partial class MainWindow : Window
         if (_fullscreen) ToggleFullscreen();
         Hide();
         ShowInTaskbar = true;
-        if (Left <= -30000) RestoreSavedBounds(); // drawn off-screen at autostart: back to where the user keeps it
+        EnsureOnScreen(); // drawn off-screen at autostart (-32000 is DPI-scaled, so no fixed threshold works): back to where the user keeps it
         ClearQueue();
         ApplyTray();
         Dispatcher.BeginInvoke(() =>

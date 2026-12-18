@@ -3,6 +3,14 @@
 Each version's section becomes its GitHub release notes (`.github/workflows/release.yml`), and Pylon shows it in
 "What's new" after updating — the part between `<!-- ru -->` and `<!-- en -->` in Russian, the rest in English.
 
+## 2.3.15
+
+<!-- ru -->
+- Исправлено: окно больше не открывается за пределами экрана (автозапуск в фоне при масштабе 125 %, отключённый монитор); позиция вне экрана не сохраняется, а при показе окно возвращается на экран.
+
+<!-- en -->
+- Fixed the window opening outside the screen (background autostart at 125% DPI scaling, unplugged monitor): off-screen positions are no longer saved, and the window is moved back on-screen before it is shown.
+
 ## 2.3.14
 
 <!-- ru -->

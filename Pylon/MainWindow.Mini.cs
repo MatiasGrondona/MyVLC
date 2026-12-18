@@ -125,10 +125,44 @@ public partial class MainWindow
         return new Rect(r.left / dpi.DpiScaleX, r.top / dpi.DpiScaleY, (r.right - r.left) / dpi.DpiScaleX, (r.bottom - r.top) / dpi.DpiScaleY);
     }
 
+    static Rect VirtualScreen => new(SystemParameters.VirtualScreenLeft, SystemParameters.VirtualScreenTop, SystemParameters.VirtualScreenWidth, SystemParameters.VirtualScreenHeight);
+
+    /// <summary>True when enough of the title bar area lies on a screen for the user to grab the window.</summary>
+    static bool IsReachable(Rect r)
+    {
+        if (r.IsEmpty || double.IsNaN(r.Left) || double.IsNaN(r.Top) || r.Width <= 0 || r.Height <= 0) return false;
+        var strip = new Rect(r.Left, r.Top, r.Width, Math.Min(r.Height, 48)); // title bar strip
+        var visible = Rect.Intersect(strip, VirtualScreen);
+        return !visible.IsEmpty && visible.Width >= Math.Min(120, r.Width) && visible.Height >= Math.Min(32, strip.Height);
+    }
+
+    Rect CurrentNormalBounds => WindowState == WindowState.Normal ? new Rect(Left, Top, Width, Height) : RestoreBounds;
+
+    /// <summary>Safety net: whatever put the window outside every screen (off-screen autostart, unplugged monitor, DPI rounding), it comes back.</summary>
+    void EnsureOnScreen()
+    {
+        if (SnapMode || Perf.Enabled && !Background) return; // test/profiling runs stay off-screen on purpose
+        var b = CurrentNormalBounds;
+        if (b.IsEmpty) b = new Rect(Left, Top, Width, Height);
+        if (IsReachable(b)) return;
+        RestoreSavedBounds();
+        b = CurrentNormalBounds;
+        if (!b.IsEmpty && IsReachable(b)) return;
+        var wa = SystemParameters.WorkArea;
+        var w = Math.Min(double.IsNaN(Width) || Width <= 0 ? 1280 : Width, wa.Width);
+        var h = Math.Min(double.IsNaN(Height) || Height <= 0 ? 760 : Height, wa.Height);
+        WindowStartupLocation = WindowStartupLocation.Manual;
+        if (WindowState != WindowState.Normal) WindowState = WindowState.Normal;
+        Width = w; Height = h;
+        Left = wa.Left + (wa.Width - w) / 2;
+        Top = wa.Top + (wa.Height - h) / 2;
+    }
+
     void SaveBounds()
     {
         if (!Settings.Bool("ui.remember")) return;
-        var b = WindowState == WindowState.Normal ? new Rect(Left, Top, Width, Height) : RestoreBounds;
+        var b = CurrentNormalBounds;
+        if (!IsReachable(b)) return; // never persist a position the user can't see
         Settings.Set("app.bounds", FormattableString.Invariant($"{b.Left},{b.Top},{b.Width},{b.Height},{(WindowState == WindowState.Maximized ? 1 : 0)}"));
     }
 
@@ -139,7 +173,7 @@ public partial class MainWindow
         if (p.Length != 5 || !p.Take(4).All(x => double.TryParse(x, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out _))) return;
         var v = p.Take(4).Select(x => double.Parse(x, System.Globalization.CultureInfo.InvariantCulture)).ToArray();
         var r = new Rect(v[0], v[1], v[2], v[3]);
-        if (!r.IntersectsWith(new Rect(SystemParameters.VirtualScreenLeft, SystemParameters.VirtualScreenTop, SystemParameters.VirtualScreenWidth, SystemParameters.VirtualScreenHeight))) return;
+        if (!IsReachable(r)) return;
         WindowStartupLocation = WindowStartupLocation.Manual;
         Left = r.Left; Top = r.Top; Width = r.Width; Height = r.Height;
         if (p[4] == "1") WindowState = WindowState.Maximized;
