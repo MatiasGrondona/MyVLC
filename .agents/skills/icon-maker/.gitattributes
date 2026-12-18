@@ -1,0 +1,2 @@
+# Preserve supplied SVG bytes and their recorded provenance hashes.
+assets/style-references/originals/*.svg -text

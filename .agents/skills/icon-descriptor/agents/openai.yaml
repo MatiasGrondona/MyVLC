@@ -1,0 +1,5 @@
+interface:
+  display_name: "Icon descriptor"
+  short_description: "Prepare an icon-specific generation prompt"
+policy:
+  allow_implicit_invocation: false

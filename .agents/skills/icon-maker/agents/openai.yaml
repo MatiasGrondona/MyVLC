@@ -1,0 +1,5 @@
+interface:
+  display_name: "Icon maker"
+  short_description: "Generate icons or prepare an upload package"
+policy:
+  allow_implicit_invocation: false

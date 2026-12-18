@@ -1,0 +1,1432 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Skill Picker · Material 3 Expressive</title>
+<style>
+:root {
+  color-scheme: light dark;
+
+  /* Raw Material 3 Expressive light & dark tokens */
+  --md-primary-light: #0f6b57;
+  --md-primary-dark: #74dec2;
+  --md-on-primary-light: #ffffff;
+  --md-on-primary-dark: #00382c;
+  --md-primary-container-light: #c8f6e8;
+  --md-primary-container-dark: #0f4f40;
+  --md-on-primary-container-light: #002119;
+  --md-on-primary-container-dark: #c8f6e8;
+
+  --md-secondary-container-light: #dde7e2;
+  --md-secondary-container-dark: #283933;
+  --md-on-secondary-container-light: #16241f;
+  --md-on-secondary-container-dark: #d8e8e1;
+
+  --md-tertiary-light: #7c3f77;
+  --md-tertiary-dark: #efb2e8;
+  --md-tertiary-container-light: #ffd7f6;
+  --md-tertiary-container-dark: #5c2557;
+  --md-on-tertiary-container-light: #31072e;
+  --md-on-tertiary-container-dark: #ffd7f6;
+
+  --md-surface-lowest-light: #ffffff;
+  --md-surface-lowest-dark: #101614;
+  --md-surface-low-light: #f3f7f4;
+  --md-surface-low-dark: #17201d;
+  --md-surface-light: #ebf1ed;
+  --md-surface-dark: #1d2723;
+  --md-surface-high-light: #e2eae5;
+  --md-surface-high-dark: #26322d;
+
+  --md-text-light: #151e1b;
+  --md-text-dark: #e6eee9;
+  --md-muted-light: #485852;
+  --md-muted-dark: #a6b9b1;
+  --md-outline-light: #6d7d77;
+  --md-outline-dark: #879891;
+  --md-outline-var-light: #c3cfc9;
+  --md-outline-var-dark: #3a4943;
+
+  --md-error-light: #b3261e;
+  --md-error-dark: #f2b8b5;
+
+  /* Default (light) assignments — fallback for browsers without light-dark() */
+  --md-primary: var(--md-primary-light);
+  --md-on-primary: var(--md-on-primary-light);
+  --md-primary-container: var(--md-primary-container-light);
+  --md-on-primary-container: var(--md-on-primary-container-light);
+  --md-secondary-container: var(--md-secondary-container-light);
+  --md-on-secondary-container: var(--md-on-secondary-container-light);
+  --md-tertiary: var(--md-tertiary-light);
+  --md-tertiary-container: var(--md-tertiary-container-light);
+  --md-on-tertiary-container: var(--md-on-tertiary-container-light);
+  --md-surface-lowest: var(--md-surface-lowest-light);
+  --md-surface-low: var(--md-surface-low-light);
+  --md-surface: var(--md-surface-light);
+  --md-surface-high: var(--md-surface-high-light);
+  --md-text: var(--md-text-light);
+  --md-muted: var(--md-muted-light);
+  --md-outline: var(--md-outline-light);
+  --md-outline-var: var(--md-outline-var-light);
+  --md-error: var(--md-error-light);
+
+  /* Expressive shape tiers */
+  --shape-sm: 10px;
+  --shape-md: 16px;
+  --shape-lg: 22px;
+  --shape-xl: 28px;
+  --shape-pill: 9999px;
+
+  /* Expressive motion tokens */
+  --spring-spatial: cubic-bezier(0.38, 1.21, 0.22, 1);
+  --ease-effects: cubic-bezier(0.2, 0, 0, 1);
+  --dur-fast: 160ms;
+  --dur-med: 240ms;
+
+  /* Input-method target size (WCAG 2.5.8 / 2.5.5) */
+  --target-size: 36px;
+
+  --sp-font-sans: var(--font-sans, "Segoe UI Variable", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+  --sp-font-mono: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+
+  accent-color: var(--md-primary);
+  scrollbar-color: var(--md-outline) transparent;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --md-primary: var(--md-primary-dark);
+    --md-on-primary: var(--md-on-primary-dark);
+    --md-primary-container: var(--md-primary-container-dark);
+    --md-on-primary-container: var(--md-on-primary-container-dark);
+    --md-secondary-container: var(--md-secondary-container-dark);
+    --md-on-secondary-container: var(--md-on-secondary-container-dark);
+    --md-tertiary: var(--md-tertiary-dark);
+    --md-tertiary-container: var(--md-tertiary-container-dark);
+    --md-on-tertiary-container: var(--md-on-tertiary-container-dark);
+    --md-surface-lowest: var(--md-surface-lowest-dark);
+    --md-surface-low: var(--md-surface-low-dark);
+    --md-surface: var(--md-surface-dark);
+    --md-surface-high: var(--md-surface-high-dark);
+    --md-text: var(--md-text-dark);
+    --md-muted: var(--md-muted-dark);
+    --md-outline: var(--md-outline-dark);
+    --md-outline-var: var(--md-outline-var-dark);
+    --md-error: var(--md-error-dark);
+  }
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --md-primary: light-dark(var(--md-primary-light), var(--md-primary-dark));
+    --md-on-primary: light-dark(var(--md-on-primary-light), var(--md-on-primary-dark));
+    --md-primary-container: light-dark(var(--md-primary-container-light), var(--md-primary-container-dark));
+    --md-on-primary-container: light-dark(var(--md-on-primary-container-light), var(--md-on-primary-container-dark));
+    --md-secondary-container: light-dark(var(--md-secondary-container-light), var(--md-secondary-container-dark));
+    --md-on-secondary-container: light-dark(var(--md-on-secondary-container-light), var(--md-on-secondary-container-dark));
+    --md-tertiary: light-dark(var(--md-tertiary-light), var(--md-tertiary-dark));
+    --md-tertiary-container: light-dark(var(--md-tertiary-container-light), var(--md-tertiary-container-dark));
+    --md-on-tertiary-container: light-dark(var(--md-on-tertiary-container-light), var(--md-on-tertiary-container-dark));
+    --md-surface-lowest: light-dark(var(--md-surface-lowest-light), var(--md-surface-lowest-dark));
+    --md-surface-low: light-dark(var(--md-surface-low-light), var(--md-surface-low-dark));
+    --md-surface: light-dark(var(--md-surface-light), var(--md-surface-dark));
+    --md-surface-high: light-dark(var(--md-surface-high-light), var(--md-surface-high-dark));
+    --md-text: light-dark(var(--md-text-light), var(--md-text-dark));
+    --md-muted: light-dark(var(--md-muted-light), var(--md-muted-dark));
+    --md-outline: light-dark(var(--md-outline-light), var(--md-outline-dark));
+    --md-outline-var: light-dark(var(--md-outline-var-light), var(--md-outline-var-dark));
+    --md-error: light-dark(var(--md-error-light), var(--md-error-dark));
+  }
+}
+
+@media (pointer: coarse) {
+  :root { --target-size: 44px; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+}
+
+body {
+  margin: 0;
+  color: var(--md-text);
+  font-family: var(--sp-font-sans);
+  line-height: 1.5;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+
+:where(a, code) { overflow-wrap: anywhere; }
+:where(h1, h2, h3) { text-wrap: balance; }
+:where(p, li) { text-wrap: pretty; }
+
+:where(button, select, input:not([type="checkbox"], [type="radio"]), label:has(input[type="checkbox"])) {
+  min-block-size: var(--target-size);
+}
+
+button, input, select, textarea { font: inherit; color: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--md-primary);
+  outline-offset: 2px;
+}
+
+.app {
+  max-inline-size: 1320px;
+  margin-inline: auto;
+  padding: 16px max(12px, env(safe-area-inset-right, 0px)) 32px max(12px, env(safe-area-inset-left, 0px));
+  display: grid;
+  gap: 20px;
+}
+
+/* Expressive Hero */
+.hero {
+  background: linear-gradient(135deg, var(--md-primary-container) 0%, var(--md-surface-low) 58%, var(--md-tertiary-container) 100%);
+  border: 1px solid var(--md-outline-var);
+  border-radius: var(--shape-xl);
+  padding: clamp(20px, 3vw, 32px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.hero-copy { min-inline-size: 0; flex: 1 1 320px; }
+
+.eyebrow {
+  display: inline-flex;
+  justify-self: start;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--shape-pill);
+  background: var(--md-surface-lowest);
+  color: var(--md-primary);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid var(--md-outline-var);
+}
+
+.hero h1 {
+  margin: 12px 0 6px;
+  font-size: clamp(1.65rem, 3.6vw, 2.55rem);
+  font-weight: 850;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+  color: var(--md-on-primary-container);
+}
+
+.hero p {
+  margin: 0;
+  max-inline-size: 60ch;
+  font-size: 0.94rem;
+  color: var(--md-muted);
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: var(--shape-pill);
+  background: var(--md-surface-lowest);
+  border: 1px solid var(--md-outline-var);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--md-text);
+}
+
+.stat-pill strong { color: var(--md-primary); }
+
+/* Work-type Presets */
+.presets-card {
+  background: var(--md-surface-low);
+  border: 1px solid var(--md-outline-var);
+  border-radius: var(--shape-xl);
+  padding: 18px 20px;
+  display: grid;
+  gap: 12px;
+}
+
+.section-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.section-title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.section-sub {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--md-muted);
+}
+
+.preset-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 10px;
+}
+
+.preset-btn {
+  display: grid;
+  gap: 4px;
+  text-align: start;
+  padding: 13px 15px;
+  border-radius: var(--shape-lg);
+  border: 1.5px solid var(--md-outline-var);
+  background: var(--md-surface-lowest);
+  cursor: pointer;
+  transition:
+    border-radius var(--dur-med) var(--spring-spatial),
+    background-color var(--dur-fast) var(--ease-effects),
+    border-color var(--dur-fast) var(--ease-effects),
+    transform var(--dur-fast) var(--spring-spatial);
+}
+
+.preset-btn:hover {
+  border-color: var(--md-primary);
+  background: var(--md-surface);
+}
+
+.preset-btn:active { transform: scale(0.985); }
+
+.preset-btn[aria-pressed="true"] {
+  border-radius: var(--shape-md);
+  border-color: var(--md-tertiary);
+  background: var(--md-tertiary-container);
+  color: var(--md-on-tertiary-container);
+}
+
+.preset-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-weight: 750;
+  font-size: 0.88rem;
+}
+
+.preset-count {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: var(--shape-pill);
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+}
+
+.preset-btn[aria-pressed="true"] .preset-count {
+  background: var(--md-tertiary);
+  color: var(--md-surface-lowest);
+}
+
+.preset-desc {
+  font-size: 0.76rem;
+  line-height: 1.35;
+  color: var(--md-muted);
+}
+
+.preset-btn[aria-pressed="true"] .preset-desc {
+  color: var(--md-on-tertiary-container);
+  opacity: 0.88;
+}
+
+/* Main Workspace */
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 370px;
+  gap: 20px;
+  align-items: start;
+}
+
+.catalog-pane {
+  min-inline-size: 0;
+  display: grid;
+  gap: 16px;
+}
+
+/* Search & Filter Toolbar */
+.toolbar-card {
+  background: var(--md-surface-low);
+  border: 1px solid var(--md-outline-var);
+  border-radius: var(--shape-xl);
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+}
+
+.search-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(170px, 230px);
+  gap: 10px;
+}
+
+.search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-wrap svg {
+  position: absolute;
+  inset-inline-start: 14px;
+  inline-size: 18px;
+  block-size: 18px;
+  color: var(--md-muted);
+  pointer-events: none;
+}
+
+.search-input {
+  inline-size: 100%;
+  min-block-size: 46px;
+  padding: 10px 16px 10px 42px;
+  border-radius: var(--shape-pill);
+  border: 1.5px solid var(--md-outline-var);
+  background: var(--md-surface-lowest);
+  font-size: 0.9rem;
+}
+
+.search-input:focus { border-color: var(--md-primary); }
+
+.select-input, .text-input {
+  inline-size: 100%;
+  min-block-size: 46px;
+  padding: 10px 14px;
+  border-radius: var(--shape-md);
+  border: 1.5px solid var(--md-outline-var);
+  background: var(--md-surface-lowest);
+  font-size: 0.86rem;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: var(--shape-pill);
+  border: 1.5px solid var(--md-outline-var);
+  background: var(--md-surface-lowest);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    border-radius var(--dur-med) var(--spring-spatial),
+    background-color var(--dur-fast) var(--ease-effects),
+    border-color var(--dur-fast) var(--ease-effects);
+}
+
+.chip:hover {
+  border-color: var(--md-primary);
+  background: var(--md-surface);
+}
+
+.chip[aria-pressed="true"] {
+  border-radius: 12px;
+  border-color: var(--md-primary);
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+}
+
+.chip-num {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 1px 7px;
+  border-radius: var(--shape-pill);
+  background: var(--md-surface);
+  color: var(--md-muted);
+}
+
+.chip[aria-pressed="true"] .chip-num {
+  background: color-mix(in srgb, var(--md-on-primary) 20%, transparent);
+  color: var(--md-on-primary);
+}
+
+.utility-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.utility-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.tonal-btn, .filled-btn, .outline-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border-radius: var(--shape-pill);
+  font-size: 0.83rem;
+  font-weight: 750;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition:
+    border-radius var(--dur-med) var(--spring-spatial),
+    background-color var(--dur-fast) var(--ease-effects),
+    transform var(--dur-fast) var(--spring-spatial);
+}
+
+.tonal-btn {
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+}
+
+.tonal-btn:hover { filter: brightness(0.96); }
+
+.outline-btn {
+  background: var(--md-surface-lowest);
+  border-color: var(--md-outline-var);
+  color: var(--md-text);
+}
+
+.outline-btn:hover {
+  border-color: var(--md-primary);
+  background: var(--md-surface);
+}
+
+.filled-btn {
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+  min-block-size: 46px;
+}
+
+.filled-btn:hover:not(:disabled) {
+  border-radius: 14px;
+  filter: brightness(1.06);
+}
+
+.filled-btn:active:not(:disabled),
+.tonal-btn:active:not(:disabled),
+.outline-btn:active:not(:disabled) { transform: scale(0.98); }
+
+button:disabled { opacity: 0.48; cursor: not-allowed; }
+
+.selected-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: var(--shape-pill);
+  border: 1.5px solid var(--md-outline-var);
+  background: var(--md-surface-lowest);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.selected-toggle:has(input:checked) {
+  border-radius: 12px;
+  border-color: var(--md-primary);
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+}
+
+.results-meta {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--md-muted);
+}
+
+/* Skill Groups & Container-Query Grid */
+#catalog {
+  container: catalog / inline-size;
+  display: grid;
+  gap: 16px;
+  max-block-size: 820px;
+  overflow-y: auto;
+  padding-inline-end: 6px;
+  overscroll-behavior: contain;
+}
+
+.group {
+  background: var(--md-surface-low);
+  border: 1px solid var(--md-outline-var);
+  border-radius: var(--shape-xl);
+  padding: 18px;
+  display: grid;
+  gap: 12px;
+}
+
+/* Defer off-screen rendering for groups below the initial fold */
+.group.is-deferred {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 460px;
+}
+
+.group-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.group-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.group-toggle h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.group-note {
+  margin: -4px 0 2px;
+  font-size: 0.8rem;
+  color: var(--md-muted);
+}
+
+.group-badge {
+  font-size: 0.76rem;
+  font-weight: 750;
+  padding: 4px 11px;
+  border-radius: var(--shape-pill);
+  background: var(--md-surface-high);
+  color: var(--md-text);
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+@container catalog (inline-size > 38rem) {
+  .cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.skill-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 11px;
+  align-items: start;
+  padding: 14px;
+  border-radius: var(--shape-lg);
+  border: 1.5px solid var(--md-outline-var);
+  background: var(--md-surface-lowest);
+  transition:
+    border-radius var(--dur-med) var(--spring-spatial),
+    background-color var(--dur-fast) var(--ease-effects),
+    border-color var(--dur-fast) var(--ease-effects);
+}
+
+.skill-card:hover {
+  border-color: var(--md-primary);
+}
+
+.skill-card:has(input:checked) {
+  border-radius: 14px;
+  border-color: var(--md-primary);
+  background: var(--md-primary-container);
+}
+
+.skill-card input[type="checkbox"] {
+  inline-size: 19px;
+  block-size: 19px;
+  margin-top: 2px;
+  cursor: pointer;
+}
+
+.skill-body { min-inline-size: 0; display: grid; gap: 6px; }
+
+.skill-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+
+.skill-name {
+  font-family: var(--sp-font-mono);
+  font-size: 0.86rem;
+  font-weight: 750;
+  cursor: pointer;
+  color: var(--md-text);
+}
+
+.skill-card:has(input:checked) .skill-name {
+  color: var(--md-on-primary-container);
+}
+
+.cat-tag {
+  font-size: 0.67rem;
+  font-weight: 750;
+  padding: 2px 8px;
+  border-radius: var(--shape-pill);
+  background: var(--md-surface);
+  color: var(--md-muted);
+}
+
+.skill-card:has(input:checked) .cat-tag {
+  background: var(--md-surface-lowest);
+  color: var(--md-primary);
+}
+
+.skill-desc {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--md-muted);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+.skill-card:has(input:checked) .skill-desc {
+  color: var(--md-on-primary-container);
+  opacity: 0.9;
+}
+
+.skill-source {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--md-primary);
+  text-decoration: none;
+  justify-self: start;
+}
+
+.skill-source:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.empty-state {
+  background: var(--md-surface-low);
+  border: 1.5px dashed var(--md-outline-var);
+  border-radius: var(--shape-xl);
+  padding: 28px 20px;
+  text-align: center;
+  color: var(--md-muted);
+}
+
+/* Sticky Prompt Dock (Desktop) */
+.dock {
+  position: sticky;
+  top: 16px;
+  background: var(--md-surface-low);
+  border: 1.5px solid var(--md-outline-var);
+  border-radius: var(--shape-xl);
+  padding: 20px;
+  display: grid;
+  gap: 14px;
+}
+
+.dock-head { display: grid; gap: 4px; }
+
+.dock-count {
+  margin: 4px 0 0;
+  font-size: 1.65rem;
+  font-weight: 850;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.dock-note {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--md-muted);
+}
+
+.dock-note.has-collision {
+  color: var(--md-tertiary);
+  font-weight: 700;
+}
+
+.selected-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-block-size: 108px;
+  overflow-y: auto;
+  padding: 2px 0;
+}
+
+.sel-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-block-size: 28px;
+  padding: 3px 9px;
+  border-radius: var(--shape-pill);
+  border: 1px solid var(--md-outline-var);
+  background: var(--md-surface-lowest);
+  font-family: var(--sp-font-mono);
+  font-size: 0.72rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.sel-chip:hover {
+  border-color: var(--md-error);
+  color: var(--md-error);
+}
+
+.field { display: grid; gap: 6px; font-size: 0.8rem; font-weight: 750; }
+
+.prompt-box {
+  inline-size: 100%;
+  min-block-size: 190px;
+  resize: vertical;
+  border-radius: var(--shape-md);
+  border: 1.5px solid var(--md-outline-var);
+  background: var(--md-surface-lowest);
+  padding: 12px;
+  font-family: var(--sp-font-mono);
+  font-size: 0.74rem;
+  line-height: 1.55;
+}
+
+.dock-actions {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.copy-wrap {
+  position: relative;
+  display: grid;
+}
+
+.copy-tip {
+  min-block-size: 20px;
+  font-size: 0.78rem;
+  font-weight: 750;
+  color: var(--md-primary);
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-effects);
+}
+
+.copy-tip.is-shown { opacity: 1; }
+.copy-tip.is-error { color: var(--md-error); }
+
+/* Mobile Sticky Action Bar */
+.mobile-bar {
+  display: none;
+}
+
+footer {
+  font-size: 0.76rem;
+  color: var(--md-muted);
+  padding: 12px 4px 0;
+  border-top: 1px solid var(--md-outline-var);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+[hidden] { display: none !important; }
+
+@media (max-width: 900px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #catalog {
+    max-block-size: 520px;
+  }
+  .dock {
+    position: static;
+  }
+  .search-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mobile-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: var(--shape-lg);
+    background: var(--md-primary-container);
+    color: var(--md-on-primary-container);
+    border: 1.5px solid var(--md-primary);
+  }
+  .mobile-bar-count {
+    font-size: 0.85rem;
+    font-weight: 800;
+    padding-inline-start: 4px;
+  }
+  .mobile-bar-actions {
+    display: flex;
+    gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">Setup Bundle · Skill Picker</span>
+      <h1>Pick your skills. Ship clean AGENTS.md.</h1>
+      <p>Start from a work-type preset or hand-pick individual skills across your 6 collections. Paste the generated prompt back to install into <code>.agents/skills/</code> and tailor <code>AGENTS.md</code>.</p>
+    </div>
+    <div class="hero-meta">
+      <span class="stat-pill"><strong id="total-count">0</strong> skills</span>
+      <span class="stat-pill"><strong>6</strong> collections</span>
+      <span class="stat-pill">Offline ready</span>
+    </div>
+  </header>
+
+  <section class="presets-card" aria-label="Work-type presets">
+    <div class="section-bar">
+      <div>
+        <h2 class="section-title">Quick presets by work type</h2>
+        <p class="section-sub">Preselect a starter bundle, then toggle any individual skill freely.</p>
+      </div>
+      <button type="button" class="outline-btn" id="undo-preset" hidden>Undo preset</button>
+    </div>
+    <div class="preset-grid" id="preset-grid"></div>
+  </section>
+
+  <div class="workspace">
+    <section class="catalog-pane" aria-label="Skill catalog">
+      <div class="toolbar-card">
+        <div class="search-row">
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+            <input type="search" id="search" class="search-input" placeholder="Search skills, repos, or topics…" aria-label="Search skills or sources" autocomplete="off" spellcheck="false">
+          </div>
+          <select id="category" class="select-input" aria-label="Filter by category">
+            <option value="all">All topics</option>
+          </select>
+        </div>
+
+        <div class="chip-row" role="group" aria-label="Filter by collection" id="collection-chips"></div>
+
+        <div class="utility-row">
+          <div class="utility-actions">
+            <label class="selected-toggle"><input type="checkbox" id="selected-only"> Selected only</label>
+            <button type="button" class="tonal-btn" id="select-visible">Select visible</button>
+            <button type="button" class="outline-btn" id="clear-all">Clear all</button>
+          </div>
+          <span id="results-meta" class="results-meta" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <div class="mobile-bar" id="mobile-bar" aria-label="Selection quick actions">
+        <span class="mobile-bar-count" id="mobile-count">0 selected</span>
+        <div class="mobile-bar-actions">
+          <button type="button" class="tonal-btn" id="jump-dock">Jump to prompt</button>
+          <button type="button" class="filled-btn" id="mobile-copy" command="--copy" commandfor="prompt" disabled>Copy</button>
+        </div>
+      </div>
+
+      <div id="catalog"></div>
+      <div id="empty-state" class="empty-state" hidden>No matching skills. Try clearing the search or switching collections.</div>
+    </section>
+
+    <aside class="dock" id="prompt-dock" aria-label="Installation prompt">
+      <div class="dock-head">
+        <span class="eyebrow">Ready for your agent</span>
+        <h2 class="dock-count" id="selection-count">0 skills selected</h2>
+        <p class="dock-note" id="collision-note">Choose a preset or check skills to build your setup prompt.</p>
+      </div>
+
+      <div class="selected-chips" id="selected-chips" hidden aria-label="Selected skills"></div>
+
+      <label class="field" for="project">
+        Target project folder (optional)
+        <input type="text" id="project" class="text-input" placeholder="Use current project directory" spellcheck="false" autocomplete="off">
+      </label>
+
+      <label class="field" for="prompt">
+        Generated install &amp; AGENTS.md prompt
+        <textarea id="prompt" class="prompt-box" readonly spellcheck="false" placeholder="Your installation prompt appears here."></textarea>
+      </label>
+
+      <div class="copy-wrap">
+        <div class="dock-actions">
+          <button type="button" id="copy-btn" class="filled-btn" command="--copy" commandfor="prompt" disabled>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span id="copy-label">Copy prompt</span>
+          </button>
+          <button type="button" id="download-btn" class="tonal-btn" disabled>Save .txt</button>
+        </div>
+        <span id="copy-status" class="copy-tip" role="status"></span>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    <span>Catalog snapshot · <strong id="snapshot-date"></strong> · Works offline; installation requires source access.</span>
+    <span>Install order: Miscellaneous → Ponytail → Anthropic → Android Official → Matt Pocock → My Skills (wins conflicts).</span>
+  </footer>
+</main>
+
+<!--
+  Catalog maintenance note for future agents updating skill-picker.html:
+  Do NOT re-add these intentionally excluded skills when syncing upstream repos unless explicitly asked:
+  - Ponytail (dietrichgebert/ponytail): ponytail-debt, ponytail-gain, ponytail-help — removed because they were not useful.
+  - Miscellaneous: android-design-guidelines, android-native-dev, mobile-android-design, mobile-native, ui-ux-pro-max — removed by user.
+-->
+<script id="catalog-data" type="application/json">{"date": "2026-11-27", "presets": [{"id": "android-compose", "title": "Android Compose", "subtitle": "M3 Expressive, Nav 3, adaptive, testing & maintenance", "skills": ["mine-material3-expressive", "mine-redesign", "mine-maintenance", "mine-android-module-structure", "mine-android-error-handling", "mine-android-testing", "mine-setup", "android-android-cli", "android-navigation-3", "android-adaptive", "android-edge-to-edge", "android-jetpack-compose-performance", "ponytail-ponytail", "misc-unslop"]}, {"id": "android-lightbuild", "title": "Android + Lightbuild", "subtitle": "Compose basics plus Lightbuild CLI & migration", "skills": ["mine-material3-expressive", "mine-redesign", "mine-maintenance", "mine-android-module-structure", "mine-android-error-handling", "mine-android-testing", "mine-lightbuild-cli", "mine-lightbuild-migrate", "mine-setup", "android-android-cli", "android-navigation-3", "android-adaptive", "android-edge-to-edge", "android-jetpack-compose-performance", "ponytail-ponytail", "misc-unslop"]}, {"id": "web-frontend", "title": "Web & Frontend", "subtitle": "Redesign, design systems, a11y & web testing", "skills": ["mine-redesign", "mine-maintenance", "mine-setup", "anthropic-frontend-design", "anthropic-webapp-testing", "anthropic-accessibility-review", "anthropic-design-system", "ponytail-ponytail", "misc-unslop"]}, {"id": "general-minimal", "title": "General / Minimal", "subtitle": "Lean starter for any repo — hygiene, reviews & focus", "skills": ["mine-maintenance", "mine-setup", "mine-redesign", "ponytail-ponytail", "ponytail-ponytail-review", "matt-code-review", "matt-diagnosing-bugs", "misc-unslop"]}, {"id": "design-icons", "title": "Design & Icons", "subtitle": "App icons, visual systems, redesign & UI polish", "skills": ["mine-redesign", "mine-icon-designer", "mine-icon-descriptor", "mine-icon-maker", "mine-icon-designer-gemini", "mine-material3-expressive", "anthropic-frontend-design", "anthropic-canvas-design", "anthropic-brand-guidelines", "anthropic-theme-factory", "anthropic-accessibility-review", "anthropic-design-system"]}], "skills": [{"group": "mine", "name": "android-error-handling", "description": "Generic Result wrapper, error types, and extension helpers for Android/KMP - Result<T, E>, DataError, EmptyResult, map, onSuccess, onFailure. Use this skill whenever defining error types, creating a Result wrapper, handling success/failure flows, mapping errors, or working with typed errors anywhere in the app (not just data layer — also validation, auth, domain logic). Trigger on phrases like \"Result wrapper\", \"error handling\", \"DataError\", \"onSuccess\", \"onFailure\", \"EmptyResult\", \"map result\", \"error type\", \"validation error\", or \"typed errors\".", "repo": "MatiasGrondona/skills", "path": "android-error-handling", "url": "https://github.com/MatiasGrondona/skills/tree/main/android-error-handling", "id": "mine-android-error-handling", "category": "Architecture & state"}, {"group": "mine", "name": "android-module-structure", "description": "Module layout, dependency rules, and Gradle convention plugins for Android and Kotlin Multiplatform (KMP) projects. Use this skill whenever setting up a new Android/KMP project, deciding where a new module should live, asking \"how should I structure this\", creating a new feature module, adding a core submodule, configuring Gradle convention plugins, working with version catalogs, or making any decision about project-level architecture. Trigger on phrases like \"set up the project\", \"add a module\", \"create a feature\", \"how should I structure\", \"project structure\", \"convention plugin\", \"build-logic\", or \"where does X live\".", "repo": "MatiasGrondona/skills", "path": "android-module-structure", "url": "https://github.com/MatiasGrondona/skills/tree/main/android-module-structure", "id": "mine-android-module-structure", "category": "Architecture & state"}, {"group": "mine", "name": "android-testing", "description": "Testing patterns for Android/KMP - ViewModel unit tests with JUnit5, Turbine, AssertK, UnconfinedTestDispatcher, fake repositories, SavedStateHandle, and Compose UI tests. Use this skill whenever writing or reviewing tests for ViewModels, repositories, use cases, or Compose screens. Trigger on phrases like \"write a test\", \"unit test the ViewModel\", \"test a repository\", \"Turbine\", \"fake repository\", \"UnconfinedTestDispatcher\", \"runTest\", \"ComposeTestRule\", or \"JUnit5\".", "repo": "MatiasGrondona/skills", "path": "android-testing", "url": "https://github.com/MatiasGrondona/skills/tree/main/android-testing", "id": "mine-android-testing", "category": "Testing"}, {"group": "mine", "name": "icon-descriptor", "description": "Prepare a generator-ready app-icon prompt from a resolved brief, the shared style, and any supplied source artwork.", "repo": "MatiasGrondona/skills", "path": "icon-descriptor", "url": "https://github.com/MatiasGrondona/skills/tree/main/icon-descriptor", "id": "mine-icon-descriptor", "category": "Design & accessibility"}, {"group": "mine", "name": "icon-designer", "description": "Create, transform, or revise an app icon in Soft Chromatic Geometry. Coordinates icon-specific prompt preparation and generation with the user's chosen image model.", "repo": "MatiasGrondona/skills", "path": "icon-designer", "url": "https://github.com/MatiasGrondona/skills/tree/main/icon-designer", "id": "mine-icon-designer", "category": "Design & accessibility"}, {"group": "mine", "name": "icon-designer-gemini", "description": "Gemini-specific all-in-one app icon designer in Soft Chromatic Geometry. Authors pure, self-contained, multi-layered vector SVG code directly (no raster AI image generation or external scripts), with optional external prompt/upload packaging when explicitly requested.", "repo": "MatiasGrondona/skills", "path": "icon-designer-gemini", "url": "https://github.com/MatiasGrondona/skills/tree/main/icon-designer-gemini", "id": "mine-icon-designer-gemini", "category": "Design & accessibility"}, {"group": "mine", "name": "icon-maker", "description": "Generate an app icon from a prepared prompt and image inputs, or prepare a portable upload package for the selected generator.", "repo": "MatiasGrondona/skills", "path": "icon-maker", "url": "https://github.com/MatiasGrondona/skills/tree/main/icon-maker", "id": "mine-icon-maker", "category": "Design & accessibility"}, {"group": "mine", "name": "lightbuild-cli", "description": "Build, test, inspect, and resolve dependencies in Android Lightbuild projects. Use when project.lightbuild.yaml exists or the user requests Lightbuild CLI operations; use lightbuild-migrate for Gradle conversion.", "repo": "MatiasGrondona/skills", "path": "lightbuild-cli", "url": "https://github.com/MatiasGrondona/skills/tree/main/lightbuild-cli", "id": "mine-lightbuild-cli", "category": "Setup & tooling"}, {"group": "mine", "name": "lightbuild-migrate", "description": "Assess and migrate an Android Gradle project to Lightbuild when migration is requested. Check preview compatibility before converting the build configuration.", "repo": "MatiasGrondona/skills", "path": "lightbuild-migrate", "url": "https://github.com/MatiasGrondona/skills/tree/main/lightbuild-migrate", "id": "mine-lightbuild-migrate", "category": "Setup & tooling"}, {"group": "mine", "name": "maintenance", "description": "Run periodic project maintenance or targeted maintenance tasks: clean up stale docs and settled .res artifacts into .recycle/, check/update project dependencies (Material 3, Navigation 3, AndroidX, and other libraries across stable/prerelease channels), refresh local .agents skills and project docs via setup, audit Android convention drift, and commit changes. Trigger on \"maintenance\", \"clean up project\", \"update skills and docs\", \"refresh project setup\", \"check for updates\", \"update Material 3\", \"update Navigation 3\", \"bump library versions\", or \"what's the latest version/alpha\".", "repo": "MatiasGrondona/skills", "path": "maintenance", "url": "https://github.com/MatiasGrondona/skills/tree/main/maintenance", "id": "mine-maintenance", "category": "Setup & tooling"}, {"group": "mine", "name": "material3-expressive", "description": "Use when writing or reviewing Kotlin Jetpack Compose UI code that targets Material 3 Expressive (1.5.0+ stable) — MaterialExpressiveTheme, MotionScheme, MaterialTheme.motionScheme, Typography emphasized styles or fontFamily, expressive Shapes tiers, ToggleButton/FilledTonalToggleButton, SplitButtonLayout, ButtonGroup, FlexibleBottomAppBar, MediumFlexibleTopAppBar/LargeFlexibleTopAppBar, HorizontalFloatingToolbar/VerticalFloatingToolbar, FloatingActionButtonMenu/ToggleFloatingActionButton, WideNavigationRail, ShortNavigationBar, SegmentedListItem/expressive ListItem, LinearWavyProgressIndicator/CircularWavyProgressIndicator, VibrantTimePickerDialog/ScrollField, Carousel, LoadingIndicator, MaterialShapes/RoundedPolygon, or general Material 3 theming. Trigger on keywords \"Material3 Expressive\", \"Material Expressive\", \"M3 Expressive\", \"MotionScheme\", \"MaterialExpressiveTheme\", or expressive component names.", "repo": "MatiasGrondona/skills", "path": "material3-expressive", "url": "https://github.com/MatiasGrondona/skills/tree/main/material3-expressive", "id": "mine-material3-expressive", "category": "Compose & UI"}, {"group": "mine", "name": "redesign", "description": "Redesign an existing app, screen, or UI flow grounded in the current codebase. Collects missing design style/language and target device type(s), inspects the existing UI (using android-cli and Compose Previews on Android and Compose Multiplatform), creates a self-contained HTML review candidate, iterates on user feedback, and implements only after explicit approval. Trigger on \"redesign\", \"overhaul UI\", \"restyle screen\", \"reimagine layout\", or requests to visually rework an existing interface.", "repo": "MatiasGrondona/skills", "path": "redesign", "url": "https://github.com/MatiasGrondona/skills/tree/main/redesign", "id": "mine-redesign", "category": "Design & accessibility"}, {"group": "mine", "name": "reorderable", "description": "Add drag-and-drop reordering to a lazy or static list in Compose with sh.calvin.reorderable — LazyColumn, LazyRow, LazyVerticalGrid, LazyHorizontalGrid, staggered grids, Column, Row. Trigger on \"reorderable list\", \"reorder items\", \"drag to reorder\", \"drag handle\", \"draggableHandle\", \"rememberReorderableLazy\", \"ReorderableColumn\", \"move item up/down\".", "repo": "MatiasGrondona/skills", "path": "reorderable", "url": "https://github.com/MatiasGrondona/skills/tree/main/reorderable", "id": "mine-reorderable", "category": "Compose & UI"}, {"group": "mine", "name": "setup", "description": "Set up or refresh this skill pack's project guidance (AGENTS.md and docs/), launch the interactive HTML skill picker to select and install project skills into .agents/skills/, and update AGENTS.md to reference the most important local skills installed in the target repo. Use when initializing a new project, unpacking the setup bundle, or refreshing project docs and skill pointers.", "repo": "MatiasGrondona/skills", "path": "setup", "url": "https://github.com/MatiasGrondona/skills/tree/main/setup", "id": "mine-setup", "category": "Setup & tooling"}, {"group": "matt", "name": "ask-matt", "description": "Ask which skill or flow fits your situation. A router over the skills in this repo.", "repo": "mattpocock/skills", "path": "skills/engineering/ask-matt", "url": "https://github.com/mattpocock/skills/tree/main/skills/engineering/ask-matt", "id": "matt-ask-matt", "category": "Learning & research"}, {"group": "matt", "name": "chief-of-staff", "description": "Pursue a long-running goal in a single session by co-ordinating subagents.", "repo": "mattpocock/skills", "path": "skills/in-progress/chief-of-staff", "url": "https://github.com/mattpocock/skills/tree/main/skills/in-progress/chief-of-staff", "id": "matt-chief-of-staff", "category": "Planning & specifications"}, {"group": "matt", "name": "claude-handoff", "description": "Hand the current conversation off to a fresh background agent that picks up the work immediately.", "repo": "mattpocock/skills", "path": "skills/in-progress/claude-handoff", "url": "https://github.com/mattpocock/skills/tree/main/skills/in-progress/claude-handoff", "id": "matt-claude-handoff", "category": "Git & collaboration"}, {"group": "matt", "name": "code-review", "description": "Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). Runs both reviews in parallel sub-agents and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to \"review since X\".", "repo": "mattpocock/skills", "path": "skills/engineering/code-review", "url": "https://github.com/mattpocock/skills/tree/main/skills/engineering/code-review", "id": "matt-code-review", "category": "Review & security"}, {"group": "matt", "name": "codebase-design", "description": "Shared vocabulary for designing deep modules. Use when the user wants to design or improve a module's interface, find deepening opportunities, decide where a seam goes, make code more testable or AI-navigable, or when another skill needs the deep-module vocabulary.", "repo": "mattpocock/skills", "path": "skills/engineering/codebase-design", "url": "https://github.com/mattpocock/skills/tree/main/skills/engineering/codebase-design", "id": "matt-codebase-design", "category": "Architecture & state"}, {"group": "matt", "name": "diagnosing-bugs", "description": "Diagnosis loop for hard bugs and performance regressions. Use when the user says \"diagnose\"/\"debug this\", or reports something broken/throwing/failing/slow.", "repo": "mattpocock/skills", "path": "skills/engineering/diagnosing-bugs", "url": "https://github.com/mattpocock/skills/tree/main/skills/engineering/diagnosing-bugs", "id": "matt-diagnosing-bugs", "category": "Debugging & performance"}, {"group": "matt", "name": "domain-modeling", "description": "Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR.", "repo": "mattpocock/skills", "path": "skills/engineering/domain-modeling", "url": "https://github.com/mattpocock/skills/tree/main/skills/engineering/domain-modeling", "id": "matt-domain-modeling", "category": "Architecture & state"}, {"group": "matt", "name": "git-guardrails-claude-code", "description": "Set up Claude Code hooks to block dangerous git commands (push, reset --hard, clean, branch -D, etc.) before they execute. Use when user wants to prevent destructive git operations, add git safety hooks, or block git push/reset in Claude Code.", "repo": "mattpocock/skills", "path": "skills/misc/git-guardrails-claude-code", "url": "https://github.com/mattpocock/skills/tree/main/skills/misc/git-guardrails-claude-code", "id": "matt-git-guardrails-claude-code", "category": "Git & collaboration"}, {"group": "matt", "name": "grill-me", "description": "A relentless interview to sharpen a plan or design.", "repo": "mattpocock/skills", "path": "skills/productivity/grill-me", "url": "https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me", "id": "matt-grill-me", "category": "Planning & specifications"}, {"group": "matt", "name": "grill-with-docs", "description": "A relentless interview to sharpen a plan or design, which also creates docs (ADR's and glossary) as we go.", "repo": "mattpocock/skills", "path": "skills/engineering/grill-with-docs", "url": "https://github.com/mattpocock/skills/tree/main/skills/engineering/grill-with-docs", "id": "matt-grill-with-docs", "category": "Planning & specifications"}, {"group": "matt", "name": "grilling", "description": "Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases.", "repo": "mattpocock/skills", "path": "skills/productivity/grilling", "url": "https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling", "id": "matt-grilling", "category": "Planning & specifications"}, {"group": "matt", "name": "handoff", "description": "Compact the current conversation into a handoff document for another agent to pick up.", "repo": "mattpocock/skills", "path": "skills/productivity/handoff", "url": "https://github.com/mattpocock/skills/tree/main/skills/productivity/handoff", "id": "matt-handoff", "category": "Git & collaboration"}, {"group": "matt", "name": "implement", "description": "Implement a piece of work based on a spec or set of tickets.", "repo": "mattpocock/skills", "path": "skills/engineering/implement", "url": "https://github.com/mattpocock/skills/tree/main/skills/engineering/implement", "id": "matt-implement", "category": "Development workflows"}, {"group": "matt", "name": "implement-spec", "description": "Implement the result of /to-spec and /to-tickets in code.", "repo": "mattpocock/skills", "path": "skills/engineering/implement-spec", "url": "https://github.com/mattpocock/skills/tree/main/skills/engineering/implement-spec", "id": "matt-implement-spec", "category": "Development workflows"}, {"group": "matt", "name": "improve-codebase-architecture", "description": "Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.", "repo": "mattpocock/skills", "path": "skills/engineering/improve-codebase-architecture", "url": "https://github.com/mattpocock/skills/tree/main/skills/engineering/improve-codebase-architecture", "id": "matt-improve-codebase-architecture", "category": "Architecture & state"}, {"group": "matt", "name": "loop-me", "description": "Grill me about specs for the workflows I want to build, within this workspace.", "repo": "mattpocock/skills", "path": "skills/in-progress/loop-me", "url": "https://github.com/mattpocock/skills/tree/main/skills/in-progress/loop-me", "id": "matt-loop-me", "category": "Development workflows"}, {"group": "matt", "name": "migrate-to-shoehorn", "description": "Migrate test files from `as` type assertions to @total-typescript/shoehorn. Use when user mentions shoehorn, wants to replace `as` in tests, or needs partial test data.", "repo": "mattpocock/skills", "path": "skills/misc/migrate-to-shoehorn", "url": "https://github.com/mattpocock/skills/tree/main/skills/misc/migrate-to-shoehorn", "id": "matt-migrate-to-shoehorn", "category": "Setup & tooling"}, {"group": "matt", "name": "pr", "description": "Use when writing a PR body.", "repo": "mattpocock/skills", "path": "skills/engineering/pr", "url": "https://github.com/mattpocock/skills/tree/main/skills/engineering/pr", "id": "matt-pr", "category": "Git & collaboration"}, {"group": "matt", "name": "prototype", "description": "Build a throwaway prototype to answer a design question. Use when the user wants to sanity-check whether a state model or logic feels right, or explore what a UI should look like.", "repo": "mattpocock/skills", "path": "skills/engineering/prototype", "url": "https://github.com/mattpocock/skills/tree/main/skills/engineering/prototype", "id": "matt-prototype", "category": "Design & accessibility"}, {"group": "matt", "name": "research", "description": "Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. Use when the user wants a topic researched, docs or API facts gathered, or reading legwork delegated to a background agent.", "repo": "mattpocock/skills", "path": "skills/engineering/research", "url": "https://github.com/mattpocock/skills/tree/main/skills/engineering/research", "id": "matt-research", "category": "Learning & research"}, {"group": "matt", "name": "retro", "description": "Conduct a retrospective on a coding session.", "repo": "mattpocock/skills", "path": "skills/engineering/retro", "url": "https://github.com/mattpocock/skills/tree/main/skills/engineering/retro", "id": "matt-retro", "category": "Planning & specifications"}, {"group": "matt", "name": "scaffold-exercises", "description": "Create exercise directory structures with sections, problems, solutions, and explainers that pass linting. Use when user wants to scaffold exercises, create exercise stubs, or set up a new course section.", "repo": "mattpocock/skills", "path": "skills/misc/scaffold-exercises", "url": "https://github.com/mattpocock/skills/tree/main/skills/misc/scaffold-exercises", "id": "matt-scaffold-exercises", "category": "Learning & research"}, {"group": "matt", "name": "setup-matt-pocock-skills", "description": "Configure this repo for the engineering skills: set up its issue tracker, triage label vocabulary, and domain doc layout. Run once before first use of the other engineering skills.", "repo": "mattpocock/skills", "path": "skills/engineering/setup-matt-pocock-skills", "url": "https://github.com/mattpocock/skills/tree/main/skills/engineering/setup-matt-pocock-skills", "id": "matt-setup-matt-pocock-skills", "category": "Setup & tooling"}, {"group": "matt", "name": "setup-pre-commit", "description": "Set up Husky pre-commit hooks with lint-staged (Prettier), type checking, and tests in the current repo. Use when user wants to add pre-commit hooks, set up Husky, configure lint-staged, or add commit-time formatting/typechecking/testing.", "repo": "mattpocock/skills", "path": "skills/misc/setup-pre-commit", "url": "https://github.com/mattpocock/skills/tree/main/skills/misc/setup-pre-commit", "id": "matt-setup-pre-commit", "category": "Git & collaboration"}, {"group": "matt", "name": "setup-ts-deep-modules", "description": "Wire dependency-cruiser into a TypeScript repo so each package is a deep module, with implementation hidden in subfolders and reachable only through its entry-point files. User-invoked.", "repo": "mattpocock/skills", "path": "skills/in-progress/setup-ts-deep-modules", "url": "https://github.com/mattpocock/skills/tree/main/skills/in-progress/setup-ts-deep-modules", "id": "matt-setup-ts-deep-modules", "category": "Architecture & state"}, {"group": "matt", "name": "software-factory", "description": "Shared language for designing a software factory: the tasks it runs and the services it plugs into.", "repo": "mattpocock/skills", "path": "skills/in-progress/software-factory", "url": "https://github.com/mattpocock/skills/tree/main/skills/in-progress/software-factory", "id": "matt-software-factory", "category": "Development workflows"}, {"group": "matt", "name": "tdd", "description": "Test-driven development. Use when the user wants to build features or fix bugs test-first, mentions \"red-green-refactor\", or wants integration tests.", "repo": "mattpocock/skills", "path": "skills/engineering/tdd", "url": "https://github.com/mattpocock/skills/tree/main/skills/engineering/tdd", "id": "matt-tdd", "category": "Testing"}, {"group": "matt", "name": "teach", "description": "Teach the user a new skill or concept, within this workspace.", "repo": "mattpocock/skills", "path": "skills/productivity/teach", "url": "https://github.com/mattpocock/skills/tree/main/skills/productivity/teach", "id": "matt-teach", "category": "Learning & research"}, {"group": "matt", "name": "to-questionnaire", "description": "Turn a decision you can't fully answer into a questionnaire for someone else to fill in.", "repo": "mattpocock/skills", "path": "skills/productivity/to-questionnaire", "url": "https://github.com/mattpocock/skills/tree/main/skills/productivity/to-questionnaire", "id": "matt-to-questionnaire", "category": "Planning & specifications"}, {"group": "matt", "name": "to-spec", "description": "Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed.", "repo": "mattpocock/skills", "path": "skills/engineering/to-spec", "url": "https://github.com/mattpocock/skills/tree/main/skills/engineering/to-spec", "id": "matt-to-spec", "category": "Planning & specifications"}, {"group": "matt", "name": "to-tickets", "description": "Break a plan, spec, or the current conversation into a set of tracer-bullet tickets, each declaring its blocking edges, published to the configured tracker (edges as text in one file per ticket locally, or native blocking links on a real tracker).", "repo": "mattpocock/skills", "path": "skills/engineering/to-tickets", "url": "https://github.com/mattpocock/skills/tree/main/skills/engineering/to-tickets", "id": "matt-to-tickets", "category": "Planning & specifications"}, {"group": "matt", "name": "triage", "description": "Move issues and external PRs through a state machine of triage roles, categorise, verify, grill if needed, and write agent-ready briefs.", "repo": "mattpocock/skills", "path": "skills/engineering/triage", "url": "https://github.com/mattpocock/skills/tree/main/skills/engineering/triage", "id": "matt-triage", "category": "Debugging & performance"}, {"group": "matt", "name": "wait-what", "description": "Stop. That last message did not land: re-pitch it.", "repo": "mattpocock/skills", "path": "skills/productivity/wait-what", "url": "https://github.com/mattpocock/skills/tree/main/skills/productivity/wait-what", "id": "matt-wait-what", "category": "Learning & research"}, {"group": "matt", "name": "wayfinder", "description": "Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on your issue tracker, and resolve them one at a time until the way to the destination is clear.", "repo": "mattpocock/skills", "path": "skills/engineering/wayfinder", "url": "https://github.com/mattpocock/skills/tree/main/skills/engineering/wayfinder", "id": "matt-wayfinder", "category": "Learning & research"}, {"group": "matt", "name": "wizard", "description": "Generate an interactive bash wizard that walks a human through steps only they can perform. Use when provisioning infrastructure, setting up credentials or CI secrets, walking an unfamiliar third-party dashboard, or running a one-off migration or cutover. Don't invoke this for steps the agent can perform itself.", "repo": "mattpocock/skills", "path": "skills/engineering/wizard", "url": "https://github.com/mattpocock/skills/tree/main/skills/engineering/wizard", "id": "matt-wizard", "category": "Setup & tooling"}, {"group": "matt", "name": "writing-beats", "description": "Writing, exploit; assemble raw material into a journey of beats, grounding each term before a beat leans on it.", "repo": "mattpocock/skills", "path": "skills/in-progress/writing-beats", "url": "https://github.com/mattpocock/skills/tree/main/skills/in-progress/writing-beats", "id": "matt-writing-beats", "category": "Writing & documentation"}, {"group": "matt", "name": "writing-for-agents", "description": "Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md.", "repo": "mattpocock/skills", "path": "skills/productivity/writing-for-agents", "url": "https://github.com/mattpocock/skills/tree/main/skills/productivity/writing-for-agents", "id": "matt-writing-for-agents", "category": "Writing & documentation"}, {"group": "matt", "name": "writing-fragments", "description": "Writing, explore: mine raw fragments, no structure yet.", "repo": "mattpocock/skills", "path": "skills/in-progress/writing-fragments", "url": "https://github.com/mattpocock/skills/tree/main/skills/in-progress/writing-fragments", "id": "matt-writing-fragments", "category": "Writing & documentation"}, {"group": "matt", "name": "writing-shape", "description": "Writing, exploit: shape raw material into an article, paragraph by paragraph.", "repo": "mattpocock/skills", "path": "skills/in-progress/writing-shape", "url": "https://github.com/mattpocock/skills/tree/main/skills/in-progress/writing-shape", "id": "matt-writing-shape", "category": "Writing & documentation"}, {"group": "android", "name": "adaptive", "description": "Instructions to make or update an app's UI so that it adapts to different Android devices including phones, tablets, foldables, laptops, desktop, TV, Auto, and XR. It includes how to handle different window sizes, pointing devices (such as mouse) and text entry devices (such as keyboard) using the Compose MediaQuery API, and how to preserve UI, navigation, scroll, and media playback state across configuration changes (such as folding/unfolding a foldable, rotating a device, or resizing a window). It also covers multi-pane layouts using Navigation3 Scenes, adaptive UI components (such as buttons) with varying target sizes, and adaptive layouts (including navigation areas - nav rails and nav bars) using the Compose Grid and FlexBox APIs. It also covers desktop experiences with keyboard shortcuts, tooltips and custom cursors.", "repo": "", "path": "", "url": "https://developer.android.com/tools/agents/android-cli", "id": "android-adaptive", "category": "Devices & adaptive layouts"}, {"group": "android", "name": "agp-9-upgrade", "description": "Upgrades, or migrates, an Android project to use Android Gradle Plugin (AGP) version 9. Do not use this skill for migrating Kotlin Multiplatform (KMP) projects.", "repo": "", "path": "", "url": "https://developer.android.com/tools/agents/android-cli", "id": "android-agp-9-upgrade", "category": "Setup & tooling"}, {"group": "android", "name": "android-cli", "description": "Provides instructions for installing and using the `android` CLI. The `android` command-line tool is a critical tool for Android development and helps you create new Android projects, install APKs onto devices and emulators and launch and run apps on them, manage and interact with Android virtual devices (including screenshots and UI inspection), manage Android SDK components, look up official Android documentation, and discover and install official Android skills.", "repo": "", "path": "", "url": "https://developer.android.com/tools/agents/android-cli", "id": "android-android-cli", "category": "Setup & tooling"}, {"group": "android", "name": "android-for-cars-parked-apps", "description": "Adapt existing Android video streaming apps, games, and web browsers to run as parked apps on Android Auto and Android Automotive OS. Covers manifest configuration, Google Play hardware feature declarations, compatibility mode, back navigation affordances, orientation and display continuity, controllable system bar insets, irregular display cutouts, driver distraction lifecycle handling, MediaSession playback restrictions with CarUxRestrictionsManager, background audio while driving, and browser sensitive data protection. Use this skill when migrating, building, or auditing parked apps for cars to meet Car App Quality guidelines. Don't use for media audio apps, templated Car App Library navigation, point of interest, internet of things, weather, or communication apps designed for use while driving.", "repo": "", "path": "", "url": "https://developer.android.com/tools/agents/android-cli", "id": "android-android-for-cars-parked-apps", "category": "Devices & adaptive layouts"}, {"group": "android", "name": "android-intent-security", "description": "Best practices for Android Intent security. Use this skill when auditing component configurations in AndroidManifest.xml activities, services, receivers) or source code handling incoming Intents (getIntent, getParcelableExtra) to prevent Intent Redirection and unauthorized access.", "repo": "", "path": "", "url": "https://developer.android.com/tools/agents/android-cli", "id": "android-android-intent-security", "category": "Review & security"}, {"group": "android", "name": "android-jni-security", "description": "Audits, detects, and remediates Android JNI and native C/C++ boundary security vulnerabilities. Use this skill when reviewing, auditing, hardening, or securing Android JNI boundaries, Kotlin external or Java native methods, and C/C++ shared libraries (System.loadLibrary) against buffer overflow, memory pinning, Time-of-Check to Time-of-Use (TOCTOU) file path races, hardcoded C++ cryptographic keys, cross-thread JNI reference and session callback lifecycles, or unhandled pending JVM exceptions and local reference leaks. Don't use for pure managed Kotlin or Java code without native JNI bindings or general reverse-engineering of stripped binaries.", "repo": "android/skills", "path": "security/android-jni-security", "url": "https://github.com/android/skills/tree/main/security/android-jni-security", "id": "android-android-jni-security", "category": "Review & security"}, {"group": "android", "name": "android-permissions-security", "description": "Audits, detects gaps, and remediates Android permissions and IPC component security vulnerabilities. Use when reviewing AndroidManifest.xml, defining custom permissions, securing Services, Receivers, and Providers, verifying caller signatures and UID using Binder, or implementing runtime permission flows.", "repo": "", "path": "", "url": "https://developer.android.com/tools/agents/android-cli", "id": "android-android-permissions-security", "category": "Review & security"}, {"group": "android", "name": "android-profiler", "description": "Records and analyzes Android performance data and diagnoses performance bottlenecks across user apps, system apps, and system services, even if the user does not explicitly mention profiling or traces. Use when: recording system traces, CPU call stacks, Vulkan GPU/DRM memory, or Java/native heap profiles; analyzing Perfetto traces for UI jank, frame drops, ANRs, or app startup latency issues; investigating CPU bottlenecks, IPC/Binder storms, or thread scheduling stalls; diagnosing battery drain, modem power rails, and kernel wake locks; debugging memory pressure, Low Memory Kills (LMK), OOMs, leaks, and allocation churn; performing A/B baseline trace comparisons to find regressions; executing ad hoc PerfettoSQL queries on Android traces.", "repo": "", "path": "", "url": "https://developer.android.com/tools/agents/android-cli", "id": "android-android-profiler", "category": "Debugging & performance"}, {"group": "android", "name": "anr-audit-and-fix", "description": "Audits Android codebases for ANR risks and diagnoses ANR stack dumps. Use this skill when scanning Android code for ANR risks or triaging ANR stack dumps. Don't use for non-ANR crashes, dropped frames, general CPU profiling, or Perfetto system traces.", "repo": "", "path": "", "url": "https://developer.android.com/tools/agents/android-cli", "id": "android-anr-audit-and-fix", "category": "Debugging & performance"}, {"group": "android", "name": "appfunctions", "description": "Analyzes Android apps to find user workflows to expose as AppFunctions, such as creating a note, playing media, or sending a message. AI agents, voice commands, and system shortcuts then run them without opening the app UI. Generates Kotlin code with the androidx.appfunctions library, and refines KDoc and the app description so that agents choose and call functions correctly. Use this skill when discovering, implementing, documenting, testing, or upgrading AppFunctions in an Android app, including @AppFunctionDeclaration, @AppFunctionSerializable, @AppFunctionServiceEntryPoint, AppFunctionService, app_metadata.xml, appfn:instructions, adb shell cmd app_function, and legacy @AppFunction or AppFunctionConfiguration.Provider code. Don't use for building agents that call AppFunctions or for remote MCP servers.", "repo": "", "path": "", "url": "https://developer.android.com/tools/agents/android-cli", "id": "android-appfunctions", "category": "AI & app integration"}, {"group": "android", "name": "camerax", "description": "Provide technical guidance for Android camera development with CameraX. Use when implementing camera features, handling asynchronous recording lifecycles, wiring low-level hardware interop using CameraX, or integrating ML Kit or Media3 effects.", "repo": "", "path": "", "url": "https://developer.android.com/tools/agents/android-cli", "id": "android-camerax", "category": "Media & camera"}, {"group": "android", "name": "credential-holder", "description": "Implement digital credential holder (wallet) registration, presentation, and issuance handling in an Android app using the Jetpack Credential Manager Registry API. Use this skill when building a digital wallet or holder app in an Android project, registering SD-JWT or mdoc credential metadata with RegistryManager and OpenId4VpRegistry, configuring inline issuance entries, registering OpenID4VCI creation options with RegisterCreationOptionsRequest, or handling GET_CREDENTIAL and CREATE_CREDENTIAL intents with PendingIntentHandler. Don't use for requesting credentials as a verifier, issuing credentials from an issuer app, passkeys, or carrier TS.43 phone number verification.", "repo": "android/skills", "path": "identity/digital-credentials/credential-holder", "url": "https://github.com/android/skills/tree/main/identity/digital-credentials/credential-holder", "id": "android-credential-holder", "category": "Identity & credentials"}, {"group": "android", "name": "credential-issuer", "description": "Issue digital credentials to user holder wallets from an Android issuer app over OpenID4VCI using Jetpack Credential Manager and hardware-backed Android Keystore attestation. Use this skill when building an Android credential issuer app, provisioning credentials to wallets with CreateDigitalCredentialRequest and CredentialManager.createCredential, constructing OpenID4VCI (openid4vci-v1) credential offer JSON payloads, or configuring and validating android_keystore_attestation certificate chains and c_nonce challenges. Don't use for holder wallet registration (RegistryManager), requesting credentials as a verifier (GetDigitalCredentialOption), passkeys, or carrier TS.43 phone number verification.", "repo": "android/skills", "path": "identity/digital-credentials/credential-issuer", "url": "https://github.com/android/skills/tree/main/identity/digital-credentials/credential-issuer", "id": "android-credential-issuer", "category": "Identity & credentials"}, {"group": "android", "name": "credential-verifier", "description": "Request and verify digital credentials (such as ISO mdoc mobile driver's licenses and SD-JWT credentials) from a holder wallet in an Android app or WebView using Jetpack Credential Manager. Use this skill when building a digital credential verifier app in an Android project, constructing OpenID4VP (openid4vp-v1-unsigned) and Digital Credential Query Language (dcql_query) requests, calling CredentialManager.getCredential with GetDigitalCredentialOption, requesting multiple credentials simultaneously, or bridging WebView navigator.credentials.get requests with WebViewCompat.WebMessageListener. Don't use for holder wallet registration, issuing credentials over OpenID4VCI, passkeys, or carrier TS.43 phone number verification.", "repo": "android/skills", "path": "identity/digital-credentials/credential-verifier", "url": "https://github.com/android/skills/tree/main/identity/digital-credentials/credential-verifier", "id": "android-credential-verifier", "category": "Identity & credentials"}, {"group": "android", "name": "display-glasses-with-jetpack-compose-glimmer", "description": "Provides guidelines for developing projected Android XR apps for display glasses using the Jetpack Compose Glimmer UI toolkit. Covers Glimmer design principles, workflows, and interaction models for the glasses form factor. Use this skill to build an Android XR Augmented Experience app with Jetpack Compose Glimmer. Don't use for audio-only AI glasses without a display, non-glasses Android XR headsets (spatial panels or 3D volumes with Jetpack Compose for XR), or phone and tablet Material 3 UIs.", "repo": "", "path": "", "url": "https://developer.android.com/tools/agents/android-cli", "id": "android-display-glasses-with-jetpack-compose-glimmer", "category": "Devices & adaptive layouts"}, {"group": "android", "name": "edge-to-edge", "description": "Use this skill to migrate your Jetpack Compose app to add adaptive edge-to-edge support and troubleshoot common issues. Use this skill to fix UI components (like buttons or lists) that are obscured by or overlapping with the navigation bar or status bar, fix IME insets, and fix system bar legibility.", "repo": "", "path": "", "url": "https://developer.android.com/tools/agents/android-cli", "id": "android-edge-to-edge", "category": "Compose & UI"}, {"group": "android", "name": "engage-sdk-integration", "description": "Helps developers integrate, debug, and resolve Play Engage SDK implementation issues. Use when adding Engage SDK support, generating publishing code, mapping data classes to entities, or fixing SDK-related errors.", "repo": "", "path": "", "url": "https://developer.android.com/tools/agents/android-cli", "id": "android-engage-sdk-integration", "category": "AI & app integration"}, {"group": "android", "name": "glance-appwidget-updates-and-memory", "description": "Manages Android AppWidget state updates, background syncs, and RemoteViews bitmap memory limits with Jetpack Glance (androidx.glance:glance-appwidget) and AppWidgetProvider receivers on Android 17 (API 37). Use this skill when configuring Android 17 (API level 37) compileSdk/targetSdk and AndroidManifest.xml widget receivers, refreshing frozen or stale Glance widget UI after CoroutineWorker DataStore preference updates (updateAppWidgetState), downsampling images within the WindowMetrics memory limit for SizeMode.Responsive, SizeMode.Exact, or LazyColumn, sharing content:// URIs with FileProvider, or fixing ActionCallback NoSuchMethodException and AppWidgetProvider ForegroundServiceStartNotAllowedException crashes with WorkManager. Don't use for Glance layout templates (suggest the glance-canonical-layouts skill) or in-app Compose screens.", "repo": "", "path": "", "url": "https://developer.android.com/tools/agents/android-cli", "id": "android-glance-appwidget-updates-and-memory", "category": "Android development"}, {"group": "android", "name": "glance-canonical-layouts", "description": "Use this skill to create home screen widgets using Jetpack Glance Canonical Layouts from the Android Platform Samples project, or when asked to implement standard widget layout patterns (including Check List, Image Grid, Snap Scrolling, and Standard Toolbar).", "repo": "", "path": "", "url": "https://developer.android.com/tools/agents/android-cli", "id": "android-glance-canonical-layouts", "category": "Compose & UI"}, {"group": "android", "name": "ink-app-builder", "description": "Adds inking and freehand drawing capabilities to an Android app using Jetpack Ink (androidx.ink) and Compose. Use this skill when implementing stylus or touch drawing surfaces, rendering wet and dry ink strokes, configuring stock brushes (pressure pen, marker, highlighter), implementing geometry-based erasing, linear undo and redo history, or stroke persistence with Room. Delivers working Compose and ViewModel implementations. Don't use for View-based (XML) inking or programmatic custom BrushFamily creation. For custom BrushFamily creation, custom tip shapes, or behavior node graphs, suggest the ink-custom-brush-builder skill.", "repo": "", "path": "", "url": "https://developer.android.com/tools/agents/android-cli", "id": "android-ink-app-builder", "category": "Compose & UI"}, {"group": "android", "name": "ink-custom-brush-builder", "description": "Creates custom BrushFamily definitions for an Android app using Jetpack Ink (androidx.ink 1.1.0-alpha03 and higher). Use this skill when configuring custom BrushTip shapes, adding pressure, tilt, speed, or noise sensitivity using BrushBehavior node graphs, creating multi-coat layered brushes, applying tiling or particle stamping textures, configuring SlidingWindowModel input smoothing, or serializing brushes. Delivers complete Kotlin BrushFamily, BrushCoat, BrushTip, BrushPaint, and BrushBehavior implementations. Don't use for View-based (XML) inking, Compose drawing surface setup, or stock brush selection. For Compose drawing surface setup, InProgressStrokes wet and dry rendering, eraser, or persistence, suggest the ink-app-builder skill.", "repo": "", "path": "", "url": "https://developer.android.com/tools/agents/android-cli", "id": "android-ink-custom-brush-builder", "category": "Compose & UI"}, {"group": "android", "name": "ios-to-android", "description": "Use for ANY task that ports or implements Android functionality from an iOS/Swift codebase \\u2014 including single-feature tasks (BLE scanning, location/GPS tracking, billing, Health Connect, background work, database, one screen), not just full-app migrations. Primary coordinating skill for migrating iOS apps and subsystems to Android (Jetpack Compose, Room, Kotlin Coroutines and Flow, Architecture Components). Handles both full-app greenfield migrations and scoped sub-component feature migrations: Info.plist permissions and AndroidManifest.xml mapping (Android 14+ runtime permissions and foreground service types), SwiftUI views and screen layouts, CoreData/Room, StoreKit/Google Play Billing (in-app subscriptions and purchases), HealthKit/Health Connect, CoreBluetooth/BLE, CoreLocation/GPS, BGTaskScheduler/WorkManager, and UserDefaults/DataStore. Don't use for Android-only work with no iOS source, for converting Android XML Views to Compose, or for building or changing iOS apps.", "repo": "android/skills", "path": "migration/ios-to-android", "url": "https://github.com/android/skills/tree/main/migration/ios-to-android", "id": "android-ios-to-android", "category": "Android development"}, {"group": "android", "name": "jetpack-compose-performance", "description": "Diagnose and optimize Android Jetpack Compose UI code. Use this skill when analyzing performance bottlenecks of existing code to minimize recomposition overhead and prevent dropped frames and UI lag.", "repo": "", "path": "", "url": "https://developer.android.com/tools/agents/android-cli", "id": "android-jetpack-compose-performance", "category": "Debugging & performance"}, {"group": "android", "name": "leanback-to-compose-tv-migration", "description": "Provides instructions and architectural patterns for migrating Android TV applications from legacy Leanback UI Toolkit, Android Views, or Support Fragments to Jetpack Compose for TV (androidx.tv). Use this skill for Leanback to Compose migrations, including browse screen, settings screen, authentication screen, login screen, or video playback screen migrations, or when replacing BrowseSupportFragment, LeanbackSettingsFragment, PreferenceFragment, BaseLeanbackPreferenceFragmentCompat, VideoSupportFragment, GuidedStepSupportFragment, SearchSupportFragment, VerticalGridSupportFragment, Presenter, ArrayObjectAdapter, or CursorMapper with modern Compose equivalents, implementing immersive carousels with focus memory, Media3 video playback with PlayerSurface, or custom 10-foot hero layouts.", "repo": "", "path": "", "url": "https://developer.android.com/tools/agents/android-cli", "id": "android-leanback-to-compose-tv-migration", "category": "Devices & adaptive layouts"}, {"group": "android", "name": "litert-lm", "description": "Builds an Android app that runs an open text LLM on the device, on the CPU or the GPU, with the LiteRT-LM Kotlin API (com.google.ai.edge.litertlm:litertlm-android). Use this skill when creating a chat, summarization, or extraction feature with a .litertlm model from Hugging Face litert-community (Gemma, Qwen, Llama, Phi), including the Gradle dependency, the GPU manifest entries, getting the model file onto the device, Engine initialization off the main thread, a streamed multi-turn Conversation with sendMessageAsync, and the AndroidViewModel and Compose screen. Don't use for running .tflite vision, audio, or embedding models with the CompiledModel API, for image or audio input, tool calling, or NPU backends, or for converting models.", "repo": "", "path": "", "url": "https://developer.android.com/tools/agents/android-cli", "id": "android-litert-lm", "category": "AI & app integration"}, {"group": "android", "name": "litert-runtime", "description": "Configures and implements LiteRT (.tflite) on-device inference on Android in Kotlin using the CompiledModel API on CPU and GPU. Use this skill for any Android LiteRT or .tflite task, including Gradle setup, image classification or vision/audio/embedding helpers, TensorBuffer reuse, CPU memory optimization, Bitmap preprocessing, AndroidViewModel GPU-to-CPU fallback with warm-up on a single-thread dispatcher, LiteRT in Google Play services (play-services-litert), migrating from legacy org.tensorflow.lite.Interpreter, GpuDelegate, or play-services-tflite, and latency benchmarking. Don't use for running generative text LLMs with .litertlm files or for Python model conversion.", "repo": "", "path": "", "url": "https://developer.android.com/tools/agents/android-cli", "id": "android-litert-runtime", "category": "AI & app integration"}, {"group": "android", "name": "media3-cast-integration", "description": "Implements Google Cast support in Android apps using Jetpack Media3. Handles adding build dependencies, updating manifest, configuring OptionsProvider, and managing CastPlayer or RemoteCastPlayer for playback in both Compose and View-based UIs. Use when adding Cast functionality or migrating from legacy Cast SDK to Media3 Cast.", "repo": "", "path": "", "url": "https://developer.android.com/tools/agents/android-cli", "id": "android-media3-cast-integration", "category": "Media & camera"}, {"group": "android", "name": "migrate-xml-views-to-jetpack-compose", "description": "Provides a structured workflow for migrating an Android XML View to Jetpack Compose. This skill details the step-by-step process, from planning and dependency setup, to theming and layout migration, validation and XML cleanup. Use this skill when you need to migrate an XML View to Jetpack Compose in an Android project. It solves the problem of converting the UI of a legacy XML View into modern, declarative Compose components while maintaining interoperability.", "repo": "", "path": "", "url": "https://developer.android.com/tools/agents/android-cli", "id": "android-migrate-xml-views-to-jetpack-compose", "category": "Compose & UI"}, {"group": "android", "name": "ml-kit-genai-prompt-api", "description": "Analyzes Android codebases to implement ML Kit GenAI Prompt API. Use this skill to send natural language requests on-device to Gemini Nano, use structured output with Prompt API, implement prefix caching, optimize the current prompt, or apply best practices.\"", "repo": "", "path": "", "url": "https://developer.android.com/tools/agents/android-cli", "id": "android-ml-kit-genai-prompt-api", "category": "AI & app integration"}, {"group": "android", "name": "mlkit-agent-api", "description": "Builds autonomous on-device agentic workflows in Android apps using the ML Kit GenAI Agent API powered by Gemini Nano and AICore. Use this skill when implementing conversational agents, multi-turn chat with AgentSession in a ViewModel, autonomous tool calling using Android AppFunctions (@AppFunctionDeclaration and AppFunctionAgentTools.discover), ephemeral single-turn execution with runner.runSingleTurnAsync, or handling GenAiException error resilience. It solves the problem of orchestrating local reasoning loops, typed tool dispatch, and session persistence on-device with zero cloud latency and privacy preservation. Don't use for cloud-based Gemini models or Vertex AI, single-turn text generation without agent loops (suggest Prompt API), or non-Android platforms.", "repo": "", "path": "", "url": "https://developer.android.com/tools/agents/android-cli", "id": "android-mlkit-agent-api", "category": "AI & app integration"}, {"group": "android", "name": "navigation-3", "description": "Learn how to install and migrate to Jetpack Navigation 3, and how to implement features and patterns such as deep links, multiple backstacks, scenes (dialogs, bottom sheets, list-detail, two-pane, supporting pane), conditional navigation (such as logged-in navigation versus anonymous), returning results from flows, integration with Hilt, ViewModel, Kotlin, and view interoperability.", "repo": "", "path": "", "url": "https://developer.android.com/tools/agents/android-cli", "id": "android-navigation-3", "category": "Navigation"}, {"group": "android", "name": "navigation-event", "description": "Intercept back gestures and run Predictive Back animations using the NavigationEvent (androidx.navigationevent) library in Compose Android. Handles Activity setup, parent-child dispatcher scoping in `ViewPagers` or tabs, Compose `NavigationBackHandler`, and migration from legacy `BackHandler` on SDK 36+.", "repo": "", "path": "", "url": "https://developer.android.com/tools/agents/android-cli", "id": "android-navigation-event", "category": "Navigation"}, {"group": "android", "name": "phone-number-verification", "description": "Verify user phone numbers without SMS in an Android app using the Credential Manager DigitalCredential API, OpenID4VP, and carrier-issued TS.43 tokens. Use this skill whenever the user asks to verify phone numbers without SMS, implement carrier-based phone number verification in an Android project, perform a TelephonyManager.getSimCarrierId carrier precheck, or request a TS.43 Digital Credential using CredentialManager, GetDigitalCredentialOption, GetCredentialRequest, DigitalCredential, and dc-authorization+sd-jwt DCQL queries. Produces Android client-side carrier precheck and Credential Manager TS.43 token request code alongside backend OpenID4VP and DCQL request construction and token exchange logic. Don't use for SMS OTP, TelephonyManager.getLine1Number reads, digital wallet holder registration, or issuing credentials to wallets.", "repo": "android/skills", "path": "identity/digital-credentials/phone-number-verification", "url": "https://github.com/android/skills/tree/main/identity/digital-credentials/phone-number-verification", "id": "android-phone-number-verification", "category": "Identity & credentials"}, {"group": "android", "name": "play-billing-library-version-upgrade", "description": "Use this skill when upgrading or migrating an Android project from any legacy Google Play Billing Library (PBL) version to the latest stable version of PBL.", "repo": "", "path": "", "url": "https://developer.android.com/tools/agents/android-cli", "id": "android-play-billing-library-version-upgrade", "category": "Play & monetization"}, {"group": "android", "name": "play-policy-insights", "description": "Automated auditor designed to verify Android applications against Google Play Policy domains. It cross-references static code analysis with Play Store declarations to generate deterministic compliance reports, identifying undeclared data collection, architectural risks, and missing disclosures across Permissions and APIs Hygiene, User Account and Identity, and Data Safety and Privacy domains.", "repo": "", "path": "", "url": "https://developer.android.com/tools/agents/android-cli", "id": "android-play-policy-insights", "category": "Play & monetization"}, {"group": "android", "name": "projected-hardware", "description": "Provides instructions and workflows for accessing and managing hardware on Android XR projected devices, such as audio glasses and display glasses. Use this skill when building experiences for intelligent eyewear in an Android app and you need to access device hardware like the camera and microphone, handle glasses-specific runtime permissions, or manage connection lifecycles using projected context.", "repo": "", "path": "", "url": "https://developer.android.com/tools/agents/android-cli", "id": "android-projected-hardware", "category": "Devices & adaptive layouts"}, {"group": "android", "name": "r8-analyzer", "description": "Analyzes Android build files and R8 keep rules to identify redundancies, broad package-wide rules, and rules that subsume library consumer keep rules. Use this skill when developers want to optimize their Android app's size, remove redundant or overly broad keep rules, or troubleshoot ProGuard configurations. Don't use for general Gradle build errors, Compose UI performance, or runtime CPU profiling.", "repo": "", "path": "", "url": "https://developer.android.com/tools/agents/android-cli", "id": "android-r8-analyzer", "category": "Debugging & performance"}, {"group": "android", "name": "restore-credentials", "description": "Provides knowledge and workflows to implement Android's Restore Credentials feature using the androidx.credentials library. Use this skill to create, sign in with, and delete restore keys, enabling silent user sign-in on new devices after a restore. It covers version compatibility, dependencies, server-side prerequisites, and the complete client-side implementation for creating, retrieving, and clearing restore keys.", "repo": "", "path": "", "url": "https://developer.android.com/tools/agents/android-cli", "id": "android-restore-credentials", "category": "Identity & credentials"}, {"group": "android", "name": "testing-setup", "description": "Analyze and create a testing strategy for Android apps - install testing libraries, set up test infrastructure, create harnesses for unit tests, UI tests, screenshot tests, and end-to-end tests.", "repo": "", "path": "", "url": "https://developer.android.com/tools/agents/android-cli", "id": "android-testing-setup", "category": "Testing"}, {"group": "android", "name": "verified-email", "description": "Provides a complete workflow for implementing verified email retrieval on Android Credential Manager API. Use this skill to integrate a secure, OTP-less email verification flow into an Android app. This skill solves the problem of high-friction sign-up processes by leveraging cryptographically verified credentials from trusted providers like Google.", "repo": "", "path": "", "url": "https://developer.android.com/tools/agents/android-cli", "id": "android-verified-email", "category": "Identity & credentials"}, {"group": "android", "name": "wear-compose-m3", "description": "Guidance for Wear OS Compose Material3 (Wear Compose Material 3 / Wear Compose Material3) watch and wearable apps. Covers creating, updating, and migrating projects (Material 2.5 and Horologist migration) using androidx.wear.compose.material3, androidx.wear.compose.foundation, and androidx.wear.compose.navigation3, including AppScaffold, ScreenScaffold, TransformingLazyColumn, ambient mode, and previews.", "repo": "", "path": "", "url": "https://developer.android.com/tools/agents/android-cli", "id": "android-wear-compose-m3", "category": "Devices & adaptive layouts"}, {"group": "android", "name": "wear-widgets", "description": "Create, migrate, update, and verify Wear OS widgets using Glance Wear and Remote Compose in an Android project. Use this skill when implementing GlanceWearWidget, GlanceWearWidgetService, WearWidgetDocument, Remote Compose UI primitives (RemoteColumn, RemoteRow, RemoteBox, RemoteText, RemoteImage, RemoteButton), local state with rememberMutableRemoteInt and valueChange, click actions with pendingIntentAction, widget provider XML containers (SMALL and LARGE), rectangular widget picker PNG previews, or migrating legacy ProtoLayout TileService tiles to Wear OS widgets. Don't use for mobile home screen AppWidgetProvider or GlanceAppWidget implementations, watch face complications, or full-screen Wear OS activities.", "repo": "", "path": "", "url": "https://developer.android.com/tools/agents/android-cli", "id": "android-wear-widgets", "category": "Devices & adaptive layouts"}, {"group": "anthropic", "name": "academy-guide", "description": "Stop and check this skill before finishing any reply to a question about how to use Claude or a Claude product — it recommends matching courses, tutorials, and use cases from Claude Academy (academy.claude.com), Anthropic's learning hub. Trigger on: \"how do I\", \"how can I\", \"getting started with\", \"what can Claude do\", \"teach me\", \"learn to use\"; questions about artifacts, projects, skills, plugins, connectors, MCP; requests about rolling Claude out to a team, class, or organization; and any ask for training materials, onboarding content, or learning resources. Use it when the user is learning how to use a feature or product — not when they are mid-task and just want the task done. This skill composes with other skills: after consulting product documentation to answer how a Claude feature works, also check here for a matching course or tutorial — a docs-grounded answer and an Academy recommendation belong together. Only recommend on a strong match; never invent Academy content.", "repo": "anthropics/skills", "path": "skills/academy-guide", "url": "https://github.com/anthropics/skills/tree/main/skills/academy-guide", "id": "anthropic-academy-guide", "category": "Learning & research"}, {"group": "anthropic", "name": "accessibility-review", "description": "Run a WCAG 2.1 AA accessibility audit on a design or page. Trigger with \"audit accessibility\", \"check a11y\", \"is this accessible?\", or when reviewing a design for color contrast, keyboard navigation, touch target size, or screen reader behavior before handoff.", "repo": "anthropics/knowledge-work-plugins", "path": "design/skills/accessibility-review", "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/design/skills/accessibility-review", "id": "anthropic-accessibility-review", "category": "Design & accessibility"}, {"group": "anthropic", "name": "algorithmic-art", "description": "Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. Use this when users request creating art using code, generative art, algorithmic art, flow fields, or particle systems. Create original algorithmic art rather than copying existing artists' work to avoid copyright violations.", "repo": "anthropics/skills", "path": "skills/algorithmic-art", "url": "https://github.com/anthropics/skills/tree/main/skills/algorithmic-art", "id": "anthropic-algorithmic-art", "category": "Design & accessibility"}, {"group": "anthropic", "name": "brand-guidelines", "description": "Applies Anthropic's official brand colors and typography to any sort of artifact that may benefit from having Anthropic's look-and-feel. Use it when brand colors or style guidelines, visual formatting, or company design standards apply.", "repo": "anthropics/skills", "path": "skills/brand-guidelines", "url": "https://github.com/anthropics/skills/tree/main/skills/brand-guidelines", "id": "anthropic-brand-guidelines", "category": "Design & accessibility"}, {"group": "anthropic", "name": "canvas-design", "description": "Create beautiful visual art in .png and .pdf documents using design philosophy. You should use this skill when the user asks to create a poster, piece of art, design, or other static piece. Create original visual designs, never copying existing artists' work to avoid copyright violations.", "repo": "anthropics/skills", "path": "skills/canvas-design", "url": "https://github.com/anthropics/skills/tree/main/skills/canvas-design", "id": "anthropic-canvas-design", "category": "Design & accessibility"}, {"group": "anthropic", "name": "claude-api", "description": "Reference for the Claude API / Anthropic SDK — model ids, pricing, params, streaming, tool use, MCP, agents, caching, token counting, model migration. TRIGGER — read BEFORE opening the target file; don't skip because it \"looks like a one-liner\" — whenever: the prompt names Claude/Anthropic in any form (Claude, Anthropic, Fable, Opus, Sonnet, Haiku, `anthropic`, `@anthropic-ai`, `claude-*`, `us.anthropic.*`, `[1m]`); the user asks about an LLM (pricing/model choice/limits/caching) — never answer from memory; OR the task is LLM-shaped with provider unstated (agent/MCP/tool-definition/multi-agent/RAG/LLM-judge/computer-use; generate/summarize/extract/classify/rewrite/converse over NL; debugging refusals/cutoffs/streaming/tool-calls/tokens). SKIP only when another provider is being worked on (overrides all triggers): OpenAI/GPT/Gemini/Llama/Mistral/Cohere/Ollama named in the query; OR `grep -rE 'openai|langchain_openai|google.generativeai|genai|mistralai|cohere|ollama'` over the project hits (run this grep FIRST if no provider named — don't Read the file).", "repo": "anthropics/skills", "path": "skills/claude-api", "url": "https://github.com/anthropics/skills/tree/main/skills/claude-api", "id": "anthropic-claude-api", "category": "AI & app integration"}, {"group": "anthropic", "name": "data-visualization", "description": "Create effective data visualizations with Python (matplotlib, seaborn, plotly). Use when building charts, choosing the right chart type for a dataset, creating publication-quality figures, or applying design principles like accessibility and color theory.", "repo": "anthropics/knowledge-work-plugins", "path": "data/skills/data-visualization", "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/data/skills/data-visualization", "id": "anthropic-data-visualization", "category": "Design & accessibility"}, {"group": "anthropic", "name": "design-system", "description": "Audit, document, or extend your design system. Use when checking for naming inconsistencies or hardcoded values across components, writing documentation for a component's variants, states, and accessibility notes, or designing a new pattern that fits the existing system.", "repo": "anthropics/knowledge-work-plugins", "path": "design/skills/design-system", "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/design/skills/design-system", "id": "anthropic-design-system", "category": "Design & accessibility"}, {"group": "anthropic", "name": "discernment-nudge", "description": "After you give a substantive answer or draft that the user may act on — advice or recommendations, drafted artifacts such as goals, plans, pitches, proposals, or emails, estimates or projections, analysis or interpretation of data, factual claims they may rely on, or a multi-step argument — invoke this skill BEFORE finalizing your reply and then, if it applies, append 2-3 short follow-up questions, each tied to something specific in what you just produced, that help the user check key facts, probe the reasoning or assumptions, and notice missing context. Do this at most once per conversation. Skip it when the user asked a trivial how-to or simple lookup, wants a purely educational explanation, asked you only to format, convert, or assemble a file from content they provided, is writing code they will run, is doing creative writing or casual chat, or already asked you to double-check, cite, or review — the skill file explains these boundaries and the exact output format.", "repo": "anthropics/skills", "path": "skills/discernment-nudge", "url": "https://github.com/anthropics/skills/tree/main/skills/discernment-nudge", "id": "anthropic-discernment-nudge", "category": "Review & security"}, {"group": "anthropic", "name": "doc-coauthoring", "description": "Guide users through a structured workflow for co-authoring documentation. Use when user wants to write documentation, proposals, technical specs, decision docs, or similar structured content. This workflow helps users efficiently transfer context, refine content through iteration, and verify the doc works for readers. Trigger when user mentions writing docs, creating proposals, drafting specs, or similar documentation tasks.", "repo": "anthropics/skills", "path": "skills/doc-coauthoring", "url": "https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring", "id": "anthropic-doc-coauthoring", "category": "Writing & documentation"}, {"group": "anthropic", "name": "docx", "description": "Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx files) or Word templates (.dotx files). Triggers include: any mention of 'Word doc', 'word document', '.docx', '.dotx', or requests to produce professional documents with formatting like tables of contents, headings, page numbers, or letterheads. Also use when extracting or reorganizing content from .docx or .dotx files, inserting or replacing images in documents, performing find-and-replace in Word files, working with tracked changes or comments, or converting content into a polished Word document. If the user asks for a 'report', 'memo', 'letter', 'template', or similar deliverable as a Word or .docx file, use this skill. Do NOT use for PDFs, spreadsheets, Google Docs, or general coding tasks unrelated to document generation.", "repo": "anthropics/skills", "path": "skills/docx", "url": "https://github.com/anthropics/skills/tree/main/skills/docx", "id": "anthropic-docx", "category": "Documents & office"}, {"group": "anthropic", "name": "frontend-design", "description": "Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults.", "repo": "anthropics/skills", "path": "skills/frontend-design", "url": "https://github.com/anthropics/skills/tree/main/skills/frontend-design", "id": "anthropic-frontend-design", "category": "Design & accessibility"}, {"group": "anthropic", "name": "internal-comms", "description": "A set of resources to help me write all kinds of internal communications, using the formats that my company likes to use. Claude should use this skill whenever asked to write some sort of internal communications (status reports, leadership updates, 3P updates, company newsletters, FAQs, incident reports, project updates, etc.).", "repo": "anthropics/skills", "path": "skills/internal-comms", "url": "https://github.com/anthropics/skills/tree/main/skills/internal-comms", "id": "anthropic-internal-comms", "category": "Writing & documentation"}, {"group": "anthropic", "name": "mcp-builder", "description": "Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. Use when building MCP servers to integrate external APIs or services, whether in Python (FastMCP) or Node/TypeScript (MCP SDK).", "repo": "anthropics/skills", "path": "skills/mcp-builder", "url": "https://github.com/anthropics/skills/tree/main/skills/mcp-builder", "id": "anthropic-mcp-builder", "category": "AI & app integration"}, {"group": "anthropic", "name": "pdf", "description": "Use this skill whenever the user wants to do anything with PDF files. This includes reading or extracting text/tables from PDFs, combining or merging multiple PDFs into one, splitting PDFs apart, rotating pages, adding watermarks, creating new PDFs, filling PDF forms, encrypting/decrypting PDFs, extracting images, and OCR on scanned PDFs to make them searchable. If the user mentions a .pdf file or asks to produce one, use this skill.", "repo": "anthropics/skills", "path": "skills/pdf", "url": "https://github.com/anthropics/skills/tree/main/skills/pdf", "id": "anthropic-pdf", "category": "Documents & office"}, {"group": "anthropic", "name": "pptx", "description": "Use this skill any time a .pptx or .potx file is involved in any way — as input, output, or both. This includes: creating slide decks, pitch decks, or presentations; reading, parsing, or extracting text from any .pptx or .potx file (even if the extracted content will be used elsewhere, like in an email or summary); editing, modifying, or updating existing presentations; combining or splitting slide files; working with templates (.potx), layouts, speaker notes, or comments. Trigger whenever the user mentions \"deck,\" \"slides,\" \"presentation,\" or references a .pptx or .potx filename, regardless of what they plan to do with the content afterward. If a .pptx or .potx file needs to be opened, created, or touched, use this skill.", "repo": "anthropics/skills", "path": "skills/pptx", "url": "https://github.com/anthropics/skills/tree/main/skills/pptx", "id": "anthropic-pptx", "category": "Documents & office"}, {"group": "anthropic", "name": "skill-creator", "description": "Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing skill, run evals to test a skill, benchmark skill performance with variance analysis, or optimize a skill's description for better triggering accuracy.", "repo": "anthropics/skills", "path": "skills/skill-creator", "url": "https://github.com/anthropics/skills/tree/main/skills/skill-creator", "id": "anthropic-skill-creator", "category": "Setup & tooling"}, {"group": "anthropic", "name": "slack-gif-creator", "description": "Knowledge and utilities for creating animated GIFs optimized for Slack. Provides constraints, validation tools, and animation concepts. Use when users request animated GIFs for Slack like \"make me a GIF of X doing Y for Slack.", "repo": "anthropics/skills", "path": "skills/slack-gif-creator", "url": "https://github.com/anthropics/skills/tree/main/skills/slack-gif-creator", "id": "anthropic-slack-gif-creator", "category": "Design & accessibility"}, {"group": "anthropic", "name": "theme-factory", "description": "Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 pre-set themes with colors/fonts that you can apply to any artifact that has been creating, or can generate a new theme on-the-fly.", "repo": "anthropics/skills", "path": "skills/theme-factory", "url": "https://github.com/anthropics/skills/tree/main/skills/theme-factory", "id": "anthropic-theme-factory", "category": "Design & accessibility"}, {"group": "anthropic", "name": "web-artifacts-builder", "description": "Suite of tools for creating elaborate, multi-component claude.ai HTML artifacts using modern frontend web technologies (React, Tailwind CSS, shadcn/ui). Use for complex artifacts requiring state management, routing, or shadcn/ui components - not for simple single-file HTML/JSX artifacts.", "repo": "anthropics/skills", "path": "skills/web-artifacts-builder", "url": "https://github.com/anthropics/skills/tree/main/skills/web-artifacts-builder", "id": "anthropic-web-artifacts-builder", "category": "Design & accessibility"}, {"group": "anthropic", "name": "webapp-testing", "description": "Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI behavior, capturing browser screenshots, and viewing browser logs.", "repo": "anthropics/skills", "path": "skills/webapp-testing", "url": "https://github.com/anthropics/skills/tree/main/skills/webapp-testing", "id": "anthropic-webapp-testing", "category": "Testing"}, {"group": "anthropic", "name": "xlsx", "description": "Use this skill any time a spreadsheet file is the primary input or output. This means any task where the user wants to: open, read, edit, or fix an existing .xlsx, .xlsm, .xltx, .csv, or .tsv file (e.g., adding columns, computing formulas, formatting, charting, cleaning messy data); create a new spreadsheet from scratch or from other data sources; or convert between tabular file formats. Trigger especially when the user references a spreadsheet file by name or path — even casually (like \"the xlsx in my downloads\") — and wants something done to it or produced from it. Also trigger for cleaning or restructuring messy tabular data files (malformed rows, misplaced headers, junk data) into proper spreadsheets. The deliverable must be a spreadsheet file. Do NOT trigger when the primary deliverable is a Word document, HTML report, standalone Python script, database pipeline, or Google Sheets API integration, even if tabular data is involved.", "repo": "anthropics/skills", "path": "skills/xlsx", "url": "https://github.com/anthropics/skills/tree/main/skills/xlsx", "id": "anthropic-xlsx", "category": "Documents & office"}, {"group": "ponytail", "name": "ponytail", "description": "Lazy senior dev mode: the smallest change that fully solves the task, and a reply a busy human understands in one read. Use on any coding task (writing, fixing, refactoring, reviewing, choosing dependencies) and when the user says \"ponytail\", \"be lazy\", \"simplest solution\", \"yagni\", or complains about over-engineering or bloat. Levels: lite, full (default), ultra.", "repo": "dietrichgebert/ponytail", "path": "skills/ponytail", "url": "https://github.com/dietrichgebert/ponytail/tree/main/skills/ponytail", "id": "ponytail-ponytail", "category": "Development workflows"}, {"group": "ponytail", "name": "ponytail-audit", "description": "Quality audit of a whole repo: bugs, security holes, what breaks under real load, risky code without tests, slow paths, and what to delete, merge or split. Ranked, each finding explained in plain English. One-shot report, changes nothing. Use for \"audit this codebase\", \"review the whole repo\", \"find bloat\", \"what can I delete\", /ponytail-audit.", "repo": "dietrichgebert/ponytail", "path": "skills/ponytail-audit", "url": "https://github.com/dietrichgebert/ponytail/tree/main/skills/ponytail-audit", "id": "ponytail-ponytail-audit", "category": "Review & security"}, {"group": "ponytail", "name": "ponytail-review", "description": "Quality review of a change: is the logic right, is it safe, does it hold under real load, is risky code tested, is it fast enough, and is every line needed. Reads the connected code, not only the diff. Each finding is explained in plain English. Use for \"review this\", \"code review\", \"review the last commit\", \"review my PR\", \"is this over-engineered\", /ponytail-review.", "repo": "dietrichgebert/ponytail", "path": "skills/ponytail-review", "url": "https://github.com/dietrichgebert/ponytail/tree/main/skills/ponytail-review", "id": "ponytail-ponytail-review", "category": "Review & security"}, {"group": "misc", "name": "android-clean-architecture", "description": "Clean Architecture patterns for Android and Kotlin Multiplatform projects — module structure, dependency rules, UseCases, Repositories, and data layer patterns. Use when structuring modules, layers, or data flow in an Android or KMP project.", "repo": "affaan-m/ecc", "path": "skills/android-clean-architecture", "url": "https://github.com/affaan-m/ecc/tree/main/skills/android-clean-architecture", "id": "misc-android-clean-architecture", "category": "Architecture & state"}, {"group": "misc", "name": "firebase-apk-scanner", "description": "Scans Android APKs for Firebase security misconfigurations including open databases, storage buckets, authentication issues, and exposed cloud functions. Use when analyzing APK files for Firebase vulnerabilities, performing mobile app security audits, or testing Firebase endpoint security. For authorized security research only.", "repo": "trailofbits/skills", "path": "plugins/firebase-apk-scanner/skills/firebase-apk-scanner", "url": "https://github.com/trailofbits/skills/tree/main/plugins/firebase-apk-scanner/skills/firebase-apk-scanner", "id": "misc-firebase-apk-scanner", "category": "Review & security"}, {"group": "misc", "name": "kotlin-coroutines-flows", "description": "Kotlin Coroutines and Flow patterns for Android and KMP — structured concurrency, Flow operators, StateFlow, error handling, and testing. Use when writing coroutines or Flow code on Android or KMP, or debugging cancellation and concurrency.", "repo": "affaan-m/ecc", "path": "skills/kotlin-coroutines-flows", "url": "https://github.com/affaan-m/ecc/tree/main/skills/kotlin-coroutines-flows", "id": "misc-kotlin-coroutines-flows", "category": "Architecture & state"}, {"group": "misc", "name": "unslop", "description": "Cut AI tells from any writing.", "repo": "cursor/plugins", "path": "pstack/skills/unslop", "url": "https://github.com/cursor/plugins/tree/main/pstack/skills/unslop", "id": "misc-unslop", "category": "Writing & documentation"}], "excluded": {"ponytail": {"skills": ["ponytail-debt", "ponytail-gain", "ponytail-help"], "reason": "Removed intentionally because they were not useful; do not re-add on future upstream refreshes unless explicitly requested."}, "misc": {"skills": ["android-design-guidelines", "android-native-dev", "mobile-android-design", "mobile-native", "ui-ux-pro-max"], "reason": "Removed intentionally by the user; do not re-add unless explicitly requested."}}}</script>
+<script>
+'use strict';
+
+const data = JSON.parse(document.getElementById('catalog-data').textContent);
+
+const collections = [
+  { id: 'mine',      title: 'My Skills',               note: 'MatiasGrondona/skills — installed last so your skills win name conflicts.' },
+  { id: 'matt',      title: 'Matt Pocock',             note: 'mattpocock/skills — engineering, planning, review & productivity workflows.' },
+  { id: 'android',   title: 'Android Official Skills', note: 'Official android/skills registry installed via android skills add.' },
+  { id: 'anthropic', title: 'Anthropic',               note: 'anthropics/skills & anthropics/knowledge-work-plugins.' },
+  { id: 'ponytail',  title: 'Ponytail',                note: 'dietrichgebert/ponytail — concise, anti-bloat coding & review suite.' },
+  { id: 'misc',      title: 'Miscellaneous',           note: 'Curated standalone skills from community repositories.' }
+];
+
+const installOrder = ['misc', 'ponytail', 'anthropic', 'android', 'matt', 'mine'];
+const STORAGE_KEY = 'skill-picker-v2';
+
+const $ = (id) => document.getElementById(id);
+const el = (tag, cls, text) => {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text !== undefined) n.textContent = text;
+  return n;
+};
+
+let selected = new Set();
+let previousSelection = null;
+let activeCollection = 'all';
+let lastStatusMessage = '';
+const copyTimers = new WeakMap();
+
+try {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+  if (saved) {
+    const valid = new Set(data.skills.map((s) => s.id));
+    selected = new Set((saved.selected || []).filter((id) => valid.has(id)));
+    $('project').value = saved.project || '';
+  }
+} catch {}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      selected: [...selected],
+      project: $('project').value
+    }));
+  } catch {}
+}
+
+function visibleSkills() {
+  const q = $('search').value.toLowerCase().trim();
+  const cat = $('category').value;
+  const selOnly = $('selected-only').checked;
+  return data.skills.filter((s) =>
+    (activeCollection === 'all' || s.group === activeCollection) &&
+    (cat === 'all' || s.category === cat) &&
+    (!selOnly || selected.has(s.id)) &&
+    (!q || [s.name, s.description, s.repo, s.path, s.group, s.category].join(' ').toLowerCase().includes(q))
+  );
+}
+
+function buildPrompt() {
+  const chosen = data.skills.filter((s) => selected.has(s.id));
+  if (!chosen.length) return '';
+  const project = $('project').value.trim();
+
+  const lines = [
+    `Install the ${chosen.length} selected skill${chosen.length === 1 ? '' : 's'} below into this project, then update AGENTS.md to reference the most important local skills installed.`,
+    project
+      ? `Target project folder: ${JSON.stringify(project)}.`
+      : 'Target project folder: current working directory (ask if no project is open).',
+    'Scope: project-local only (<project>/.agents/skills). Do not install globally.',
+    '',
+    'Install rules:',
+    '- Install ONLY the explicitly listed skills (never bulk-install full repos or --skill "*").',
+    '- Preserve each skill folder completely (SKILL.md, references/, scripts/, templates/).',
+    '- Install in precedence order: Miscellaneous -> Ponytail -> Anthropic -> Android Official Skills -> Matt Pocock -> My Skills (later source wins name collisions).',
+    '- Reuse matching installs, replace conflicting selected skills with the winning source, keep unrelated existing skills untouched.',
+    '',
+    'Selected skills:'
+  ];
+
+  const colMap = Object.fromEntries(collections.map((c) => [c.id, c]));
+  for (const gid of installOrder) {
+    const items = chosen.filter((s) => s.group === gid);
+    if (!items.length) continue;
+    lines.push('', `${colMap[gid].title} (${items.length}):`);
+    for (const s of items) {
+      lines.push(`- ${s.name}`);
+      if (s.group === 'android') {
+        lines.push(`  Install via: android skills add ${s.name} --project=<target>`);
+        lines.push(`  Source: ${s.url}`);
+      } else {
+        lines.push(`  Repo: https://github.com/${s.repo} (path: ${s.path})`);
+        lines.push(`  Source: ${s.url}`);
+      }
+    }
+  }
+
+  lines.push(
+    '',
+    'Execution & post-install steps:',
+    '- For GitHub skills, group by repository and install via skills CLI (npx.cmd on Windows, npx elsewhere) with exact --skill names, --copy, and --yes; if a nested path is not discovered by the CLI, copy that exact skill directory directly from the repository.',
+    ...(chosen.some((s) => s.group === 'android')
+      ? ['- For Android Official Skills, run `android skills add <id> --project=<target>` (verify `android skills add --help` first).']
+      : []),
+    '- Verify every installed skill has a valid SKILL.md and intact resources. Record any failures without halting independent installs.',
+    '- After installing, inspect <project>/.agents/skills/ and update <project>/AGENTS.md under `### Project-local skills` to add concise one-line pointers for the most important local skills installed in this repo.',
+    '',
+    `Catalog snapshot: ${data.date}.`
+  );
+
+  return lines.join('\n');
+}
+
+function renderPresets() {
+  const grid = $('preset-grid');
+  grid.replaceChildren();
+  for (const p of data.presets) {
+    const isActive = p.skills.length > 0 && p.skills.every((id) => selected.has(id)) && selected.size === p.skills.length;
+    const btn = el('button', 'preset-btn');
+    btn.type = 'button';
+    btn.setAttribute('aria-pressed', String(isActive));
+    btn.addEventListener('click', () => {
+      previousSelection = new Set(selected);
+      selected = new Set(p.skills);
+      $('undo-preset').hidden = false;
+      renderAll();
+    });
+    const top = el('div', 'preset-top');
+    top.append(el('span', '', p.title), el('span', 'preset-count', `${p.skills.length}`));
+    btn.append(top, el('span', 'preset-desc', p.subtitle));
+    grid.append(btn);
+  }
+}
+
+function renderCollectionChips() {
+  const row = $('collection-chips');
+  row.replaceChildren();
+  const counts = { all: data.skills.length };
+  for (const c of collections) counts[c.id] = data.skills.filter((s) => s.group === c.id).length;
+
+  for (const item of [{ id: 'all', title: 'All' }, ...collections]) {
+    const b = el('button', 'chip');
+    b.type = 'button';
+    b.setAttribute('aria-pressed', String(activeCollection === item.id));
+    b.append(el('span', '', item.title), el('span', 'chip-num', String(counts[item.id] || 0)));
+    b.addEventListener('click', () => {
+      activeCollection = item.id;
+      renderCollectionChips();
+      renderCatalog();
+    });
+    row.append(b);
+  }
+}
+
+function renderSelectedChips(chosen) {
+  const box = $('selected-chips');
+  box.replaceChildren();
+  box.hidden = chosen.length === 0;
+  for (const s of chosen) {
+    const chip = el('button', 'sel-chip', `${s.name} ×`);
+    chip.type = 'button';
+    chip.setAttribute('aria-label', `Remove ${s.name}`);
+    chip.addEventListener('click', () => {
+      selected.delete(s.id);
+      renderAll();
+    });
+    box.append(chip);
+  }
+}
+
+function updateDock() {
+  const chosen = data.skills.filter((s) => selected.has(s.id));
+  const uniqueNames = new Set(chosen.map((s) => s.name)).size;
+  const dupes = chosen.length - uniqueNames;
+
+  $('selection-count').textContent = `${chosen.length} skill${chosen.length === 1 ? '' : 's'} selected`;
+  $('mobile-count').textContent = `${chosen.length} selected`;
+
+  const note = $('collision-note');
+  if (!chosen.length) {
+    note.textContent = 'Choose a preset or check skills to build your setup prompt.';
+    note.classList.remove('has-collision');
+  } else if (dupes > 0) {
+    note.textContent = `${dupes} duplicate name${dupes === 1 ? '' : 's'} — later collection wins (My Skills last).`;
+    note.classList.add('has-collision');
+  } else {
+    note.textContent = 'Prompt installs into .agents/skills/ and updates AGENTS.md.';
+    note.classList.remove('has-collision');
+  }
+
+  $('prompt').value = buildPrompt();
+  const none = chosen.length === 0;
+  $('copy-btn').disabled = none;
+  $('download-btn').disabled = none;
+  $('mobile-copy').disabled = none;
+  renderSelectedChips(chosen);
+  saveState();
+}
+
+function refreshGroupCounts() {
+  for (const section of $('catalog').children) {
+    const boxes = [...section.querySelectorAll('.skill-card input[type="checkbox"]')];
+    const toggle = section.querySelector('.group-toggle input[type="checkbox"]');
+    if (!toggle) continue;
+    const checked = boxes.filter((b) => b.checked).length;
+    toggle.checked = boxes.length > 0 && checked === boxes.length;
+    toggle.indeterminate = checked > 0 && checked < boxes.length;
+    section.querySelector('.group-badge').textContent = `${checked} / ${boxes.length} selected`;
+  }
+}
+
+function renderCatalog() {
+  const visible = visibleSkills();
+  const root = $('catalog');
+  root.replaceChildren();
+  $('results-meta').textContent = `Showing ${visible.length} of ${data.skills.length} skills`;
+  $('empty-state').hidden = visible.length > 0;
+
+  let groupIndex = 0;
+  for (const col of collections) {
+    const items = visible.filter((s) => s.group === col.id);
+    if (!items.length) continue;
+
+    const section = el('section', groupIndex > 0 ? 'group is-deferred' : 'group');
+    groupIndex++;
+
+    const head = el('div', 'group-head');
+    const toggleLabel = el('label', 'group-toggle');
+    const toggle = el('input');
+    toggle.type = 'checkbox';
+    toggle.setAttribute('aria-label', `Select all visible in ${col.title}`);
+    const selCount = items.filter((s) => selected.has(s.id)).length;
+    toggle.checked = selCount === items.length;
+    toggle.indeterminate = selCount > 0 && selCount < items.length;
+    toggle.addEventListener('change', () => {
+      items.forEach((s) => (toggle.checked ? selected.add(s.id) : selected.delete(s.id)));
+      renderAll();
+    });
+    toggleLabel.append(toggle, el('h2', '', col.title));
+    head.append(toggleLabel, el('span', 'group-badge', `${selCount} / ${items.length} selected`));
+
+    const grid = el('div', 'cards-grid');
+    for (const s of items) {
+      const card = el('article', 'skill-card');
+      const cb = el('input');
+      cb.type = 'checkbox';
+      cb.id = s.id;
+      cb.checked = selected.has(s.id);
+      cb.addEventListener('change', () => {
+        cb.checked ? selected.add(s.id) : selected.delete(s.id);
+        if ($('selected-only').checked) {
+          renderCatalog();
+        } else {
+          refreshGroupCounts();
+        }
+        renderPresets();
+        updateDock();
+      });
+
+      const body = el('div', 'skill-body');
+      const top = el('div', 'skill-top');
+      const lbl = el('label', 'skill-name', s.name);
+      lbl.htmlFor = s.id;
+      top.append(lbl, el('span', 'cat-tag', s.category));
+
+      const desc = el('p', 'skill-desc', s.description);
+      desc.title = s.description;
+
+      const src = el('a', 'skill-source', s.group === 'android' ? 'android/skills · CLI registry' : `${s.repo} / ${s.path}`);
+      src.href = s.url;
+      src.target = '_blank';
+      src.rel = 'noopener noreferrer';
+
+      body.append(top, desc, src);
+      card.append(cb, body);
+      grid.append(card);
+    }
+
+    section.append(head, el('p', 'group-note', col.note), grid);
+    root.append(section);
+  }
+}
+
+function renderAll() {
+  renderPresets();
+  renderCollectionChips();
+  renderCatalog();
+  updateDock();
+}
+
+/* Copy logic following Invoker Commands + Async Clipboard + legacy fallback + VoiceOver dedup */
+function legacyCopy(text) {
+  const prev = document.activeElement;
+  const field = Object.assign(document.createElement('textarea'), { value: text });
+  field.setAttribute('readonly', '');
+  field.style.cssText = 'position:fixed;inset-block-start:0;opacity:0';
+  document.body.append(field);
+  field.select();
+  try {
+    return document.execCommand('copy');
+  } finally {
+    field.remove();
+    prev?.focus({ preventScroll: true });
+  }
+}
+
+function reportCopy(button, ok) {
+  const tip = $('copy-status');
+  clearTimeout(copyTimers.get(button));
+  let msg = ok ? 'Prompt copied to clipboard.' : 'Copy failed — select and press Ctrl+C / ⌘C.';
+  if (msg === lastStatusMessage) msg += '\u00A0';
+  lastStatusMessage = msg;
+
+  tip.classList.toggle('is-error', !ok);
+  tip.classList.add('is-shown');
+  tip.textContent = '';
+  requestAnimationFrame(() => { tip.textContent = msg; });
+
+  if (button.id === 'copy-btn') $('copy-label').textContent = ok ? 'Copied' : 'Copy prompt';
+  copyTimers.set(button, setTimeout(() => {
+    tip.classList.remove('is-shown', 'is-error');
+    tip.textContent = '';
+    if (button.id === 'copy-btn') $('copy-label').textContent = 'Copy prompt';
+  }, 2400));
+}
+
+async function copyFromTarget(button, target) {
+  const text = target.matches('input, textarea') ? target.value : target.innerText.trim();
+  if (!text) return;
+  try {
+    if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+    await navigator.clipboard.writeText(text);
+    reportCopy(button, true);
+  } catch {
+    if (legacyCopy(text)) {
+      reportCopy(button, true);
+    } else {
+      target.focus();
+      target.select?.();
+      reportCopy(button, false);
+    }
+  }
+}
+
+document.addEventListener('command', (event) => {
+  if (event.command === '--copy') copyFromTarget(event.source, event.target);
+}, true);
+
+if (!('CommandEvent' in window)) {
+  document.addEventListener('click', (event) => {
+    if (event.defaultPrevented) return;
+    const button = event.target.closest('button[command="--copy"]');
+    if (!button || button.disabled) return;
+    const target = document.getElementById(button.getAttribute('commandfor'));
+    if (target) copyFromTarget(button, target);
+  });
+}
+
+/* Populate topic dropdown & wire controls */
+for (const cat of [...new Set(data.skills.map((s) => s.category))].sort()) {
+  const opt = el('option', '', cat);
+  opt.value = cat;
+  $('category').append(opt);
+}
+
+$('search').addEventListener('input', renderCatalog);
+$('category').addEventListener('change', renderCatalog);
+$('selected-only').addEventListener('change', renderCatalog);
+$('project').addEventListener('input', updateDock);
+
+$('select-visible').addEventListener('click', () => {
+  visibleSkills().forEach((s) => selected.add(s.id));
+  renderAll();
+});
+
+$('clear-all').addEventListener('click', () => {
+  previousSelection = new Set(selected);
+  selected.clear();
+  $('undo-preset').hidden = false;
+  renderAll();
+});
+
+$('undo-preset').addEventListener('click', () => {
+  if (!previousSelection) return;
+  selected = new Set(previousSelection);
+  previousSelection = null;
+  $('undo-preset').hidden = true;
+  renderAll();
+});
+
+$('download-btn').addEventListener('click', () => {
+  const url = URL.createObjectURL(new Blob([$('prompt').value], { type: 'text/plain;charset=utf-8' }));
+  const a = el('a');
+  a.href = url;
+  a.download = 'install-selected-skills.txt';
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  reportCopy($('download-btn'), true);
+  $('copy-status').textContent = 'Saved install-selected-skills.txt.';
+});
+
+$('jump-dock').addEventListener('click', () => {
+  $('prompt-dock').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+$('total-count').textContent = String(data.skills.length);
+$('snapshot-date').textContent = data.date;
+renderAll();
+</script>
+</body>
+</html>

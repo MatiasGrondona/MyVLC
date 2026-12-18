@@ -1,0 +1,5 @@
+interface:
+  display_name: "Icon designer"
+  short_description: "Coordinate app icon creation and restyling"
+policy:
+  allow_implicit_invocation: true
